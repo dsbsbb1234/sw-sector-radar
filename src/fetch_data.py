@@ -37,7 +37,18 @@ def ensure_dirs():
     os.makedirs(CACHE_DIR, exist_ok=True)
 
 
+IS_CI = str(os.environ.get("CI", "")).lower() == "true"
+SW_FAIL_STREAK = 0
+
+
 def http_get_text(url, headers=None, timeout=15, encoding="utf-8", retries=2):
+    global SW_FAIL_STREAK
+    is_sw = "swsresearch.com" in url
+    if IS_CI:
+        timeout = min(timeout, 10)
+        retries = min(retries, 1)
+        if is_sw and SW_FAIL_STREAK >= 5:
+            raise TimeoutError("swsresearch circuit-breaker open in CI")
     h = dict(DEFAULT_HEADERS)
     if headers:
         h.update(headers)
@@ -46,11 +57,15 @@ def http_get_text(url, headers=None, timeout=15, encoding="utf-8", retries=2):
         try:
             req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+                if is_sw:
+                    SW_FAIL_STREAK = 0
                 return resp.read().decode(encoding, errors="replace")
         except Exception as e:
             last_err = e
             if attempt < retries:
-                time.sleep(0.5 * (attempt + 1))
+                time.sleep(0.4 * (attempt + 1))
+    if is_sw:
+        SW_FAIL_STREAK += 1
     raise last_err
 
 

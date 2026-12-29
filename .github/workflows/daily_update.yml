@@ -53,7 +53,7 @@ jobs:
       - name: 3. 安装最小计算依赖 (pandas / numpy)
         run: pip install -r requirements.txt
 
-      - name: 4. 恢复历史行情与5年估值增量缓存（大幅提速）
+      - name: 4. 恢复历史行情与5年估值增量缓存（含种子缓存冷启动）
         uses: actions/cache@v4
         with:
           path: data/cache
@@ -61,9 +61,20 @@ jobs:
           restore-keys: |
             sw-radar-cache-
 
+      - name: 4.5 若为冷启动则解压种子历史缓存
+        run: |
+          if [ ! -f "data/cache/sw_kline_801010.json" ] && [ -f "data/cache_seed.zip" ]; then
+            mkdir -p data/cache
+            unzip -qo data/cache_seed.zip -d data/cache
+            echo "已解压初始历史种子缓存 ($(ls data/cache | wc -l) files)"
+          fi
+
       - name: 5. 采集申万31行业、ETF与全市场广度并生成静态JSON快照
+        timeout-minutes: 4
+        continue-on-error: true
         env:
           TZ: Asia/Shanghai
+          PYTHONUNBUFFERED: "1"
         run: |
           if [ "${{ inputs.force_constituents }}" = "true" ]; then
             python src/build_snapshot.py --force-constituents
