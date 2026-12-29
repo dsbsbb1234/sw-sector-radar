@@ -4,7 +4,7 @@
     "name": "建筑材料",
     "group": "周期",
     "date": "2026-12-29",
-    "close": 4423.23,
+    "close": 4423.25,
     "pct_chg": -0.87,
     "pct_5d": -4.35,
     "pct_20d": 0.81,
@@ -12,7 +12,7 @@
     "total_score": 21,
     "dim_scores": {
       "trend": 0,
-      "momentum": 15,
+      "momentum": 16,
       "volume": 34,
       "osc": 50
     },
@@ -45,11 +45,11 @@
     "up_ratio_pct": 35.8,
     "big_up_count": 0,
     "limit_up_count": 0,
-    "amount_share_pct": 0.93,
-    "pe": 27.75,
-    "pe_pctile_5y": 71.7,
-    "pb": 1.18,
-    "pb_pctile_5y": 29.7,
+    "amount_share_pct": 0.83,
+    "pe": 27.51,
+    "pe_pctile_5y": 70.9,
+    "pb": 1.17,
+    "pb_pctile_5y": 28.2,
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
@@ -90,7 +90,7 @@
       ]
     },
     "rps20": 48.4,
-    "rps60": 12.9,
+    "rps60": 16.1,
     "primary_etf": {
       "code": "159745",
       "name": "建材ETF",
@@ -159,7 +159,7 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "warn",
-      "summary": "局部需排雷 · PE分位71.7%",
+      "summary": "局部需排雷 · PE分位70.9%",
       "detail": "ST风险股偏多(5家/6.9%)；板块亏损股占比较高(55.6%)"
     },
     {
@@ -181,7 +181,7 @@
       "name": "止损与仓位闭环",
       "status": "pass",
       "summary": "参考止损 4330.82（幅度 -2.1%）",
-      "detail": "结构支撑 4330.82 ｜ 1.5×ATR止损 4259.65；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
+      "detail": "结构支撑 4330.82 ｜ 1.5×ATR止损 4259.97；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
     }
   ],
   "regime_explain": {
@@ -203,10 +203,10 @@
     ]
   },
   "risk_panel": {
-    "close": 4423.23,
-    "atr": 109.05,
-    "atr_pct": 2.47,
-    "atr_stop": 4259.65,
+    "close": 4423.25,
+    "atr": 108.86,
+    "atr_pct": 2.46,
+    "atr_stop": 4259.97,
     "struct_stop": 4330.82,
     "ref_stop": 4330.82,
     "stop_loss_pct": 2.09,
@@ -242,10 +242,10 @@
     "big_down_count": 0,
     "limit_up_count": 0,
     "amount_yi": 96.6,
-    "amount_share_pct": 0.93,
-    "amount_share_ma20_pct": 0.86,
-    "amount_share_chg": 0.07,
-    "turnover_pct": 3.16,
+    "amount_share_pct": 0.83,
+    "amount_share_ma20_pct": 0.85,
+    "amount_share_chg": -0.02,
+    "turnover_pct": 3.31,
     "top_gainers": [
       {
         "code": "002333",
@@ -292,12 +292,12 @@
   "fundamentals": {
     "status": "warn",
     "label": "局部需排雷",
-    "val_date": "2026-12-28",
-    "pe": 27.75,
-    "pe_pctile_5y": 71.7,
-    "pb": 1.18,
-    "pb_pctile_5y": 29.7,
-    "dividend_yield_pct": 1.86,
+    "val_date": "2026-12-29",
+    "pe": 27.51,
+    "pe_pctile_5y": 70.9,
+    "pb": 1.17,
+    "pb_pctile_5y": 28.2,
+    "dividend_yield_pct": 1.88,
     "loss_ratio_pct": 55.6,
     "st_count": 5,
     "st_ratio_pct": 6.9,
@@ -334,7 +334,7 @@
         "price": 0.46,
         "pct_chg": -1.29,
         "ret_20d": -2.75,
-        "tracking_diff_20d": -3.55,
+        "tracking_diff_20d": -3.56,
         "today_amount_wan": 1646.0,
         "ma20_amount_wan": 2427.2,
         "liquidity_grade": "低",
@@ -6125,15 +6125,15 @@
     {
       "d": "2026-12-29",
       "o": 4459.87,
-      "h": 4463.21,
-      "l": 4392.01,
-      "c": 4423.23,
+      "h": 4459.87,
+      "l": 4393.6,
+      "c": 4423.25,
       "v": 96.56,
       "p": -0.87,
       "e20": 4636.96,
       "e60": 5011.97,
       "bu": 4952.75,
-      "bl": 4397.66,
+      "bl": 4397.67,
       "dif": -121.65,
       "dea": -107.65,
       "hist": -27.99,
@@ -7172,7 +7172,7 @@
       "k": 79.2,
       "dv": 73.5,
       "j": 90.4,
-      "obv": 5398.3
+      "obv": 5398.4
     },
     {
       "d": "2025-08-22",
@@ -8649,13 +8649,13 @@
       "o": 4378.95,
       "h": 4497.61,
       "l": 4378.95,
-      "c": 4423.23,
+      "c": 4423.25,
       "v": 202.01,
       "p": 0.62,
       "e20": 5125.89,
       "e60": 5478.2,
       "bu": 6437.5,
-      "bl": 4031.78,
+      "bl": 4031.79,
       "dif": -425.78,
       "dea": -358.99,
       "hist": -133.58,

@@ -4,10 +4,10 @@
     "name": "建筑装饰",
     "group": "周期",
     "date": "2026-12-29",
-    "close": 1649.99,
-    "pct_chg": -0.33,
-    "pct_5d": -3.4,
-    "pct_20d": -1.76,
+    "close": 1650.24,
+    "pct_chg": -0.31,
+    "pct_5d": -3.39,
+    "pct_20d": -1.74,
     "regime": "弱势下跌",
     "total_score": 24,
     "dim_scores": {
@@ -42,24 +42,24 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 8.48,
+    "rr_ratio": 8.51,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 2.28,
-    "ref_stop": 1612.43,
+    "stop_loss_pct": 2.27,
+    "ref_stop": 1612.85,
     "resistance": 1969.0,
-    "upside_pct": 19.33,
+    "upside_pct": 19.32,
     "up_ratio_pct": 58.5,
     "big_up_count": 4,
     "limit_up_count": 3,
-    "amount_share_pct": 1.15,
-    "pe": 13.88,
-    "pe_pctile_5y": 88.3,
+    "amount_share_pct": 1.09,
+    "pe": 13.84,
+    "pe_pctile_5y": 87.7,
     "pb": 0.6,
-    "pb_pctile_5y": 1.8,
+    "pb_pctile_5y": 1.9,
     "fund_status": "fail",
     "fund_label": "排雷警示",
     "rrg": {
-      "rs_ratio": 98.36,
+      "rs_ratio": 98.37,
       "rs_momentum": 102.08,
       "quadrant": "改善",
       "tail": [
@@ -90,7 +90,7 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 98.36,
+          "rs_ratio": 98.37,
           "rs_momentum": 102.08
         }
       ]
@@ -148,7 +148,7 @@
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 2.28,
+        "val": 2.27,
         "tone": "neutral"
       }
     }
@@ -165,7 +165,7 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "fail",
-      "summary": "排雷警示 · PE分位88.3%",
+      "summary": "排雷警示 · PE分位87.7%",
       "detail": "高估值防杀估值(PE 5年分位 88%)；PB低位安全垫(5年分位 2%)；ST风险股偏多(16家/11.0%)；板块亏损股占比较高(44.5%)"
     },
     {
@@ -179,15 +179,15 @@
       "step": 4,
       "name": "量价与盈亏比",
       "status": "warn",
-      "summary": "名义盈亏比 8.48:1（优质(≥3:1)） · 上涨占比 58.5%",
+      "summary": "名义盈亏比 8.51:1（优质(≥3:1)） · 上涨占比 58.5%",
       "detail": "量比 0.73，OBV低于20日均线；上方空间约 +19.3%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1612.43（幅度 -2.3%）",
-      "detail": "结构支撑 1607.80 ｜ 1.5×ATR止损 1612.43；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
+      "summary": "参考止损 1612.85（幅度 -2.3%）",
+      "detail": "结构支撑 1607.80 ｜ 1.5×ATR止损 1612.85；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
     }
   ],
   "regime_explain": {
@@ -209,17 +209,17 @@
     ]
   },
   "risk_panel": {
-    "close": 1649.99,
-    "atr": 25.04,
-    "atr_pct": 1.52,
-    "atr_stop": 1612.43,
+    "close": 1650.24,
+    "atr": 24.92,
+    "atr_pct": 1.51,
+    "atr_stop": 1612.85,
     "struct_stop": 1607.8,
-    "ref_stop": 1612.43,
-    "stop_loss_pct": 2.28,
+    "ref_stop": 1612.85,
+    "stop_loss_pct": 2.27,
     "resistance": 1969.0,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 19.33,
-    "rr_ratio": 8.48,
+    "upside_pct": 19.32,
+    "rr_ratio": 8.51,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -254,10 +254,10 @@
     "big_down_count": 3,
     "limit_up_count": 3,
     "amount_yi": 126.1,
-    "amount_share_pct": 1.15,
+    "amount_share_pct": 1.09,
     "amount_share_ma20_pct": 1.16,
-    "amount_share_chg": -0.01,
-    "turnover_pct": 2.09,
+    "amount_share_chg": -0.07,
+    "turnover_pct": 2.19,
     "top_gainers": [
       {
         "code": "002593",
@@ -304,12 +304,12 @@
   "fundamentals": {
     "status": "fail",
     "label": "排雷警示",
-    "val_date": "2026-12-28",
-    "pe": 13.88,
-    "pe_pctile_5y": 88.3,
+    "val_date": "2026-12-29",
+    "pe": 13.84,
+    "pe_pctile_5y": 87.7,
     "pb": 0.6,
-    "pb_pctile_5y": 1.8,
-    "dividend_yield_pct": 2.53,
+    "pb_pctile_5y": 1.9,
+    "dividend_yield_pct": 2.54,
     "loss_ratio_pct": 44.5,
     "st_count": 16,
     "st_ratio_pct": 11.0,
@@ -354,7 +354,7 @@
         "price": 0.964,
         "pct_chg": -0.62,
         "ret_20d": -1.13,
-        "tracking_diff_20d": 0.63,
+        "tracking_diff_20d": 0.61,
         "today_amount_wan": 1228.0,
         "ma20_amount_wan": 2138.0,
         "liquidity_grade": "低",
@@ -374,7 +374,7 @@
         "price": 0.918,
         "pct_chg": -0.33,
         "ret_20d": 0.99,
-        "tracking_diff_20d": 2.75,
+        "tracking_diff_20d": 2.73,
         "today_amount_wan": 804.0,
         "ma20_amount_wan": 1130.6,
         "liquidity_grade": "低",
@@ -6140,22 +6140,22 @@
     {
       "d": "2026-12-29",
       "o": 1653.59,
-      "h": 1656.69,
-      "l": 1639.84,
-      "c": 1649.99,
+      "h": 1655.74,
+      "l": 1640.46,
+      "c": 1650.24,
       "v": 126.11,
-      "p": -0.33,
-      "e20": 1694.39,
-      "e60": 1764.69,
-      "bu": 1750.67,
-      "bl": 1646.46,
-      "dif": -21.72,
+      "p": -0.31,
+      "e20": 1694.41,
+      "e60": 1764.7,
+      "bu": 1750.63,
+      "bl": 1646.52,
+      "dif": -21.7,
       "dea": -19.01,
-      "hist": -5.43,
+      "hist": -5.4,
       "rsi": 36.8,
-      "k": 16.3,
+      "k": 16.2,
       "dv": 26.3,
-      "j": -3.6,
+      "j": -3.9,
       "obv": 9280.9
     }
   ],
@@ -8663,21 +8663,21 @@
       "d": "2026-12-29",
       "o": 1641.32,
       "h": 1657.36,
-      "l": 1639.84,
-      "c": 1649.99,
+      "l": 1640.46,
+      "c": 1650.24,
       "v": 256.23,
-      "p": 0.11,
-      "e20": 1788.79,
+      "p": 0.12,
+      "e20": 1788.82,
       "e60": 1936.95,
-      "bu": 2041.42,
-      "bl": 1572.47,
-      "dif": -99.25,
+      "bu": 2041.4,
+      "bl": 1572.52,
+      "dif": -99.23,
       "dea": -93.48,
-      "hist": -11.53,
+      "hist": -11.5,
       "rsi": 30.4,
       "k": 25.8,
       "dv": 25.2,
-      "j": 26.9,
+      "j": 27.0,
       "obv": -15608.1
     }
   ]

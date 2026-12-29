@@ -3,19 +3,11 @@
     "title": "A股申万一级行业技术分析与ETF择时看板",
     "version": "1.0.0",
     "trade_date": "2026-12-29",
-    "generated_at": "2026-12-29 17:58:07",
-    "elapsed_sec": 33.13,
+    "generated_at": "2026-12-29 18:28:03",
+    "elapsed_sec": 40.71,
     "sector_count": 31,
-    "degraded_count": 7,
-    "degraded_items": [
-      "etf_sz159865:cached:HTTP Error 501: Not Implemented",
-      "etf_sh512200:cached:HTTP Error 501: Not Implemented",
-      "etf_sz159766:cached:HTTP Error 501: Not Implemented",
-      "etf_sh515050:cached:HTTP Error 501: Not Implemented",
-      "etf_sh512800:cached:HTTP Error 501: Not Implemented",
-      "etf_sz159697:cached:HTTP Error 501: Not Implemented",
-      "etf_sh512580:cached:HTTP Error 501: Not Implemented"
-    ]
+    "degraded_count": 0,
+    "degraded_items": []
   },
   "risk_defaults": {
     "total_capital": 500000,
@@ -105,8 +97,8 @@
       "rzrq_yi": 21894.06,
       "rzrq_date": "2026-12-28",
       "rzrq_chg_5d_yi": -421.5,
-      "bond10y_pct": 1.5456,
-      "bond10y_date": "2026-12-28"
+      "bond10y_pct": 1.5313,
+      "bond10y_date": "2026-12-29"
     },
     "liquidity_alerts": [
       "两市成交额较20日均额萎缩(0.78x)，流动性偏紧",
@@ -236,8 +228,8 @@
         "code": "801780",
         "name": "银行",
         "regime": "缩量变盘前夕",
-        "total_score": 85,
-        "pct_chg": 1.06,
+        "total_score": 87,
+        "pct_chg": 0.93,
         "signals": [
           "主升回踩买点",
           "缩量变盘蓄势"
@@ -266,7 +258,7 @@
         "name": "食品饮料",
         "regime": "单边上升",
         "total_score": 83,
-        "pct_chg": 0.51,
+        "pct_chg": 0.48,
         "signals": [
           "主升回踩买点"
         ],
@@ -278,7 +270,7 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 1.61,
+        "rr_ratio": 1.62,
         "stop_loss_pct": 2.28,
         "checklist_pass": 2,
         "primary_etf": {
@@ -294,7 +286,7 @@
         "name": "家用电器",
         "regime": "单边上升",
         "total_score": 75,
-        "pct_chg": 0.49,
+        "pct_chg": 0.44,
         "signals": [
           "主升回踩买点"
         ],
@@ -306,7 +298,7 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 1.68,
+        "rr_ratio": 1.71,
         "stop_loss_pct": 1.68,
         "checklist_pass": 2,
         "primary_etf": {
@@ -323,8 +315,8 @@
         "code": "801780",
         "name": "银行",
         "regime": "缩量变盘前夕",
-        "total_score": 85,
-        "pct_chg": 1.06,
+        "total_score": 87,
+        "pct_chg": 0.93,
         "signals": [
           "主升回踩买点",
           "缩量变盘蓄势"
@@ -353,7 +345,7 @@
         "name": "计算机",
         "regime": "缩量变盘前夕",
         "total_score": 60,
-        "pct_chg": 2.41,
+        "pct_chg": 2.45,
         "signals": [
           "缩量变盘蓄势"
         ],
@@ -377,8 +369,8 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 3.95,
-        "stop_loss_pct": 2.95,
+        "rr_ratio": 3.88,
+        "stop_loss_pct": 2.99,
         "checklist_pass": 2,
         "primary_etf": {
           "code": "512720",
@@ -393,7 +385,7 @@
         "name": "石油石化",
         "regime": "缩量变盘前夕",
         "total_score": 52,
-        "pct_chg": -0.24,
+        "pct_chg": -0.33,
         "signals": [
           "缩量变盘蓄势"
         ],
@@ -417,8 +409,8 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 3.86,
-        "stop_loss_pct": 2.2,
+        "rr_ratio": 3.94,
+        "stop_loss_pct": 2.18,
         "checklist_pass": 4,
         "primary_etf": {
           "code": "561360",
@@ -433,7 +425,7 @@
         "name": "机械设备",
         "regime": "缩量变盘前夕",
         "total_score": 50,
-        "pct_chg": 1.12,
+        "pct_chg": 1.16,
         "signals": [
           "缩量变盘蓄势"
         ],
@@ -451,8 +443,8 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 5.95,
-        "stop_loss_pct": 4.81,
+        "rr_ratio": 18.9,
+        "stop_loss_pct": 1.51,
         "checklist_pass": 4,
         "primary_etf": {
           "code": "159886",
@@ -467,7 +459,7 @@
         "name": "煤炭",
         "regime": "缩量变盘前夕",
         "total_score": 49,
-        "pct_chg": -0.96,
+        "pct_chg": -1.0,
         "signals": [
           "缩量变盘蓄势"
         ],
@@ -479,8 +471,8 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 2.87,
-        "stop_loss_pct": 2.71,
+        "rr_ratio": 2.9,
+        "stop_loss_pct": 2.7,
         "checklist_pass": 2,
         "primary_etf": {
           "code": "515220",
@@ -494,8 +486,8 @@
         "code": "801790",
         "name": "非银金融",
         "regime": "缩量变盘前夕",
-        "total_score": 47,
-        "pct_chg": 0.22,
+        "total_score": 46,
+        "pct_chg": 0.19,
         "signals": [
           "底部背离预警",
           "缩量变盘蓄势"
@@ -508,8 +500,8 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 4.91,
-        "stop_loss_pct": 1.73,
+        "rr_ratio": 4.96,
+        "stop_loss_pct": 1.72,
         "checklist_pass": 2,
         "primary_etf": {
           "code": "512880",
@@ -524,7 +516,7 @@
         "name": "国防军工",
         "regime": "缩量变盘前夕",
         "total_score": 42,
-        "pct_chg": 0.86,
+        "pct_chg": 0.88,
         "signals": [
           "缩量变盘蓄势"
         ],
@@ -536,8 +528,8 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 11.47,
-        "stop_loss_pct": 2.12,
+        "rr_ratio": 11.35,
+        "stop_loss_pct": 2.14,
         "checklist_pass": 2,
         "primary_etf": {
           "code": "512660",
@@ -550,40 +542,11 @@
     ],
     "bottom_watch": [
       {
-        "code": "801790",
-        "name": "非银金融",
-        "regime": "缩量变盘前夕",
-        "total_score": 47,
-        "pct_chg": 0.22,
-        "signals": [
-          "底部背离预警",
-          "缩量变盘蓄势"
-        ],
-        "warnings": [
-          {
-            "code": "mkt_headwind",
-            "level": "danger",
-            "label": "大盘逆风",
-            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
-          }
-        ],
-        "rr_ratio": 4.91,
-        "stop_loss_pct": 1.73,
-        "checklist_pass": 2,
-        "primary_etf": {
-          "code": "512880",
-          "name": "证券ETF",
-          "pct_chg": -0.1,
-          "liquidity_grade": "高",
-          "has_pure_etf": true
-        }
-      },
-      {
         "code": "801770",
         "name": "通信",
         "regime": "底部筑底预警",
-        "total_score": 44,
-        "pct_chg": 1.84,
+        "total_score": 46,
+        "pct_chg": 1.87,
         "signals": [
           "底部背离预警"
         ],
@@ -601,13 +564,42 @@
             "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
           }
         ],
-        "rr_ratio": 22.89,
-        "stop_loss_pct": 3.94,
+        "rr_ratio": 22.77,
+        "stop_loss_pct": 3.96,
         "checklist_pass": 2,
         "primary_etf": {
           "code": "515880",
           "name": "通信ETF",
           "pct_chg": 1.63,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801790",
+        "name": "非银金融",
+        "regime": "缩量变盘前夕",
+        "total_score": 46,
+        "pct_chg": 0.19,
+        "signals": [
+          "底部背离预警",
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 4.96,
+        "stop_loss_pct": 1.72,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "512880",
+          "name": "证券ETF",
+          "pct_chg": -0.1,
           "liquidity_grade": "高",
           "has_pure_etf": true
         }
@@ -619,7 +611,7 @@
         "name": "综合",
         "regime": "底部筑底预警",
         "total_score": 32,
-        "pct_chg": -0.59,
+        "pct_chg": -0.62,
         "signals": [],
         "warnings": [
           {
@@ -663,7 +655,7 @@
         "name": "房地产",
         "regime": "底部筑底预警",
         "total_score": 28,
-        "pct_chg": -1.0,
+        "pct_chg": -1.02,
         "signals": [],
         "warnings": [
           {
@@ -685,8 +677,8 @@
             "detail": "ST风险股偏多(9家/9.5%)；板块亏损股占比较高(69.5%)；高股权质押(≥30%)个股达 5 家(5.3%)"
           }
         ],
-        "rr_ratio": 10.39,
-        "stop_loss_pct": 3.71,
+        "rr_ratio": 10.43,
+        "stop_loss_pct": 3.7,
         "checklist_pass": 1,
         "primary_etf": {
           "code": "512200",
@@ -701,7 +693,7 @@
         "name": "建筑装饰",
         "regime": "弱势下跌",
         "total_score": 24,
-        "pct_chg": -0.33,
+        "pct_chg": -0.31,
         "signals": [],
         "warnings": [
           {
@@ -723,8 +715,8 @@
             "detail": "高估值防杀估值(PE 5年分位 88%)；ST风险股偏多(16家/11.0%)；板块亏损股占比较高(44.5%)"
           }
         ],
-        "rr_ratio": 8.48,
-        "stop_loss_pct": 2.28,
+        "rr_ratio": 8.51,
+        "stop_loss_pct": 2.27,
         "checklist_pass": 1,
         "primary_etf": {
           "code": "516970",
@@ -742,16 +734,16 @@
       "name": "银行",
       "group": "金融地产",
       "date": "2026-12-29",
-      "close": 4548.95,
-      "pct_chg": 1.06,
-      "pct_5d": 3.12,
-      "pct_20d": 1.04,
+      "close": 4543.49,
+      "pct_chg": 0.93,
+      "pct_5d": 2.99,
+      "pct_20d": 0.92,
       "regime": "缩量变盘前夕",
-      "total_score": 85,
+      "total_score": 87,
       "dim_scores": {
         "trend": 92,
         "momentum": 87,
-        "volume": 77,
+        "volume": 83,
         "osc": 85
       },
       "w_bull": true,
@@ -774,22 +766,22 @@
       "rr_ratio": 2.0,
       "rr_grade": "达标(≥2:1)",
       "stop_loss_pct": 2.06,
-      "ref_stop": 4455.15,
-      "resistance": 4736.55,
+      "ref_stop": 4449.85,
+      "resistance": 4730.78,
       "upside_pct": 4.12,
       "up_ratio_pct": 92.9,
       "big_up_count": 0,
       "limit_up_count": 0,
-      "amount_share_pct": 2.32,
-      "pe": 6.87,
-      "pe_pctile_5y": 97.9,
-      "pb": 0.55,
-      "pb_pctile_5y": 82.6,
+      "amount_share_pct": 3.06,
+      "pe": 6.93,
+      "pe_pctile_5y": 98.7,
+      "pb": 0.56,
+      "pb_pctile_5y": 86.9,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 97.81,
-        "rs_momentum": 100.69,
+        "rs_ratio": 97.79,
+        "rs_momentum": 100.68,
         "quadrant": "改善",
         "tail": [
           {
@@ -819,8 +811,8 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 97.81,
-            "rs_momentum": 100.69
+            "rs_ratio": 97.79,
+            "rs_momentum": 100.68
           }
         ]
       },
@@ -864,16 +856,16 @@
           "tone": "bull"
         },
         "rsi": {
-          "val": 64.5,
+          "val": 64.1,
           "tone": "bull"
         },
         "kdj": {
-          "val": "86/72",
+          "val": "85/72",
           "tone": "bull"
         },
         "bbw_pctile": {
-          "val": 8.0,
-          "text": "8%(压缩)",
+          "val": 7.0,
+          "text": "7%(压缩)",
           "tone": "bull"
         },
         "atr_stop_pct": {
@@ -887,10 +879,10 @@
       "name": "食品饮料",
       "group": "消费",
       "date": "2026-12-29",
-      "close": 15426.66,
-      "pct_chg": 0.51,
-      "pct_5d": -0.9,
-      "pct_20d": 5.09,
+      "close": 15421.63,
+      "pct_chg": 0.48,
+      "pct_5d": -0.93,
+      "pct_20d": 5.06,
       "regime": "单边上升",
       "total_score": 83,
       "dim_scores": {
@@ -915,25 +907,25 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 1.61,
+      "rr_ratio": 1.62,
       "rr_grade": "不足(<2:1)",
       "stop_loss_pct": 2.28,
-      "ref_stop": 15074.57,
+      "ref_stop": 15070.39,
       "resistance": 15991.26,
-      "upside_pct": 3.66,
+      "upside_pct": 3.69,
       "up_ratio_pct": 77.9,
       "big_up_count": 4,
       "limit_up_count": 2,
-      "amount_share_pct": 2.05,
-      "pe": 23.82,
-      "pe_pctile_5y": 53.9,
-      "pb": 3.59,
-      "pb_pctile_5y": 12.4,
+      "amount_share_pct": 1.8,
+      "pe": 23.93,
+      "pe_pctile_5y": 54.8,
+      "pb": 3.61,
+      "pb_pctile_5y": 12.8,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
         "rs_ratio": 100.23,
-        "rs_momentum": 97.99,
+        "rs_momentum": 97.98,
         "quadrant": "走弱",
         "tail": [
           {
@@ -964,7 +956,7 @@
           {
             "date": "2027-01-01",
             "rs_ratio": 100.23,
-            "rs_momentum": 97.99
+            "rs_momentum": 97.98
           }
         ]
       },
@@ -1008,11 +1000,11 @@
           "tone": "bull"
         },
         "rsi": {
-          "val": 57.0,
+          "val": 56.9,
           "tone": "bull"
         },
         "kdj": {
-          "val": "38/38",
+          "val": "37/38",
           "tone": "bear"
         },
         "bbw_pctile": {
@@ -1031,10 +1023,10 @@
       "name": "交通运输",
       "group": "红利防御",
       "date": "2026-12-29",
-      "close": 2088.12,
-      "pct_chg": -0.8,
-      "pct_5d": 0.23,
-      "pct_20d": 3.82,
+      "close": 2087.44,
+      "pct_chg": -0.83,
+      "pct_5d": 0.2,
+      "pct_20d": 3.79,
       "regime": "单边上升",
       "total_score": 81,
       "dim_scores": {
@@ -1065,25 +1057,25 @@
         }
       ],
       "checklist_pass": 3,
-      "rr_ratio": 1.54,
+      "rr_ratio": 1.56,
       "rr_grade": "不足(<2:1)",
       "stop_loss_pct": 1.58,
-      "ref_stop": 2055.14,
+      "ref_stop": 2054.56,
       "resistance": 2139.07,
-      "upside_pct": 2.44,
+      "upside_pct": 2.47,
       "up_ratio_pct": 32.8,
       "big_up_count": 0,
       "limit_up_count": 0,
-      "amount_share_pct": 1.77,
-      "pe": 16.2,
-      "pe_pctile_5y": 64.9,
-      "pb": 1.2,
-      "pb_pctile_5y": 12.4,
+      "amount_share_pct": 1.63,
+      "pe": 16.06,
+      "pe_pctile_5y": 62.0,
+      "pb": 1.19,
+      "pb_pctile_5y": 10.2,
       "fund_status": "pass",
       "fund_label": "安全垫较厚",
       "rrg": {
-        "rs_ratio": 99.9,
-        "rs_momentum": 102.83,
+        "rs_ratio": 99.89,
+        "rs_momentum": 102.82,
         "quadrant": "改善",
         "tail": [
           {
@@ -1113,8 +1105,8 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 99.9,
-            "rs_momentum": 102.83
+            "rs_ratio": 99.89,
+            "rs_momentum": 102.82
           }
         ]
       },
@@ -1158,7 +1150,7 @@
           "tone": "bull"
         },
         "rsi": {
-          "val": 54.9,
+          "val": 54.7,
           "tone": "bull"
         },
         "kdj": {
@@ -1166,8 +1158,8 @@
           "tone": "bear"
         },
         "bbw_pctile": {
-          "val": 31.0,
-          "text": "31%(常态)",
+          "val": 30.0,
+          "text": "30%(常态)",
           "tone": "neutral"
         },
         "atr_stop_pct": {
@@ -1181,10 +1173,10 @@
       "name": "家用电器",
       "group": "消费",
       "date": "2026-12-29",
-      "close": 8948.92,
-      "pct_chg": 0.49,
-      "pct_5d": -0.64,
-      "pct_20d": 2.76,
+      "close": 8944.5,
+      "pct_chg": 0.44,
+      "pct_5d": -0.69,
+      "pct_20d": 2.71,
       "regime": "单边上升",
       "total_score": 75,
       "dim_scores": {
@@ -1209,24 +1201,24 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 1.68,
+      "rr_ratio": 1.71,
       "rr_grade": "不足(<2:1)",
       "stop_loss_pct": 1.68,
-      "ref_stop": 8798.18,
+      "ref_stop": 8794.34,
       "resistance": 9201.92,
-      "upside_pct": 2.83,
+      "upside_pct": 2.88,
       "up_ratio_pct": 69.2,
       "big_up_count": 4,
       "limit_up_count": 2,
-      "amount_share_pct": 1.8,
-      "pe": 16.04,
-      "pe_pctile_5y": 93.1,
-      "pb": 2.32,
-      "pb_pctile_5y": 27.2,
+      "amount_share_pct": 1.78,
+      "pe": 16.11,
+      "pe_pctile_5y": 93.5,
+      "pb": 2.33,
+      "pb_pctile_5y": 29.0,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 100.69,
+        "rs_ratio": 100.68,
         "rs_momentum": 98.2,
         "quadrant": "走弱",
         "tail": [
@@ -1257,7 +1249,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 100.69,
+            "rs_ratio": 100.68,
             "rs_momentum": 98.2
           }
         ]
@@ -1281,7 +1273,7 @@
           "tone": "bull"
         },
         "adx": {
-          "val": 22.7,
+          "val": 22.8,
           "text": "23(强多)",
           "tone": "bull"
         },
@@ -1302,11 +1294,11 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 55.1,
+          "val": 54.8,
           "tone": "bull"
         },
         "kdj": {
-          "val": "30/32",
+          "val": "28/32",
           "tone": "bear"
         },
         "bbw_pctile": {
@@ -1325,10 +1317,10 @@
       "name": "计算机",
       "group": "科技成长",
       "date": "2026-12-29",
-      "close": 4008.32,
-      "pct_chg": 2.41,
-      "pct_5d": -1.11,
-      "pct_20d": 4.51,
+      "close": 4009.9,
+      "pct_chg": 2.45,
+      "pct_5d": -1.07,
+      "pct_20d": 4.55,
       "regime": "缩量变盘前夕",
       "total_score": 60,
       "dim_scores": {
@@ -1365,25 +1357,25 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 3.95,
+      "rr_ratio": 3.88,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 2.95,
-      "ref_stop": 3890.02,
+      "stop_loss_pct": 2.99,
+      "ref_stop": 3890.15,
       "resistance": 4475.09,
-      "upside_pct": 11.65,
+      "upside_pct": 11.6,
       "up_ratio_pct": 92.1,
       "big_up_count": 70,
       "limit_up_count": 16,
-      "amount_share_pct": 10.62,
-      "pe": 54.79,
-      "pe_pctile_5y": 33.0,
-      "pb": 3.27,
-      "pb_pctile_5y": 32.0,
+      "amount_share_pct": 12.24,
+      "pe": 56.07,
+      "pe_pctile_5y": 35.8,
+      "pb": 3.35,
+      "pb_pctile_5y": 35.2,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 102.77,
-        "rs_momentum": 99.54,
+        "rs_ratio": 102.78,
+        "rs_momentum": 99.55,
         "quadrant": "走弱",
         "tail": [
           {
@@ -1413,8 +1405,8 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 102.77,
-            "rs_momentum": 99.54
+            "rs_ratio": 102.78,
+            "rs_momentum": 99.55
           }
         ]
       },
@@ -1458,11 +1450,11 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 50.9,
+          "val": 51.0,
           "tone": "bull"
         },
         "kdj": {
-          "val": "27/29",
+          "val": "27/30",
           "tone": "bear"
         },
         "bbw_pctile": {
@@ -1471,7 +1463,7 @@
           "tone": "bull"
         },
         "atr_stop_pct": {
-          "val": 2.95,
+          "val": 2.99,
           "tone": "neutral"
         }
       }
@@ -1481,10 +1473,10 @@
       "name": "汽车",
       "group": "制造",
       "date": "2026-12-29",
-      "close": 5737.32,
-      "pct_chg": 1.15,
-      "pct_5d": -2.2,
-      "pct_20d": 3.44,
+      "close": 5738.38,
+      "pct_chg": 1.17,
+      "pct_5d": -2.18,
+      "pct_20d": 3.46,
       "regime": "区间震荡",
       "total_score": 59,
       "dim_scores": {
@@ -1515,22 +1507,22 @@
       "checklist_pass": 2,
       "rr_ratio": 3.21,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 3.78,
-      "ref_stop": 5520.38,
+      "stop_loss_pct": 3.77,
+      "ref_stop": 5521.93,
       "resistance": 6432.87,
-      "upside_pct": 12.12,
+      "upside_pct": 12.1,
       "up_ratio_pct": 68.8,
       "big_up_count": 20,
       "limit_up_count": 8,
-      "amount_share_pct": 4.86,
-      "pe": 24.42,
-      "pe_pctile_5y": 17.7,
-      "pb": 1.92,
-      "pb_pctile_5y": 6.3,
+      "amount_share_pct": 4.8,
+      "pe": 24.7,
+      "pe_pctile_5y": 20.8,
+      "pb": 1.94,
+      "pb_pctile_5y": 7.8,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 102.78,
+        "rs_ratio": 102.79,
         "rs_momentum": 103.54,
         "quadrant": "领先",
         "tail": [
@@ -1561,7 +1553,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 102.78,
+            "rs_ratio": 102.79,
             "rs_momentum": 103.54
           }
         ]
@@ -1606,7 +1598,7 @@
           "tone": "bull"
         },
         "rsi": {
-          "val": 49.2,
+          "val": 49.3,
           "tone": "bull"
         },
         "kdj": {
@@ -1619,7 +1611,7 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 3.78,
+          "val": 3.77,
           "tone": "neutral"
         }
       }
@@ -1629,10 +1621,10 @@
       "name": "石油石化",
       "group": "红利防御",
       "date": "2026-12-29",
-      "close": 2573.18,
-      "pct_chg": -0.24,
-      "pct_5d": -0.36,
-      "pct_20d": 1.48,
+      "close": 2570.96,
+      "pct_chg": -0.33,
+      "pct_5d": -0.45,
+      "pct_20d": 1.39,
       "regime": "缩量变盘前夕",
       "total_score": 52,
       "dim_scores": {
@@ -1669,24 +1661,24 @@
         }
       ],
       "checklist_pass": 4,
-      "rr_ratio": 3.86,
+      "rr_ratio": 3.94,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 2.2,
-      "ref_stop": 2516.61,
+      "stop_loss_pct": 2.18,
+      "ref_stop": 2514.79,
       "resistance": 2791.56,
-      "upside_pct": 8.49,
+      "upside_pct": 8.58,
       "up_ratio_pct": 55.6,
       "big_up_count": 1,
       "limit_up_count": 0,
-      "amount_share_pct": 0.67,
-      "pe": 13.78,
-      "pe_pctile_5y": 29.1,
-      "pb": 1.3,
-      "pb_pctile_5y": 55.1,
+      "amount_share_pct": 0.65,
+      "pe": 13.74,
+      "pe_pctile_5y": 28.5,
+      "pb": 1.29,
+      "pb_pctile_5y": 49.8,
       "fund_status": "pass",
       "fund_label": "安全垫较厚",
       "rrg": {
-        "rs_ratio": 99.15,
+        "rs_ratio": 99.14,
         "rs_momentum": 103.34,
         "quadrant": "改善",
         "tail": [
@@ -1717,7 +1709,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 99.15,
+            "rs_ratio": 99.14,
             "rs_momentum": 103.34
           }
         ]
@@ -1741,7 +1733,7 @@
           "tone": "neutral"
         },
         "adx": {
-          "val": 17.3,
+          "val": 17.2,
           "text": "17(弱)",
           "tone": "neutral"
         },
@@ -1762,11 +1754,11 @@
           "tone": "bull"
         },
         "rsi": {
-          "val": 50.1,
+          "val": 49.7,
           "tone": "bull"
         },
         "kdj": {
-          "val": "64/68",
+          "val": "63/67",
           "tone": "bear"
         },
         "bbw_pctile": {
@@ -1775,7 +1767,7 @@
           "tone": "bull"
         },
         "atr_stop_pct": {
-          "val": 2.2,
+          "val": 2.18,
           "tone": "neutral"
         }
       }
@@ -1785,10 +1777,10 @@
       "name": "机械设备",
       "group": "制造",
       "date": "2026-12-29",
-      "close": 1750.51,
-      "pct_chg": 1.12,
-      "pct_5d": -2.12,
-      "pct_20d": 1.74,
+      "close": 1751.32,
+      "pct_chg": 1.16,
+      "pct_5d": -2.08,
+      "pct_20d": 1.78,
       "regime": "缩量变盘前夕",
       "total_score": 50,
       "dim_scores": {
@@ -1819,24 +1811,24 @@
         }
       ],
       "checklist_pass": 4,
-      "rr_ratio": 5.95,
+      "rr_ratio": 18.9,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 4.81,
-      "ref_stop": 1666.35,
+      "stop_loss_pct": 1.51,
+      "ref_stop": 1724.95,
       "resistance": 2251.17,
-      "upside_pct": 28.6,
+      "upside_pct": 28.54,
       "up_ratio_pct": 77.5,
       "big_up_count": 36,
       "limit_up_count": 8,
-      "amount_share_pct": 9.41,
-      "pe": 33.83,
-      "pe_pctile_5y": 70.0,
-      "pb": 2.57,
-      "pb_pctile_5y": 63.9,
+      "amount_share_pct": 9.21,
+      "pe": 34.22,
+      "pe_pctile_5y": 71.1,
+      "pb": 2.6,
+      "pb_pctile_5y": 65.6,
       "fund_status": "pass",
       "fund_label": "安全垫较厚",
       "rrg": {
-        "rs_ratio": 102.55,
+        "rs_ratio": 102.56,
         "rs_momentum": 102.08,
         "quadrant": "领先",
         "tail": [
@@ -1867,7 +1859,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 102.55,
+            "rs_ratio": 102.56,
             "rs_momentum": 102.08
           }
         ]
@@ -1912,7 +1904,7 @@
           "tone": "bull"
         },
         "rsi": {
-          "val": 46.3,
+          "val": 46.4,
           "tone": "bull"
         },
         "kdj": {
@@ -1925,7 +1917,7 @@
           "tone": "bull"
         },
         "atr_stop_pct": {
-          "val": 4.81,
+          "val": 1.51,
           "tone": "neutral"
         }
       }
@@ -1935,10 +1927,10 @@
       "name": "煤炭",
       "group": "红利防御",
       "date": "2026-12-29",
-      "close": 3228.32,
-      "pct_chg": -0.96,
-      "pct_5d": -1.86,
-      "pct_20d": 1.17,
+      "close": 3226.96,
+      "pct_chg": -1.0,
+      "pct_5d": -1.9,
+      "pct_20d": 1.13,
       "regime": "缩量变盘前夕",
       "total_score": 49,
       "dim_scores": {
@@ -1963,25 +1955,25 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 2.87,
+      "rr_ratio": 2.9,
       "rr_grade": "达标(≥2:1)",
-      "stop_loss_pct": 2.71,
-      "ref_stop": 3140.89,
+      "stop_loss_pct": 2.7,
+      "ref_stop": 3139.87,
       "resistance": 3479.19,
-      "upside_pct": 7.77,
+      "upside_pct": 7.82,
       "up_ratio_pct": 6.1,
       "big_up_count": 0,
       "limit_up_count": 0,
-      "amount_share_pct": 0.56,
-      "pe": 16.45,
-      "pe_pctile_5y": 78.4,
-      "pb": 1.49,
-      "pb_pctile_5y": 75.3,
+      "amount_share_pct": 0.57,
+      "pe": 16.29,
+      "pe_pctile_5y": 77.4,
+      "pb": 1.48,
+      "pb_pctile_5y": 72.5,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 99.16,
-        "rs_momentum": 103.47,
+        "rs_ratio": 99.15,
+        "rs_momentum": 103.46,
         "quadrant": "改善",
         "tail": [
           {
@@ -2011,8 +2003,8 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 99.16,
-            "rs_momentum": 103.47
+            "rs_ratio": 99.15,
+            "rs_momentum": 103.46
           }
         ]
       },
@@ -2056,11 +2048,11 @@
           "tone": "bull"
         },
         "rsi": {
-          "val": 47.0,
+          "val": 46.9,
           "tone": "bull"
         },
         "kdj": {
-          "val": "30/47",
+          "val": "29/47",
           "tone": "bear"
         },
         "bbw_pctile": {
@@ -2069,7 +2061,7 @@
           "tone": "bull"
         },
         "atr_stop_pct": {
-          "val": 2.71,
+          "val": 2.7,
           "tone": "neutral"
         }
       }
@@ -2079,16 +2071,16 @@
       "name": "医药生物",
       "group": "医药",
       "date": "2026-12-29",
-      "close": 7094.11,
-      "pct_chg": 0.26,
-      "pct_5d": -2.57,
-      "pct_20d": 3.54,
+      "close": 7093.23,
+      "pct_chg": 0.25,
+      "pct_5d": -2.58,
+      "pct_20d": 3.53,
       "regime": "区间震荡",
-      "total_score": 48,
+      "total_score": 47,
       "dim_scores": {
         "trend": 0,
         "momentum": 37,
-        "volume": 52,
+        "volume": 46,
         "osc": 75
       },
       "w_bull": false,
@@ -2105,20 +2097,20 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 5.08,
+      "rr_ratio": 5.09,
       "rr_grade": "优质(≥3:1)",
       "stop_loss_pct": 2.74,
-      "ref_stop": 6899.4,
+      "ref_stop": 6898.82,
       "resistance": 8082.3,
-      "upside_pct": 13.93,
+      "upside_pct": 13.94,
       "up_ratio_pct": 63.8,
       "big_up_count": 10,
       "limit_up_count": 1,
-      "amount_share_pct": 5.32,
-      "pe": 28.53,
-      "pe_pctile_5y": 42.9,
+      "amount_share_pct": 5.02,
+      "pe": 28.57,
+      "pe_pctile_5y": 43.2,
       "pb": 2.37,
-      "pb_pctile_5y": 9.8,
+      "pb_pctile_5y": 9.9,
       "fund_status": "pass",
       "fund_label": "安全垫较厚",
       "rrg": {
@@ -2202,7 +2194,7 @@
           "tone": "neutral"
         },
         "kdj": {
-          "val": "23/33",
+          "val": "23/32",
           "tone": "bear"
         },
         "bbw_pctile": {
@@ -2217,165 +2209,20 @@
       }
     },
     {
-      "code": "801790",
-      "name": "非银金融",
-      "group": "金融地产",
-      "date": "2026-12-29",
-      "close": 1612.03,
-      "pct_chg": 0.22,
-      "pct_5d": 0.55,
-      "pct_20d": -2.72,
-      "regime": "缩量变盘前夕",
-      "total_score": 47,
-      "dim_scores": {
-        "trend": 15,
-        "momentum": 54,
-        "volume": 41,
-        "osc": 85
-      },
-      "w_bull": false,
-      "d_bull": false,
-      "resonance": "周日偏空",
-      "signals": [
-        "底部背离预警",
-        "缩量变盘蓄势"
-      ],
-      "recent_signals": [],
-      "warnings": [
-        {
-          "code": "mkt_headwind",
-          "level": "danger",
-          "label": "大盘逆风",
-          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
-        }
-      ],
-      "checklist_pass": 2,
-      "rr_ratio": 4.91,
-      "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 1.73,
-      "ref_stop": 1584.22,
-      "resistance": 1749.05,
-      "upside_pct": 8.5,
-      "up_ratio_pct": 39.0,
-      "big_up_count": 0,
-      "limit_up_count": 0,
-      "amount_share_pct": 1.91,
-      "pe": 11.06,
-      "pe_pctile_5y": 5.2,
-      "pb": 1.0,
-      "pb_pctile_5y": 10.0,
-      "fund_status": "warn",
-      "fund_label": "局部需排雷",
-      "rrg": {
-        "rs_ratio": 98.78,
-        "rs_momentum": 100.86,
-        "quadrant": "改善",
-        "tail": [
-          {
-            "date": "2026-11-27",
-            "rs_ratio": 101.02,
-            "rs_momentum": 97.49
-          },
-          {
-            "date": "2026-12-04",
-            "rs_ratio": 98.43,
-            "rs_momentum": 96.49
-          },
-          {
-            "date": "2026-12-11",
-            "rs_ratio": 97.79,
-            "rs_momentum": 96.01
-          },
-          {
-            "date": "2026-12-18",
-            "rs_ratio": 95.76,
-            "rs_momentum": 97.0
-          },
-          {
-            "date": "2026-12-25",
-            "rs_ratio": 97.77,
-            "rs_momentum": 99.53
-          },
-          {
-            "date": "2027-01-01",
-            "rs_ratio": 98.78,
-            "rs_momentum": 100.86
-          }
-        ]
-      },
-      "rps20": 16.1,
-      "rps60": 77.4,
-      "primary_etf": {
-        "code": "512880",
-        "name": "证券ETF",
-        "pct_chg": -0.1,
-        "liquidity_grade": "高",
-        "has_pure_etf": true
-      },
-      "matrix": {
-        "w_trend": {
-          "text": "周空",
-          "tone": "bear"
-        },
-        "ema_align": {
-          "text": "空头排列",
-          "tone": "bear"
-        },
-        "adx": {
-          "val": 18.0,
-          "text": "18(弱)",
-          "tone": "neutral"
-        },
-        "macd": {
-          "text": "零下反弹",
-          "tone": "neutral"
-        },
-        "rps20": {
-          "val": 16.0,
-          "tone": "bear"
-        },
-        "vol_ratio": {
-          "val": 0.89,
-          "tone": "neutral"
-        },
-        "obv": {
-          "text": "均线下",
-          "tone": "bear"
-        },
-        "rsi": {
-          "val": 47.3,
-          "tone": "bull"
-        },
-        "kdj": {
-          "val": "55/40",
-          "tone": "bull"
-        },
-        "bbw_pctile": {
-          "val": 12.0,
-          "text": "12%(压缩)",
-          "tone": "bull"
-        },
-        "atr_stop_pct": {
-          "val": 1.73,
-          "tone": "neutral"
-        }
-      }
-    },
-    {
       "code": "801770",
       "name": "通信",
       "group": "科技成长",
       "date": "2026-12-29",
-      "close": 4142.69,
-      "pct_chg": 1.84,
-      "pct_5d": -4.06,
-      "pct_20d": -12.81,
+      "close": 4143.63,
+      "pct_chg": 1.87,
+      "pct_5d": -4.04,
+      "pct_20d": -12.79,
       "regime": "底部筑底预警",
-      "total_score": 44,
+      "total_score": 46,
       "dim_scores": {
         "trend": 0,
         "momentum": 15,
-        "volume": 75,
+        "volume": 81,
         "osc": 68
       },
       "w_bull": false,
@@ -2400,20 +2247,20 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 22.89,
+      "rr_ratio": 22.77,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 3.94,
+      "stop_loss_pct": 3.96,
       "ref_stop": 3979.54,
       "resistance": 7879.6,
-      "upside_pct": 90.2,
+      "upside_pct": 90.16,
       "up_ratio_pct": 87.2,
       "big_up_count": 10,
       "limit_up_count": 3,
-      "amount_share_pct": 6.93,
-      "pe": 25.6,
-      "pe_pctile_5y": 5.0,
-      "pb": 3.08,
-      "pb_pctile_5y": 71.2,
+      "amount_share_pct": 7.45,
+      "pe": 26.08,
+      "pe_pctile_5y": 7.3,
+      "pb": 3.14,
+      "pb_pctile_5y": 71.7,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
@@ -2493,7 +2340,7 @@
           "tone": "bull"
         },
         "rsi": {
-          "val": 39.1,
+          "val": 39.2,
           "tone": "neutral"
         },
         "kdj": {
@@ -2506,7 +2353,152 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 3.94,
+          "val": 3.96,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801790",
+      "name": "非银金融",
+      "group": "金融地产",
+      "date": "2026-12-29",
+      "close": 1611.51,
+      "pct_chg": 0.19,
+      "pct_5d": 0.52,
+      "pct_20d": -2.75,
+      "regime": "缩量变盘前夕",
+      "total_score": 46,
+      "dim_scores": {
+        "trend": 15,
+        "momentum": 53,
+        "volume": 41,
+        "osc": 85
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [
+        "底部背离预警",
+        "缩量变盘蓄势"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 4.96,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 1.72,
+      "ref_stop": 1583.8,
+      "resistance": 1749.05,
+      "upside_pct": 8.53,
+      "up_ratio_pct": 39.0,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 1.83,
+      "pe": 11.08,
+      "pe_pctile_5y": 5.6,
+      "pb": 1.0,
+      "pb_pctile_5y": 10.0,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 98.77,
+        "rs_momentum": 100.86,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 101.02,
+            "rs_momentum": 97.49
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 98.43,
+            "rs_momentum": 96.49
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.79,
+            "rs_momentum": 96.01
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 95.76,
+            "rs_momentum": 97.0
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 97.77,
+            "rs_momentum": 99.53
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.77,
+            "rs_momentum": 100.86
+          }
+        ]
+      },
+      "rps20": 16.1,
+      "rps60": 74.2,
+      "primary_etf": {
+        "code": "512880",
+        "name": "证券ETF",
+        "pct_chg": -0.1,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 18.0,
+          "text": "18(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下反弹",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 16.0,
+          "tone": "bear"
+        },
+        "vol_ratio": {
+          "val": 0.89,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 47.1,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "54/39",
+          "tone": "bull"
+        },
+        "bbw_pctile": {
+          "val": 12.0,
+          "text": "12%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 1.72,
           "tone": "neutral"
         }
       }
@@ -2516,10 +2508,10 @@
       "name": "纺织服饰",
       "group": "消费",
       "date": "2026-12-29",
-      "close": 1420.75,
-      "pct_chg": 0.48,
-      "pct_5d": -2.83,
-      "pct_20d": 6.17,
+      "close": 1421.23,
+      "pct_chg": 0.51,
+      "pct_5d": -2.8,
+      "pct_20d": 6.21,
       "regime": "区间震荡",
       "total_score": 43,
       "dim_scores": {
@@ -2548,24 +2540,24 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 4.58,
+      "rr_ratio": 4.52,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 1.97,
-      "ref_stop": 1392.83,
+      "stop_loss_pct": 1.99,
+      "ref_stop": 1392.9,
       "resistance": 1549.1,
-      "upside_pct": 9.03,
+      "upside_pct": 9.0,
       "up_ratio_pct": 61.9,
       "big_up_count": 3,
       "limit_up_count": 1,
-      "amount_share_pct": 0.67,
-      "pe": 23.71,
-      "pe_pctile_5y": 56.9,
+      "amount_share_pct": 0.64,
+      "pe": 23.83,
+      "pe_pctile_5y": 58.6,
       "pb": 1.64,
       "pb_pctile_5y": 21.1,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 99.96,
+        "rs_ratio": 99.97,
         "rs_momentum": 101.31,
         "quadrant": "改善",
         "tail": [
@@ -2596,13 +2588,13 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 99.96,
+            "rs_ratio": 99.97,
             "rs_momentum": 101.31
           }
         ]
       },
       "rps20": 100.0,
-      "rps60": 74.2,
+      "rps60": 77.4,
       "primary_etf": {
         "code": "159928",
         "name": "消费ETF(参考)",
@@ -2641,7 +2633,7 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 44.5,
+          "val": 44.6,
           "tone": "neutral"
         },
         "kdj": {
@@ -2649,12 +2641,12 @@
           "tone": "bear"
         },
         "bbw_pctile": {
-          "val": 38.0,
-          "text": "38%(常态)",
+          "val": 37.0,
+          "text": "37%(常态)",
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 1.97,
+          "val": 1.99,
           "tone": "neutral"
         }
       }
@@ -2664,10 +2656,10 @@
       "name": "国防军工",
       "group": "科技成长",
       "date": "2026-12-29",
-      "close": 1387.67,
-      "pct_chg": 0.86,
-      "pct_5d": -1.99,
-      "pct_20d": -0.56,
+      "close": 1388.01,
+      "pct_chg": 0.88,
+      "pct_5d": -1.96,
+      "pct_20d": -0.53,
       "regime": "缩量变盘前夕",
       "total_score": 42,
       "dim_scores": {
@@ -2692,24 +2684,24 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 11.47,
+      "rr_ratio": 11.35,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 2.12,
-      "ref_stop": 1358.22,
+      "stop_loss_pct": 2.14,
+      "ref_stop": 1358.27,
       "resistance": 1725.15,
-      "upside_pct": 24.32,
+      "upside_pct": 24.29,
       "up_ratio_pct": 85.2,
       "big_up_count": 13,
       "limit_up_count": 2,
-      "amount_share_pct": 2.46,
-      "pe": 48.9,
-      "pe_pctile_5y": 12.7,
-      "pb": 2.62,
-      "pb_pctile_5y": 10.5,
+      "amount_share_pct": 2.19,
+      "pe": 49.34,
+      "pe_pctile_5y": 14.0,
+      "pb": 2.64,
+      "pb_pctile_5y": 11.8,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 98.94,
+        "rs_ratio": 98.95,
         "rs_momentum": 103.1,
         "quadrant": "改善",
         "tail": [
@@ -2740,7 +2732,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 98.94,
+            "rs_ratio": 98.95,
             "rs_momentum": 103.1
           }
         ]
@@ -2785,7 +2777,7 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 44.7,
+          "val": 44.8,
           "tone": "neutral"
         },
         "kdj": {
@@ -2798,7 +2790,7 @@
           "tone": "bull"
         },
         "atr_stop_pct": {
-          "val": 2.12,
+          "val": 2.14,
           "tone": "neutral"
         }
       }
@@ -2808,8 +2800,8 @@
       "name": "商贸零售",
       "group": "消费",
       "date": "2026-12-29",
-      "close": 1535.76,
-      "pct_chg": -0.37,
+      "close": 1535.8,
+      "pct_chg": -0.36,
       "pct_5d": -5.37,
       "pct_20d": 0.03,
       "regime": "底部筑底预警",
@@ -2849,17 +2841,17 @@
       "rr_ratio": 6.28,
       "rr_grade": "优质(≥3:1)",
       "stop_loss_pct": 3.11,
-      "ref_stop": 1488.0,
+      "ref_stop": 1488.08,
       "resistance": 1835.72,
       "upside_pct": 19.53,
       "up_ratio_pct": 64.6,
       "big_up_count": 2,
       "limit_up_count": 2,
       "amount_share_pct": 0.76,
-      "pe": 28.72,
-      "pe_pctile_5y": 18.1,
-      "pb": 1.43,
-      "pb_pctile_5y": 9.0,
+      "pe": 28.61,
+      "pe_pctile_5y": 17.5,
+      "pb": 1.42,
+      "pb_pctile_5y": 8.3,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
@@ -2962,10 +2954,10 @@
       "name": "传媒",
       "group": "科技成长",
       "date": "2026-12-29",
-      "close": 593.37,
-      "pct_chg": 0.41,
-      "pct_5d": -5.05,
-      "pct_20d": -6.37,
+      "close": 593.09,
+      "pct_chg": 0.37,
+      "pct_5d": -5.09,
+      "pct_20d": -6.42,
       "regime": "底部筑底预警",
       "total_score": 38,
       "dim_scores": {
@@ -2994,20 +2986,20 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 5.45,
+      "rr_ratio": 5.48,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 4.57,
-      "ref_stop": 566.24,
+      "stop_loss_pct": 4.56,
+      "ref_stop": 566.04,
       "resistance": 741.26,
-      "upside_pct": 24.92,
+      "upside_pct": 24.98,
       "up_ratio_pct": 75.6,
       "big_up_count": 2,
       "limit_up_count": 1,
-      "amount_share_pct": 2.0,
-      "pe": 32.44,
-      "pe_pctile_5y": 31.0,
-      "pb": 2.23,
-      "pb_pctile_5y": 33.3,
+      "amount_share_pct": 1.85,
+      "pe": 32.56,
+      "pe_pctile_5y": 31.5,
+      "pb": 2.24,
+      "pb_pctile_5y": 34.2,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
@@ -3087,7 +3079,7 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 39.2,
+          "val": 39.1,
           "tone": "neutral"
         },
         "kdj": {
@@ -3100,7 +3092,7 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 4.57,
+          "val": 4.56,
           "tone": "neutral"
         }
       }
@@ -3110,9 +3102,9 @@
       "name": "农林牧渔",
       "group": "消费",
       "date": "2026-12-29",
-      "close": 2428.22,
-      "pct_chg": 0.37,
-      "pct_5d": -3.13,
+      "close": 2428.07,
+      "pct_chg": 0.36,
+      "pct_5d": -3.14,
       "pct_20d": -0.39,
       "regime": "底部筑底预警",
       "total_score": 36,
@@ -3142,20 +3134,20 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 3.47,
+      "rr_ratio": 3.49,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 2.47,
-      "ref_stop": 2368.19,
+      "stop_loss_pct": 2.46,
+      "ref_stop": 2368.22,
       "resistance": 2636.33,
-      "upside_pct": 8.57,
+      "upside_pct": 8.58,
       "up_ratio_pct": 51.0,
       "big_up_count": 1,
       "limit_up_count": 0,
-      "amount_share_pct": 1.56,
-      "pe": 83.02,
-      "pe_pctile_5y": 76.5,
-      "pb": 2.32,
-      "pb_pctile_5y": 15.9,
+      "amount_share_pct": 1.34,
+      "pe": 83.32,
+      "pe_pctile_5y": 76.7,
+      "pb": 2.33,
+      "pb_pctile_5y": 17.0,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
@@ -3248,7 +3240,7 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 2.47,
+          "val": 2.46,
           "tone": "neutral"
         }
       }
@@ -3258,10 +3250,10 @@
       "name": "钢铁",
       "group": "周期",
       "date": "2026-12-29",
-      "close": 1841.11,
-      "pct_chg": -1.09,
-      "pct_5d": -2.36,
-      "pct_20d": -0.09,
+      "close": 1841.33,
+      "pct_chg": -1.08,
+      "pct_5d": -2.35,
+      "pct_20d": -0.08,
       "regime": "底部筑底预警",
       "total_score": 33,
       "dim_scores": {
@@ -3301,17 +3293,17 @@
       "rr_ratio": 7.5,
       "rr_grade": "优质(≥3:1)",
       "stop_loss_pct": 2.44,
-      "ref_stop": 1796.12,
+      "ref_stop": 1796.43,
       "resistance": 2178.07,
-      "upside_pct": 18.3,
+      "upside_pct": 18.29,
       "up_ratio_pct": 18.6,
       "big_up_count": 0,
       "limit_up_count": 0,
-      "amount_share_pct": 0.44,
-      "pe": 32.8,
-      "pe_pctile_5y": 81.3,
-      "pb": 0.85,
-      "pb_pctile_5y": 7.7,
+      "amount_share_pct": 0.37,
+      "pe": 32.45,
+      "pe_pctile_5y": 79.9,
+      "pb": 0.84,
+      "pb_pctile_5y": 7.0,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
@@ -3414,15 +3406,15 @@
       "name": "有色金属",
       "group": "周期",
       "date": "2026-12-29",
-      "close": 5903.48,
-      "pct_chg": 0.06,
-      "pct_5d": -3.15,
-      "pct_20d": 4.65,
+      "close": 5901.1,
+      "pct_chg": 0.02,
+      "pct_5d": -3.19,
+      "pct_20d": 4.61,
       "regime": "弱势下跌",
       "total_score": 32,
       "dim_scores": {
         "trend": 0,
-        "momentum": 50,
+        "momentum": 49,
         "volume": 48,
         "osc": 50
       },
@@ -3440,20 +3432,20 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 9.59,
+      "rr_ratio": 9.65,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 3.94,
-      "ref_stop": 5670.66,
+      "stop_loss_pct": 3.92,
+      "ref_stop": 5669.57,
       "resistance": 8134.16,
-      "upside_pct": 37.79,
+      "upside_pct": 37.84,
       "up_ratio_pct": 54.3,
       "big_up_count": 5,
       "limit_up_count": 1,
-      "amount_share_pct": 4.76,
+      "amount_share_pct": 4.39,
       "pe": 12.05,
       "pe_pctile_5y": 0.7,
-      "pb": 2.15,
-      "pb_pctile_5y": 26.6,
+      "pb": 2.16,
+      "pb_pctile_5y": 27.3,
       "fund_status": "pass",
       "fund_label": "安全垫较厚",
       "rrg": {
@@ -3494,7 +3486,7 @@
         ]
       },
       "rps20": 90.3,
-      "rps60": 16.1,
+      "rps60": 12.9,
       "primary_etf": {
         "code": "512400",
         "name": "有色金属ETF",
@@ -3533,11 +3525,11 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 35.9,
+          "val": 35.7,
           "tone": "neutral"
         },
         "kdj": {
-          "val": "24/34",
+          "val": "23/34",
           "tone": "bear"
         },
         "bbw_pctile": {
@@ -3546,7 +3538,7 @@
           "tone": "bull"
         },
         "atr_stop_pct": {
-          "val": 3.94,
+          "val": 3.92,
           "tone": "neutral"
         }
       }
@@ -3556,10 +3548,10 @@
       "name": "综合",
       "group": "其他",
       "date": "2026-12-29",
-      "close": 2910.71,
-      "pct_chg": -0.59,
-      "pct_5d": -7.39,
-      "pct_20d": -2.35,
+      "close": 2909.88,
+      "pct_chg": -0.62,
+      "pct_5d": -7.42,
+      "pct_20d": -2.37,
       "regime": "底部筑底预警",
       "total_score": 32,
       "dim_scores": {
@@ -3603,22 +3595,22 @@
       "rr_ratio": 9.65,
       "rr_grade": "优质(≥3:1)",
       "stop_loss_pct": 4.95,
-      "ref_stop": 2766.58,
+      "ref_stop": 2765.82,
       "resistance": 4300.44,
-      "upside_pct": 47.75,
+      "upside_pct": 47.79,
       "up_ratio_pct": 44.4,
       "big_up_count": 0,
       "limit_up_count": 0,
-      "amount_share_pct": 0.1,
-      "pe": 55.96,
-      "pe_pctile_5y": 57.8,
-      "pb": 1.74,
-      "pb_pctile_5y": 52.3,
+      "amount_share_pct": 0.11,
+      "pe": 55.61,
+      "pe_pctile_5y": 56.9,
+      "pb": 1.73,
+      "pb_pctile_5y": 52.0,
       "fund_status": "fail",
       "fund_label": "排雷警示",
       "rrg": {
         "rs_ratio": 98.02,
-        "rs_momentum": 102.23,
+        "rs_momentum": 102.22,
         "quadrant": "改善",
         "tail": [
           {
@@ -3649,7 +3641,7 @@
           {
             "date": "2027-01-01",
             "rs_ratio": 98.02,
-            "rs_momentum": 102.23
+            "rs_momentum": 102.22
           }
         ]
       },
@@ -3693,11 +3685,11 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 30.7,
+          "val": 30.6,
           "tone": "safe"
         },
         "kdj": {
-          "val": "11/20",
+          "val": "11/19",
           "tone": "bear"
         },
         "bbw_pctile": {
@@ -3716,9 +3708,9 @@
       "name": "社会服务",
       "group": "消费",
       "date": "2026-12-29",
-      "close": 6450.15,
+      "close": 6450.04,
       "pct_chg": 1.35,
-      "pct_5d": -5.03,
+      "pct_5d": -5.04,
       "pct_20d": 4.57,
       "regime": "弱势下跌",
       "total_score": 31,
@@ -3742,20 +3734,20 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 5.25,
+      "rr_ratio": 5.27,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 3.28,
-      "ref_stop": 6238.3,
+      "stop_loss_pct": 3.27,
+      "ref_stop": 6238.86,
       "resistance": 7561.55,
       "upside_pct": 17.23,
       "up_ratio_pct": 81.6,
       "big_up_count": 6,
       "limit_up_count": 3,
-      "amount_share_pct": 0.86,
-      "pe": 37.53,
-      "pe_pctile_5y": 19.4,
-      "pb": 2.22,
-      "pb_pctile_5y": 2.5,
+      "amount_share_pct": 0.89,
+      "pe": 38.25,
+      "pe_pctile_5y": 20.3,
+      "pb": 2.25,
+      "pb_pctile_5y": 4.2,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
@@ -3848,7 +3840,7 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 3.28,
+          "val": 3.27,
           "tone": "neutral"
         }
       }
@@ -3858,10 +3850,10 @@
       "name": "轻工制造",
       "group": "制造",
       "date": "2026-12-29",
-      "close": 1799.43,
-      "pct_chg": 0.31,
-      "pct_5d": -2.74,
-      "pct_20d": 5.09,
+      "close": 1798.42,
+      "pct_chg": 0.26,
+      "pct_5d": -2.8,
+      "pct_20d": 5.03,
       "regime": "弱势下跌",
       "total_score": 31,
       "dim_scores": {
@@ -3890,24 +3882,24 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 6.59,
+      "rr_ratio": 6.61,
       "rr_grade": "优质(≥3:1)",
       "stop_loss_pct": 2.94,
-      "ref_stop": 1746.53,
+      "ref_stop": 1745.61,
       "resistance": 2147.99,
-      "upside_pct": 19.37,
+      "upside_pct": 19.44,
       "up_ratio_pct": 66.7,
       "big_up_count": 6,
       "limit_up_count": 1,
       "amount_share_pct": 1.06,
-      "pe": 31.79,
-      "pe_pctile_5y": 80.2,
-      "pb": 1.57,
-      "pb_pctile_5y": 8.5,
+      "pe": 31.87,
+      "pe_pctile_5y": 80.5,
+      "pb": 1.58,
+      "pb_pctile_5y": 9.5,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 99.57,
+        "rs_ratio": 99.56,
         "rs_momentum": 102.88,
         "quadrant": "改善",
         "tail": [
@@ -3938,7 +3930,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 99.57,
+            "rs_ratio": 99.56,
             "rs_momentum": 102.88
           }
         ]
@@ -3962,7 +3954,7 @@
           "tone": "bear"
         },
         "adx": {
-          "val": 22.8,
+          "val": 22.7,
           "text": "23(强空)",
           "tone": "bear"
         },
@@ -3983,16 +3975,16 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 41.8,
+          "val": 41.6,
           "tone": "neutral"
         },
         "kdj": {
-          "val": "22/31",
+          "val": "21/31",
           "tone": "bear"
         },
         "bbw_pctile": {
-          "val": 11.0,
-          "text": "11%(压缩)",
+          "val": 12.0,
+          "text": "12%(压缩)",
           "tone": "bull"
         },
         "atr_stop_pct": {
@@ -4006,10 +3998,10 @@
       "name": "公用事业",
       "group": "红利防御",
       "date": "2026-12-29",
-      "close": 2346.05,
-      "pct_chg": -0.73,
-      "pct_5d": -1.11,
-      "pct_20d": -1.13,
+      "close": 2345.22,
+      "pct_chg": -0.77,
+      "pct_5d": -1.15,
+      "pct_20d": -1.17,
       "regime": "底部筑底预警",
       "total_score": 31,
       "dim_scores": {
@@ -4040,24 +4032,24 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 4.45,
+      "rr_ratio": 4.47,
       "rr_grade": "优质(≥3:1)",
       "stop_loss_pct": 1.52,
-      "ref_stop": 2310.33,
+      "ref_stop": 2309.5,
       "resistance": 2504.68,
-      "upside_pct": 6.76,
+      "upside_pct": 6.8,
       "up_ratio_pct": 25.0,
       "big_up_count": 1,
       "limit_up_count": 0,
-      "amount_share_pct": 1.87,
-      "pe": 24.2,
-      "pe_pctile_5y": 66.3,
-      "pb": 1.49,
-      "pb_pctile_5y": 13.0,
+      "amount_share_pct": 1.74,
+      "pe": 24.01,
+      "pe_pctile_5y": 65.1,
+      "pb": 1.48,
+      "pb_pctile_5y": 11.2,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 97.01,
+        "rs_ratio": 97.0,
         "rs_momentum": 99.45,
         "quadrant": "滞后",
         "tail": [
@@ -4088,7 +4080,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 97.01,
+            "rs_ratio": 97.0,
             "rs_momentum": 99.45
           }
         ]
@@ -4133,7 +4125,7 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 37.9,
+          "val": 37.7,
           "tone": "neutral"
         },
         "kdj": {
@@ -4141,8 +4133,8 @@
           "tone": "bear"
         },
         "bbw_pctile": {
-          "val": 37.0,
-          "text": "37%(常态)",
+          "val": 38.0,
+          "text": "38%(常态)",
           "tone": "neutral"
         },
         "atr_stop_pct": {
@@ -4156,7 +4148,7 @@
       "name": "基础化工",
       "group": "周期",
       "date": "2026-12-29",
-      "close": 3437.64,
+      "close": 3437.62,
       "pct_chg": -0.14,
       "pct_5d": -3.55,
       "pct_20d": 4.21,
@@ -4185,17 +4177,17 @@
       "rr_ratio": 8.46,
       "rr_grade": "优质(≥3:1)",
       "stop_loss_pct": 3.13,
-      "ref_stop": 3329.95,
+      "ref_stop": 3330.05,
       "resistance": 4347.74,
-      "upside_pct": 26.47,
+      "upside_pct": 26.48,
       "up_ratio_pct": 50.4,
       "big_up_count": 8,
       "limit_up_count": 1,
-      "amount_share_pct": 4.09,
-      "pe": 20.61,
-      "pe_pctile_5y": 44.0,
+      "amount_share_pct": 3.91,
+      "pe": 20.58,
+      "pe_pctile_5y": 43.9,
       "pb": 1.74,
-      "pb_pctile_5y": 13.9,
+      "pb_pctile_5y": 14.0,
       "fund_status": "pass",
       "fund_label": "安全垫较厚",
       "rrg": {
@@ -4298,10 +4290,10 @@
       "name": "房地产",
       "group": "金融地产",
       "date": "2026-12-29",
-      "close": 1476.75,
-      "pct_chg": -1.0,
-      "pct_5d": -7.44,
-      "pct_20d": -3.02,
+      "close": 1476.46,
+      "pct_chg": -1.02,
+      "pct_5d": -7.45,
+      "pct_20d": -3.04,
       "regime": "底部筑底预警",
       "total_score": 28,
       "dim_scores": {
@@ -4336,20 +4328,20 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 10.39,
+      "rr_ratio": 10.43,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 3.71,
-      "ref_stop": 1421.99,
+      "stop_loss_pct": 3.7,
+      "ref_stop": 1421.82,
       "resistance": 2046.13,
-      "upside_pct": 38.56,
+      "upside_pct": 38.58,
       "up_ratio_pct": 39.5,
       "big_up_count": 4,
       "limit_up_count": 2,
-      "amount_share_pct": 0.97,
-      "pe": 9.9,
-      "pe_pctile_5y": 6.7,
-      "pb": 0.65,
-      "pb_pctile_5y": 12.0,
+      "amount_share_pct": 1.04,
+      "pe": 9.8,
+      "pe_pctile_5y": 6.6,
+      "pb": 0.64,
+      "pb_pctile_5y": 10.2,
       "fund_status": "fail",
       "fund_label": "排雷警示",
       "rrg": {
@@ -4409,7 +4401,7 @@
         },
         "adx": {
           "val": 27.5,
-          "text": "28(强空)",
+          "text": "27(强空)",
           "tone": "bear"
         },
         "macd": {
@@ -4429,7 +4421,7 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 25.7,
+          "val": 25.6,
           "tone": "safe"
         },
         "kdj": {
@@ -4442,7 +4434,7 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 3.71,
+          "val": 3.7,
           "tone": "neutral"
         }
       }
@@ -4452,16 +4444,16 @@
       "name": "环保",
       "group": "制造",
       "date": "2026-12-29",
-      "close": 1519.01,
-      "pct_chg": 0.45,
-      "pct_5d": -1.98,
-      "pct_20d": -1.54,
+      "close": 1519.63,
+      "pct_chg": 0.49,
+      "pct_5d": -1.94,
+      "pct_20d": -1.5,
       "regime": "弱势下跌",
-      "total_score": 26,
+      "total_score": 27,
       "dim_scores": {
         "trend": 0,
         "momentum": 29,
-        "volume": 45,
+        "volume": 51,
         "osc": 50
       },
       "w_bull": false,
@@ -4484,24 +4476,24 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 9.3,
+      "rr_ratio": 9.29,
       "rr_grade": "优质(≥3:1)",
       "stop_loss_pct": 2.9,
-      "ref_stop": 1474.94,
+      "ref_stop": 1475.59,
       "resistance": 1928.81,
-      "upside_pct": 26.98,
+      "upside_pct": 26.93,
       "up_ratio_pct": 61.6,
       "big_up_count": 5,
       "limit_up_count": 2,
-      "amount_share_pct": 0.84,
-      "pe": 20.58,
-      "pe_pctile_5y": 27.1,
+      "amount_share_pct": 0.93,
+      "pe": 20.68,
+      "pe_pctile_5y": 28.0,
       "pb": 1.27,
-      "pb_pctile_5y": 10.7,
+      "pb_pctile_5y": 10.8,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
-        "rs_ratio": 99.38,
+        "rs_ratio": 99.39,
         "rs_momentum": 103.01,
         "quadrant": "改善",
         "tail": [
@@ -4532,7 +4524,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 99.38,
+            "rs_ratio": 99.39,
             "rs_momentum": 103.01
           }
         ]
@@ -4577,16 +4569,16 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 39.2,
+          "val": 39.4,
           "tone": "neutral"
         },
         "kdj": {
-          "val": "20/26",
+          "val": "20/27",
           "tone": "bear"
         },
         "bbw_pctile": {
-          "val": 13.0,
-          "text": "13%(压缩)",
+          "val": 12.0,
+          "text": "12%(压缩)",
           "tone": "bull"
         },
         "atr_stop_pct": {
@@ -4600,10 +4592,10 @@
       "name": "电子",
       "group": "科技成长",
       "date": "2026-12-29",
-      "close": 5806.79,
-      "pct_chg": 0.9,
-      "pct_5d": -5.94,
-      "pct_20d": 2.3,
+      "close": 5807.94,
+      "pct_chg": 0.92,
+      "pct_5d": -5.93,
+      "pct_20d": 2.32,
       "regime": "弱势下跌",
       "total_score": 24,
       "dim_scores": {
@@ -4626,20 +4618,20 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 9.11,
+      "rr_ratio": 9.14,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 6.51,
-      "ref_stop": 5428.72,
+      "stop_loss_pct": 6.49,
+      "ref_stop": 5430.93,
       "resistance": 9251.65,
-      "upside_pct": 59.32,
+      "upside_pct": 59.29,
       "up_ratio_pct": 75.8,
       "big_up_count": 16,
       "limit_up_count": 1,
-      "amount_share_pct": 19.48,
-      "pe": 34.25,
-      "pe_pctile_5y": 23.9,
-      "pb": 3.9,
-      "pb_pctile_5y": 68.1,
+      "amount_share_pct": 19.4,
+      "pe": 34.57,
+      "pe_pctile_5y": 24.3,
+      "pb": 3.94,
+      "pb_pctile_5y": 68.8,
       "fund_status": "pass",
       "fund_label": "安全垫较厚",
       "rrg": {
@@ -4732,7 +4724,7 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 6.51,
+          "val": 6.49,
           "tone": "warn"
         }
       }
@@ -4742,10 +4734,10 @@
       "name": "建筑装饰",
       "group": "周期",
       "date": "2026-12-29",
-      "close": 1649.99,
-      "pct_chg": -0.33,
-      "pct_5d": -3.4,
-      "pct_20d": -1.76,
+      "close": 1650.24,
+      "pct_chg": -0.31,
+      "pct_5d": -3.39,
+      "pct_20d": -1.74,
       "regime": "弱势下跌",
       "total_score": 24,
       "dim_scores": {
@@ -4780,24 +4772,24 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 8.48,
+      "rr_ratio": 8.51,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 2.28,
-      "ref_stop": 1612.43,
+      "stop_loss_pct": 2.27,
+      "ref_stop": 1612.85,
       "resistance": 1969.0,
-      "upside_pct": 19.33,
+      "upside_pct": 19.32,
       "up_ratio_pct": 58.5,
       "big_up_count": 4,
       "limit_up_count": 3,
-      "amount_share_pct": 1.15,
-      "pe": 13.88,
-      "pe_pctile_5y": 88.3,
+      "amount_share_pct": 1.09,
+      "pe": 13.84,
+      "pe_pctile_5y": 87.7,
       "pb": 0.6,
-      "pb_pctile_5y": 1.8,
+      "pb_pctile_5y": 1.9,
       "fund_status": "fail",
       "fund_label": "排雷警示",
       "rrg": {
-        "rs_ratio": 98.36,
+        "rs_ratio": 98.37,
         "rs_momentum": 102.08,
         "quadrant": "改善",
         "tail": [
@@ -4828,7 +4820,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 98.36,
+            "rs_ratio": 98.37,
             "rs_momentum": 102.08
           }
         ]
@@ -4886,7 +4878,7 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 2.28,
+          "val": 2.27,
           "tone": "neutral"
         }
       }
@@ -4896,10 +4888,10 @@
       "name": "电力设备",
       "group": "科技成长",
       "date": "2026-12-29",
-      "close": 6403.57,
-      "pct_chg": -1.27,
-      "pct_5d": -3.86,
-      "pct_20d": -4.53,
+      "close": 6404.48,
+      "pct_chg": -1.25,
+      "pct_5d": -3.84,
+      "pct_20d": -4.52,
       "regime": "弱势下跌",
       "total_score": 24,
       "dim_scores": {
@@ -4922,20 +4914,20 @@
         }
       ],
       "checklist_pass": 1,
-      "rr_ratio": 12.1,
+      "rr_ratio": 12.01,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 2.94,
+      "stop_loss_pct": 2.96,
       "ref_stop": 6215.19,
       "resistance": 8680.57,
-      "upside_pct": 35.56,
+      "upside_pct": 35.54,
       "up_ratio_pct": 43.7,
       "big_up_count": 11,
       "limit_up_count": 3,
-      "amount_share_pct": 7.54,
-      "pe": 21.71,
-      "pe_pctile_5y": 21.2,
-      "pb": 2.04,
-      "pb_pctile_5y": 6.7,
+      "amount_share_pct": 7.18,
+      "pe": 21.44,
+      "pe_pctile_5y": 20.0,
+      "pb": 2.01,
+      "pb_pctile_5y": 6.1,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
@@ -5015,7 +5007,7 @@
           "tone": "bear"
         },
         "rsi": {
-          "val": 35.9,
+          "val": 36.0,
           "tone": "neutral"
         },
         "kdj": {
@@ -5028,7 +5020,7 @@
           "tone": "bull"
         },
         "atr_stop_pct": {
-          "val": 2.94,
+          "val": 2.96,
           "tone": "neutral"
         }
       }
@@ -5038,10 +5030,10 @@
       "name": "美容护理",
       "group": "消费",
       "date": "2026-12-29",
-      "close": 2968.35,
-      "pct_chg": -1.4,
-      "pct_5d": -4.94,
-      "pct_20d": -1.62,
+      "close": 2969.3,
+      "pct_chg": -1.37,
+      "pct_5d": -4.91,
+      "pct_20d": -1.59,
       "regime": "弱势下跌",
       "total_score": 23,
       "dim_scores": {
@@ -5070,24 +5062,24 @@
         }
       ],
       "checklist_pass": 2,
-      "rr_ratio": 5.83,
+      "rr_ratio": 5.85,
       "rr_grade": "优质(≥3:1)",
-      "stop_loss_pct": 3.32,
-      "ref_stop": 2869.9,
+      "stop_loss_pct": 3.3,
+      "ref_stop": 2871.4,
       "resistance": 3543.1,
-      "upside_pct": 19.36,
+      "upside_pct": 19.32,
       "up_ratio_pct": 51.9,
       "big_up_count": 0,
       "limit_up_count": 0,
-      "amount_share_pct": 0.22,
-      "pe": 25.49,
-      "pe_pctile_5y": 1.8,
-      "pb": 2.09,
-      "pb_pctile_5y": 0.8,
+      "amount_share_pct": 0.25,
+      "pe": 25.14,
+      "pe_pctile_5y": 1.1,
+      "pb": 2.06,
+      "pb_pctile_5y": 0.4,
       "fund_status": "pass",
       "fund_label": "安全垫较厚",
       "rrg": {
-        "rs_ratio": 98.13,
+        "rs_ratio": 98.14,
         "rs_momentum": 100.72,
         "quadrant": "改善",
         "tail": [
@@ -5118,7 +5110,7 @@
           },
           {
             "date": "2027-01-01",
-            "rs_ratio": 98.13,
+            "rs_ratio": 98.14,
             "rs_momentum": 100.72
           }
         ]
@@ -5176,7 +5168,7 @@
           "tone": "neutral"
         },
         "atr_stop_pct": {
-          "val": 3.32,
+          "val": 3.3,
           "tone": "neutral"
         }
       }
@@ -5186,7 +5178,7 @@
       "name": "建筑材料",
       "group": "周期",
       "date": "2026-12-29",
-      "close": 4423.23,
+      "close": 4423.25,
       "pct_chg": -0.87,
       "pct_5d": -4.35,
       "pct_20d": 0.81,
@@ -5194,7 +5186,7 @@
       "total_score": 21,
       "dim_scores": {
         "trend": 0,
-        "momentum": 15,
+        "momentum": 16,
         "volume": 34,
         "osc": 50
       },
@@ -5227,11 +5219,11 @@
       "up_ratio_pct": 35.8,
       "big_up_count": 0,
       "limit_up_count": 0,
-      "amount_share_pct": 0.93,
-      "pe": 27.75,
-      "pe_pctile_5y": 71.7,
-      "pb": 1.18,
-      "pb_pctile_5y": 29.7,
+      "amount_share_pct": 0.83,
+      "pe": 27.51,
+      "pe_pctile_5y": 70.9,
+      "pb": 1.17,
+      "pb_pctile_5y": 28.2,
       "fund_status": "warn",
       "fund_label": "局部需排雷",
       "rrg": {
@@ -5272,7 +5264,7 @@
         ]
       },
       "rps20": 48.4,
-      "rps60": 12.9,
+      "rps60": 16.1,
       "primary_etf": {
         "code": "159745",
         "name": "建材ETF",

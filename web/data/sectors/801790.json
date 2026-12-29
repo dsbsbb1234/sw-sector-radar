@@ -4,15 +4,15 @@
     "name": "非银金融",
     "group": "金融地产",
     "date": "2026-12-29",
-    "close": 1612.03,
-    "pct_chg": 0.22,
-    "pct_5d": 0.55,
-    "pct_20d": -2.72,
+    "close": 1611.51,
+    "pct_chg": 0.19,
+    "pct_5d": 0.52,
+    "pct_20d": -2.75,
     "regime": "缩量变盘前夕",
-    "total_score": 47,
+    "total_score": 46,
     "dim_scores": {
       "trend": 15,
-      "momentum": 54,
+      "momentum": 53,
       "volume": 41,
       "osc": 85
     },
@@ -33,24 +33,24 @@
       }
     ],
     "checklist_pass": 2,
-    "rr_ratio": 4.91,
+    "rr_ratio": 4.96,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 1.73,
-    "ref_stop": 1584.22,
+    "stop_loss_pct": 1.72,
+    "ref_stop": 1583.8,
     "resistance": 1749.05,
-    "upside_pct": 8.5,
+    "upside_pct": 8.53,
     "up_ratio_pct": 39.0,
     "big_up_count": 0,
     "limit_up_count": 0,
-    "amount_share_pct": 1.91,
-    "pe": 11.06,
-    "pe_pctile_5y": 5.2,
+    "amount_share_pct": 1.83,
+    "pe": 11.08,
+    "pe_pctile_5y": 5.6,
     "pb": 1.0,
     "pb_pctile_5y": 10.0,
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 98.78,
+      "rs_ratio": 98.77,
       "rs_momentum": 100.86,
       "quadrant": "改善",
       "tail": [
@@ -81,13 +81,13 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 98.78,
+          "rs_ratio": 98.77,
           "rs_momentum": 100.86
         }
       ]
     },
     "rps20": 16.1,
-    "rps60": 77.4,
+    "rps60": 74.2,
     "primary_etf": {
       "code": "512880",
       "name": "证券ETF",
@@ -126,11 +126,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 47.3,
+        "val": 47.1,
         "tone": "bull"
       },
       "kdj": {
-        "val": "55/40",
+        "val": "54/39",
         "tone": "bull"
       },
       "bbw_pctile": {
@@ -139,7 +139,7 @@
         "tone": "bull"
       },
       "atr_stop_pct": {
-        "val": 1.73,
+        "val": 1.72,
         "tone": "neutral"
       }
     }
@@ -156,29 +156,29 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "warn",
-      "summary": "局部需排雷 · PE分位5.2%",
-      "detail": "低估值安全垫(PE 5年分位 5%)；PB低位安全垫(5年分位 10%)；高股权质押(≥30%)个股达 5 家(6.4%)"
+      "summary": "局部需排雷 · PE分位5.6%",
+      "detail": "低估值安全垫(PE 5年分位 6%)；PB低位安全垫(5年分位 10%)；高股权质押(≥30%)个股达 5 家(6.4%)"
     },
     {
       "step": 3,
       "name": "行情与指标匹配",
       "status": "pass",
-      "summary": "当前判定：缩量变盘前夕（四维分 47）",
+      "summary": "当前判定：缩量变盘前夕（四维分 46）",
       "detail": "启用：布林带带宽(BBW压缩)、关键前高/上轨枢纽、成交量比(待放量确认) ｜ 屏蔽：均线滞后金叉(盘整易缠绕)、短线KDJ高频波动"
     },
     {
       "step": 4,
       "name": "量价与盈亏比",
       "status": "warn",
-      "summary": "名义盈亏比 4.91:1（优质(≥3:1)） · 上涨占比 39.0%",
+      "summary": "名义盈亏比 4.96:1（优质(≥3:1)） · 上涨占比 39.0%",
       "detail": "量比 0.89，OBV低于20日均线；上方空间约 +8.5%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1584.22（幅度 -1.7%）",
-      "detail": "结构支撑 1582.65 ｜ 1.5×ATR止损 1584.22；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
+      "summary": "参考止损 1583.80（幅度 -1.7%）",
+      "detail": "结构支撑 1582.65 ｜ 1.5×ATR止损 1583.80；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
     }
   ],
   "regime_explain": {
@@ -201,17 +201,17 @@
     ]
   },
   "risk_panel": {
-    "close": 1612.03,
-    "atr": 18.54,
+    "close": 1611.51,
+    "atr": 18.47,
     "atr_pct": 1.15,
-    "atr_stop": 1584.22,
+    "atr_stop": 1583.8,
     "struct_stop": 1582.65,
-    "ref_stop": 1584.22,
-    "stop_loss_pct": 1.73,
+    "ref_stop": 1583.8,
+    "stop_loss_pct": 1.72,
     "resistance": 1749.05,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 8.5,
-    "rr_ratio": 4.91,
+    "upside_pct": 8.53,
+    "rr_ratio": 4.96,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -234,10 +234,10 @@
     "big_down_count": 0,
     "limit_up_count": 0,
     "amount_yi": 212.0,
-    "amount_share_pct": 1.91,
-    "amount_share_ma20_pct": 1.52,
-    "amount_share_chg": 0.39,
-    "turnover_pct": 1.2,
+    "amount_share_pct": 1.83,
+    "amount_share_ma20_pct": 1.54,
+    "amount_share_chg": 0.29,
+    "turnover_pct": 1.23,
     "top_gainers": [
       {
         "code": "300773",
@@ -284,9 +284,9 @@
   "fundamentals": {
     "status": "warn",
     "label": "局部需排雷",
-    "val_date": "2026-12-28",
-    "pe": 11.06,
-    "pe_pctile_5y": 5.2,
+    "val_date": "2026-12-29",
+    "pe": 11.08,
+    "pe_pctile_5y": 5.6,
     "pb": 1.0,
     "pb_pctile_5y": 10.0,
     "dividend_yield_pct": 3.08,
@@ -304,7 +304,7 @@
     "flags": [
       {
         "type": "safe",
-        "text": "低估值安全垫(PE 5年分位 5%)"
+        "text": "低估值安全垫(PE 5年分位 6%)"
       },
       {
         "type": "safe",
@@ -330,7 +330,7 @@
         "price": 0.959,
         "pct_chg": -0.1,
         "ret_20d": -2.74,
-        "tracking_diff_20d": -0.02,
+        "tracking_diff_20d": 0.01,
         "today_amount_wan": 80830.0,
         "ma20_amount_wan": 85852.1,
         "liquidity_grade": "高",
@@ -350,7 +350,7 @@
         "price": 0.745,
         "pct_chg": 0.4,
         "ret_20d": -2.74,
-        "tracking_diff_20d": -0.03,
+        "tracking_diff_20d": 0.01,
         "today_amount_wan": 15225.0,
         "ma20_amount_wan": 21726.5,
         "liquidity_grade": "高",
@@ -451,7 +451,7 @@
           },
           "20": {
             "win_rate": 42.9,
-            "avg_ret": -1.28,
+            "avg_ret": -1.29,
             "median_ret": -1.14,
             "median_mdd": -4.49
           }
@@ -6121,22 +6121,22 @@
     {
       "d": "2026-12-29",
       "o": 1606.53,
-      "h": 1616.45,
-      "l": 1600.15,
-      "c": 1612.03,
+      "h": 1616.26,
+      "l": 1600.91,
+      "c": 1611.51,
       "v": 212.04,
-      "p": 0.22,
-      "e20": 1613.63,
-      "e60": 1646.66,
-      "bu": 1656.62,
-      "bl": 1577.37,
-      "dif": -9.75,
-      "dea": -11.25,
-      "hist": 3.01,
-      "rsi": 47.3,
-      "k": 54.6,
-      "dv": 39.5,
-      "j": 84.8,
+      "p": 0.19,
+      "e20": 1613.58,
+      "e60": 1646.64,
+      "bu": 1656.6,
+      "bl": 1577.33,
+      "dif": -9.79,
+      "dea": -11.26,
+      "hist": 2.94,
+      "rsi": 47.1,
+      "k": 54.0,
+      "dv": 39.3,
+      "j": 83.4,
       "obv": 7507.2
     }
   ],
@@ -8643,22 +8643,22 @@
     {
       "d": "2026-12-29",
       "o": 1603.47,
-      "h": 1616.45,
+      "h": 1616.26,
       "l": 1597.88,
-      "c": 1612.03,
+      "c": 1611.51,
       "v": 428.0,
-      "p": 0.28,
-      "e20": 1660.99,
-      "e60": 1745.0,
-      "bu": 1790.12,
-      "bl": 1547.35,
-      "dif": -44.59,
+      "p": 0.25,
+      "e20": 1660.94,
+      "e60": 1744.98,
+      "bu": 1790.14,
+      "bl": 1547.28,
+      "dif": -44.64,
       "dea": -44.49,
-      "hist": -0.22,
-      "rsi": 40.0,
-      "k": 29.0,
-      "dv": 30.1,
-      "j": 27.0,
+      "hist": -0.28,
+      "rsi": 39.9,
+      "k": 28.9,
+      "dv": 30.0,
+      "j": 26.6,
       "obv": 9350.3
     }
   ]

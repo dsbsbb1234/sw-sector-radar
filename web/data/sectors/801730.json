@@ -4,10 +4,10 @@
     "name": "电力设备",
     "group": "科技成长",
     "date": "2026-12-29",
-    "close": 6403.57,
-    "pct_chg": -1.27,
-    "pct_5d": -3.86,
-    "pct_20d": -4.53,
+    "close": 6404.48,
+    "pct_chg": -1.25,
+    "pct_5d": -3.84,
+    "pct_20d": -4.52,
     "regime": "弱势下跌",
     "total_score": 24,
     "dim_scores": {
@@ -30,20 +30,20 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 12.1,
+    "rr_ratio": 12.01,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 2.94,
+    "stop_loss_pct": 2.96,
     "ref_stop": 6215.19,
     "resistance": 8680.57,
-    "upside_pct": 35.56,
+    "upside_pct": 35.54,
     "up_ratio_pct": 43.7,
     "big_up_count": 11,
     "limit_up_count": 3,
-    "amount_share_pct": 7.54,
-    "pe": 21.71,
-    "pe_pctile_5y": 21.2,
-    "pb": 2.04,
-    "pb_pctile_5y": 6.7,
+    "amount_share_pct": 7.18,
+    "pe": 21.44,
+    "pe_pctile_5y": 20.0,
+    "pb": 2.01,
+    "pb_pctile_5y": 6.1,
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
@@ -123,7 +123,7 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 35.9,
+        "val": 36.0,
         "tone": "neutral"
       },
       "kdj": {
@@ -136,7 +136,7 @@
         "tone": "bull"
       },
       "atr_stop_pct": {
-        "val": 2.94,
+        "val": 2.96,
         "tone": "neutral"
       }
     }
@@ -153,8 +153,8 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "warn",
-      "summary": "局部需排雷 · PE分位21.2%",
-      "detail": "低估值安全垫(PE 5年分位 21%)；PB低位安全垫(5年分位 7%)；板块亏损股占比较高(32.7%)"
+      "summary": "局部需排雷 · PE分位20.0%",
+      "detail": "低估值安全垫(PE 5年分位 20%)；PB低位安全垫(5年分位 6%)；板块亏损股占比较高(32.7%)"
     },
     {
       "step": 3,
@@ -167,15 +167,15 @@
       "step": 4,
       "name": "量价与盈亏比",
       "status": "warn",
-      "summary": "名义盈亏比 12.10:1（优质(≥3:1)） · 上涨占比 43.7%",
-      "detail": "量比 0.91，OBV低于20日均线；上方空间约 +35.6%（近60/120日阶段前高阻力）。"
+      "summary": "名义盈亏比 12.01:1（优质(≥3:1)） · 上涨占比 43.7%",
+      "detail": "量比 0.91，OBV低于20日均线；上方空间约 +35.5%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 6215.19（幅度 -2.9%）",
-      "detail": "结构支撑 6215.19 ｜ 1.5×ATR止损 6155.82；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
+      "summary": "参考止损 6215.19（幅度 -3.0%）",
+      "detail": "结构支撑 6215.19 ｜ 1.5×ATR止损 6156.92；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
     }
   ],
   "regime_explain": {
@@ -197,17 +197,17 @@
     ]
   },
   "risk_panel": {
-    "close": 6403.57,
-    "atr": 165.17,
+    "close": 6404.48,
+    "atr": 165.04,
     "atr_pct": 2.58,
-    "atr_stop": 6155.82,
+    "atr_stop": 6156.92,
     "struct_stop": 6215.19,
     "ref_stop": 6215.19,
-    "stop_loss_pct": 2.94,
+    "stop_loss_pct": 2.96,
     "resistance": 8680.57,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 35.56,
-    "rr_ratio": 12.1,
+    "upside_pct": 35.54,
+    "rr_ratio": 12.01,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -230,10 +230,10 @@
     "big_down_count": 16,
     "limit_up_count": 3,
     "amount_yi": 833.4,
-    "amount_share_pct": 7.54,
-    "amount_share_ma20_pct": 6.08,
-    "amount_share_chg": 1.46,
-    "turnover_pct": 2.95,
+    "amount_share_pct": 7.18,
+    "amount_share_ma20_pct": 6.16,
+    "amount_share_chg": 1.02,
+    "turnover_pct": 3.01,
     "top_gainers": [
       {
         "code": "603370",
@@ -280,12 +280,12 @@
   "fundamentals": {
     "status": "warn",
     "label": "局部需排雷",
-    "val_date": "2026-12-28",
-    "pe": 21.71,
-    "pe_pctile_5y": 21.2,
-    "pb": 2.04,
-    "pb_pctile_5y": 6.7,
-    "dividend_yield_pct": 1.6,
+    "val_date": "2026-12-29",
+    "pe": 21.44,
+    "pe_pctile_5y": 20.0,
+    "pb": 2.01,
+    "pb_pctile_5y": 6.1,
+    "dividend_yield_pct": 1.62,
     "loss_ratio_pct": 32.7,
     "st_count": 15,
     "st_ratio_pct": 4.0,
@@ -300,11 +300,11 @@
     "flags": [
       {
         "type": "safe",
-        "text": "低估值安全垫(PE 5年分位 21%)"
+        "text": "低估值安全垫(PE 5年分位 20%)"
       },
       {
         "type": "safe",
-        "text": "PB低位安全垫(5年分位 7%)"
+        "text": "PB低位安全垫(5年分位 6%)"
       },
       {
         "type": "warn",
@@ -326,7 +326,7 @@
         "price": 1.759,
         "pct_chg": -1.9,
         "ret_20d": -7.47,
-        "tracking_diff_20d": -2.94,
+        "tracking_diff_20d": -2.95,
         "today_amount_wan": 6988.0,
         "ma20_amount_wan": 8145.6,
         "liquidity_grade": "中",
@@ -346,7 +346,7 @@
         "price": 0.601,
         "pct_chg": -2.28,
         "ret_20d": -9.49,
-        "tracking_diff_20d": -4.96,
+        "tracking_diff_20d": -4.97,
         "today_amount_wan": 12962.0,
         "ma20_amount_wan": 11955.6,
         "liquidity_grade": "中",
@@ -448,8 +448,8 @@
           "20": {
             "win_rate": 28.6,
             "avg_ret": -5.49,
-            "median_ret": -4.53,
-            "median_mdd": -5.88
+            "median_ret": -4.52,
+            "median_mdd": -5.87
           }
         }
       },
@@ -6142,22 +6142,22 @@
     {
       "d": "2026-12-29",
       "o": 6486.16,
-      "h": 6487.25,
-      "l": 6312.91,
-      "c": 6403.57,
+      "h": 6486.16,
+      "l": 6313.64,
+      "c": 6404.48,
       "v": 833.42,
-      "p": -1.27,
-      "e20": 6650.19,
-      "e60": 7264.57,
-      "bu": 6889.38,
-      "bl": 6382.75,
-      "dif": -156.84,
-      "dea": -167.52,
-      "hist": 21.34,
-      "rsi": 35.9,
+      "p": -1.25,
+      "e20": 6650.28,
+      "e60": 7264.6,
+      "bu": 6889.26,
+      "bl": 6382.96,
+      "dif": -156.77,
+      "dea": -167.5,
+      "hist": 21.46,
+      "rsi": 36.0,
       "k": 19.8,
       "dv": 29.4,
-      "j": 0.7,
+      "j": 0.8,
       "obv": 9990.1
     }
   ],
@@ -6391,7 +6391,7 @@
       "k": 72.7,
       "dv": 69.3,
       "j": 79.6,
-      "obv": -15057.5
+      "obv": -15057.4
     },
     {
       "d": "2024-11-29",
@@ -8113,7 +8113,7 @@
       "k": 30.0,
       "dv": 45.2,
       "j": -0.3,
-      "obv": 210149.1
+      "obv": 210149.0
     },
     {
       "d": "2026-07-03",
@@ -8218,7 +8218,7 @@
       "k": 13.7,
       "dv": 17.8,
       "j": 5.5,
-      "obv": 194747.6
+      "obv": 194747.5
     },
     {
       "d": "2026-08-07",
@@ -8665,17 +8665,17 @@
       "d": "2026-12-29",
       "o": 6429.93,
       "h": 6511.4,
-      "l": 6312.91,
-      "c": 6403.57,
+      "l": 6313.64,
+      "c": 6404.48,
       "v": 1685.56,
-      "p": -0.7,
-      "e20": 7536.63,
-      "e60": 8630.51,
-      "bu": 9566.23,
-      "bl": 5655.57,
-      "dif": -875.46,
-      "dea": -836.71,
-      "hist": -77.5,
+      "p": -0.69,
+      "e20": 7536.72,
+      "e60": 8630.54,
+      "bu": 9566.17,
+      "bl": 5655.73,
+      "dif": -875.39,
+      "dea": -836.7,
+      "hist": -77.39,
       "rsi": 27.1,
       "k": 15.6,
       "dv": 16.4,

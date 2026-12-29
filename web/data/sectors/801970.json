@@ -4,16 +4,16 @@
     "name": "环保",
     "group": "制造",
     "date": "2026-12-29",
-    "close": 1519.01,
-    "pct_chg": 0.45,
-    "pct_5d": -1.98,
-    "pct_20d": -1.54,
+    "close": 1519.63,
+    "pct_chg": 0.49,
+    "pct_5d": -1.94,
+    "pct_20d": -1.5,
     "regime": "弱势下跌",
-    "total_score": 26,
+    "total_score": 27,
     "dim_scores": {
       "trend": 0,
       "momentum": 29,
-      "volume": 45,
+      "volume": 51,
       "osc": 50
     },
     "w_bull": false,
@@ -36,24 +36,24 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 9.3,
+    "rr_ratio": 9.29,
     "rr_grade": "优质(≥3:1)",
     "stop_loss_pct": 2.9,
-    "ref_stop": 1474.94,
+    "ref_stop": 1475.59,
     "resistance": 1928.81,
-    "upside_pct": 26.98,
+    "upside_pct": 26.93,
     "up_ratio_pct": 61.6,
     "big_up_count": 5,
     "limit_up_count": 2,
-    "amount_share_pct": 0.84,
-    "pe": 20.58,
-    "pe_pctile_5y": 27.1,
+    "amount_share_pct": 0.93,
+    "pe": 20.68,
+    "pe_pctile_5y": 28.0,
     "pb": 1.27,
-    "pb_pctile_5y": 10.7,
+    "pb_pctile_5y": 10.8,
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 99.38,
+      "rs_ratio": 99.39,
       "rs_momentum": 103.01,
       "quadrant": "改善",
       "tail": [
@@ -84,7 +84,7 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 99.38,
+          "rs_ratio": 99.39,
           "rs_momentum": 103.01
         }
       ]
@@ -129,16 +129,16 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 39.2,
+        "val": 39.4,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "20/26",
+        "val": "20/27",
         "tone": "bear"
       },
       "bbw_pctile": {
-        "val": 13.0,
-        "text": "13%(压缩)",
+        "val": 12.0,
+        "text": "12%(压缩)",
         "tone": "bull"
       },
       "atr_stop_pct": {
@@ -159,29 +159,29 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "warn",
-      "summary": "局部需排雷 · PE分位27.1%",
+      "summary": "局部需排雷 · PE分位28.0%",
       "detail": "PB低位安全垫(5年分位 11%)；板块亏损股占比较高(36.2%)；高股权质押(≥30%)个股达 7 家(5.4%)"
     },
     {
       "step": 3,
       "name": "行情与指标匹配",
       "status": "fail",
-      "summary": "当前判定：弱势下跌（四维分 26）",
+      "summary": "当前判定：弱势下跌（四维分 27）",
       "detail": "启用：周/日EMA空头压制监控、极端负乖离(BIAS20)、跌势中地量/缩量观察 ｜ 屏蔽：KDJ/RSI普通超卖金叉(防下跌钝化接飞刀)、短周期反弹信号"
     },
     {
       "step": 4,
       "name": "量价与盈亏比",
       "status": "warn",
-      "summary": "名义盈亏比 9.30:1（优质(≥3:1)） · 上涨占比 61.6%",
-      "detail": "量比 0.99，OBV低于20日均线；上方空间约 +27.0%（近60/120日阶段前高阻力）。"
+      "summary": "名义盈亏比 9.29:1（优质(≥3:1)） · 上涨占比 61.6%",
+      "detail": "量比 0.99，OBV低于20日均线；上方空间约 +26.9%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1474.94（幅度 -2.9%）",
-      "detail": "结构支撑 1506.10 ｜ 1.5×ATR止损 1474.94；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
+      "summary": "参考止损 1475.59（幅度 -2.9%）",
+      "detail": "结构支撑 1506.22 ｜ 1.5×ATR止损 1475.59；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
     }
   ],
   "regime_explain": {
@@ -203,17 +203,17 @@
     ]
   },
   "risk_panel": {
-    "close": 1519.01,
-    "atr": 29.38,
+    "close": 1519.63,
+    "atr": 29.36,
     "atr_pct": 1.93,
-    "atr_stop": 1474.94,
-    "struct_stop": 1506.1,
-    "ref_stop": 1474.94,
+    "atr_stop": 1475.59,
+    "struct_stop": 1506.22,
+    "ref_stop": 1475.59,
     "stop_loss_pct": 2.9,
     "resistance": 1928.81,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 26.98,
-    "rr_ratio": 9.3,
+    "upside_pct": 26.93,
+    "rr_ratio": 9.29,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -242,10 +242,10 @@
     "big_down_count": 3,
     "limit_up_count": 2,
     "amount_yi": 107.5,
-    "amount_share_pct": 0.84,
+    "amount_share_pct": 0.93,
     "amount_share_ma20_pct": 0.72,
-    "amount_share_chg": 0.12,
-    "turnover_pct": 2.59,
+    "amount_share_chg": 0.21,
+    "turnover_pct": 3.13,
     "top_gainers": [
       {
         "code": "301288",
@@ -292,12 +292,12 @@
   "fundamentals": {
     "status": "warn",
     "label": "局部需排雷",
-    "val_date": "2026-12-28",
-    "pe": 20.58,
-    "pe_pctile_5y": 27.1,
+    "val_date": "2026-12-29",
+    "pe": 20.68,
+    "pe_pctile_5y": 28.0,
     "pb": 1.27,
-    "pb_pctile_5y": 10.7,
-    "dividend_yield_pct": 1.9,
+    "pb_pctile_5y": 10.8,
+    "dividend_yield_pct": 1.89,
     "loss_ratio_pct": 36.2,
     "st_count": 5,
     "st_ratio_pct": 3.8,
@@ -338,7 +338,7 @@
         "price": 0.917,
         "pct_chg": -1.4,
         "ret_20d": -6.05,
-        "tracking_diff_20d": -4.51,
+        "tracking_diff_20d": -4.55,
         "today_amount_wan": 713.0,
         "ma20_amount_wan": 322.0,
         "liquidity_grade": "低",
@@ -358,7 +358,7 @@
         "price": 0.802,
         "pct_chg": -1.84,
         "ret_20d": -6.53,
-        "tracking_diff_20d": -4.99,
+        "tracking_diff_20d": -5.03,
         "today_amount_wan": 383.0,
         "ma20_amount_wan": 374.2,
         "liquidity_grade": "低",
@@ -6114,22 +6114,22 @@
     {
       "d": "2026-12-29",
       "o": 1514.13,
-      "h": 1519.84,
-      "l": 1500.7,
-      "c": 1519.01,
+      "h": 1519.63,
+      "l": 1500.79,
+      "c": 1519.63,
       "v": 107.47,
-      "p": 0.45,
-      "e20": 1551.19,
-      "e60": 1646.97,
-      "bu": 1597.63,
-      "bl": 1506.1,
-      "dif": -26.5,
-      "dea": -27.92,
-      "hist": 2.85,
-      "rsi": 39.2,
-      "k": 19.9,
+      "p": 0.49,
+      "e20": 1551.25,
+      "e60": 1646.99,
+      "bu": 1597.57,
+      "bl": 1506.22,
+      "dif": -26.45,
+      "dea": -27.91,
+      "hist": 2.93,
+      "rsi": 39.4,
+      "k": 20.2,
       "dv": 26.5,
-      "j": 6.9,
+      "j": 7.5,
       "obv": 6402.3
     }
   ],
@@ -6468,7 +6468,7 @@
       "k": 58.1,
       "dv": 70.5,
       "j": 33.3,
-      "obv": 1144.5
+      "obv": 1144.6
     },
     {
       "d": "2025-01-03",
@@ -6636,7 +6636,7 @@
       "k": 49.4,
       "dv": 38.6,
       "j": 71.0,
-      "obv": 1884.0
+      "obv": 1884.1
     },
     {
       "d": "2025-02-28",
@@ -8637,21 +8637,21 @@
       "d": "2026-12-29",
       "o": 1503.42,
       "h": 1521.44,
-      "l": 1500.7,
-      "c": 1519.01,
+      "l": 1500.79,
+      "c": 1519.63,
       "v": 202.06,
-      "p": 0.64,
-      "e20": 1680.11,
-      "e60": 1827.57,
-      "bu": 2041.47,
-      "bl": 1386.64,
-      "dif": -119.71,
-      "dea": -107.54,
-      "hist": -24.34,
+      "p": 0.68,
+      "e20": 1680.17,
+      "e60": 1827.59,
+      "bu": 2041.43,
+      "bl": 1386.75,
+      "dif": -119.66,
+      "dea": -107.53,
+      "hist": -24.26,
       "rsi": 32.1,
-      "k": 25.4,
+      "k": 25.5,
       "dv": 22.7,
-      "j": 30.9,
+      "j": 31.1,
       "obv": 6065.6
     }
   ]

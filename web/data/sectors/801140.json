@@ -4,10 +4,10 @@
     "name": "轻工制造",
     "group": "制造",
     "date": "2026-12-29",
-    "close": 1799.43,
-    "pct_chg": 0.31,
-    "pct_5d": -2.74,
-    "pct_20d": 5.09,
+    "close": 1798.42,
+    "pct_chg": 0.26,
+    "pct_5d": -2.8,
+    "pct_20d": 5.03,
     "regime": "弱势下跌",
     "total_score": 31,
     "dim_scores": {
@@ -36,24 +36,24 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 6.59,
+    "rr_ratio": 6.61,
     "rr_grade": "优质(≥3:1)",
     "stop_loss_pct": 2.94,
-    "ref_stop": 1746.53,
+    "ref_stop": 1745.61,
     "resistance": 2147.99,
-    "upside_pct": 19.37,
+    "upside_pct": 19.44,
     "up_ratio_pct": 66.7,
     "big_up_count": 6,
     "limit_up_count": 1,
     "amount_share_pct": 1.06,
-    "pe": 31.79,
-    "pe_pctile_5y": 80.2,
-    "pb": 1.57,
-    "pb_pctile_5y": 8.5,
+    "pe": 31.87,
+    "pe_pctile_5y": 80.5,
+    "pb": 1.58,
+    "pb_pctile_5y": 9.5,
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 99.57,
+      "rs_ratio": 99.56,
       "rs_momentum": 102.88,
       "quadrant": "改善",
       "tail": [
@@ -84,7 +84,7 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 99.57,
+          "rs_ratio": 99.56,
           "rs_momentum": 102.88
         }
       ]
@@ -108,7 +108,7 @@
         "tone": "bear"
       },
       "adx": {
-        "val": 22.8,
+        "val": 22.7,
         "text": "23(强空)",
         "tone": "bear"
       },
@@ -129,16 +129,16 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 41.8,
+        "val": 41.6,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "22/31",
+        "val": "21/31",
         "tone": "bear"
       },
       "bbw_pctile": {
-        "val": 11.0,
-        "text": "11%(压缩)",
+        "val": 12.0,
+        "text": "12%(压缩)",
         "tone": "bull"
       },
       "atr_stop_pct": {
@@ -159,8 +159,8 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "warn",
-      "summary": "局部需排雷 · PE分位80.2%",
-      "detail": "PB低位安全垫(5年分位 8%)；板块亏损股占比较高(39.1%)"
+      "summary": "局部需排雷 · PE分位80.5%",
+      "detail": "PB低位安全垫(5年分位 10%)；板块亏损股占比较高(39.1%)"
     },
     {
       "step": 3,
@@ -173,15 +173,15 @@
       "step": 4,
       "name": "量价与盈亏比",
       "status": "warn",
-      "summary": "名义盈亏比 6.59:1（优质(≥3:1)） · 上涨占比 66.7%",
+      "summary": "名义盈亏比 6.61:1（优质(≥3:1)） · 上涨占比 66.7%",
       "detail": "量比 0.85，OBV低于20日均线；上方空间约 +19.4%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1746.53（幅度 -2.9%）",
-      "detail": "结构支撑 1694.25 ｜ 1.5×ATR止损 1746.53；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
+      "summary": "参考止损 1745.61（幅度 -2.9%）",
+      "detail": "结构支撑 1694.25 ｜ 1.5×ATR止损 1745.61；下方仓位计算器将自动按总资金×1.5%风险、单行业20%及大盘系数(0.5)取最小值。"
     }
   ],
   "regime_explain": {
@@ -203,17 +203,17 @@
     ]
   },
   "risk_panel": {
-    "close": 1799.43,
-    "atr": 35.27,
+    "close": 1798.42,
+    "atr": 35.21,
     "atr_pct": 1.96,
-    "atr_stop": 1746.53,
+    "atr_stop": 1745.61,
     "struct_stop": 1694.25,
-    "ref_stop": 1746.53,
+    "ref_stop": 1745.61,
     "stop_loss_pct": 2.94,
     "resistance": 2147.99,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 19.37,
-    "rr_ratio": 6.59,
+    "upside_pct": 19.44,
+    "rr_ratio": 6.61,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -243,9 +243,9 @@
     "limit_up_count": 1,
     "amount_yi": 123.5,
     "amount_share_pct": 1.06,
-    "amount_share_ma20_pct": 0.96,
-    "amount_share_chg": 0.1,
-    "turnover_pct": 3.23,
+    "amount_share_ma20_pct": 0.97,
+    "amount_share_chg": 0.09,
+    "turnover_pct": 3.46,
     "top_gainers": [
       {
         "code": "002735",
@@ -292,12 +292,12 @@
   "fundamentals": {
     "status": "warn",
     "label": "局部需排雷",
-    "val_date": "2026-12-28",
-    "pe": 31.79,
-    "pe_pctile_5y": 80.2,
-    "pb": 1.57,
-    "pb_pctile_5y": 8.5,
-    "dividend_yield_pct": 2.04,
+    "val_date": "2026-12-29",
+    "pe": 31.87,
+    "pe_pctile_5y": 80.5,
+    "pb": 1.58,
+    "pb_pctile_5y": 9.5,
+    "dividend_yield_pct": 2.03,
     "loss_ratio_pct": 39.1,
     "st_count": 6,
     "st_ratio_pct": 3.8,
@@ -312,7 +312,7 @@
     "flags": [
       {
         "type": "safe",
-        "text": "PB低位安全垫(5年分位 8%)"
+        "text": "PB低位安全垫(5年分位 10%)"
       },
       {
         "type": "warn",
@@ -334,7 +334,7 @@
         "price": 0.46,
         "pct_chg": -1.29,
         "ret_20d": -2.75,
-        "tracking_diff_20d": -7.84,
+        "tracking_diff_20d": -7.78,
         "today_amount_wan": 1646.0,
         "ma20_amount_wan": 2427.2,
         "liquidity_grade": "低",
@@ -6095,22 +6095,22 @@
     {
       "d": "2026-12-29",
       "o": 1788.79,
-      "h": 1800.11,
-      "l": 1772.19,
-      "c": 1799.43,
+      "h": 1799.51,
+      "l": 1772.49,
+      "c": 1798.42,
       "v": 123.51,
-      "p": 0.31,
-      "e20": 1836.02,
-      "e60": 1899.32,
-      "bu": 1891.45,
-      "bl": 1785.07,
-      "dif": -14.75,
-      "dea": -12.78,
-      "hist": -3.95,
-      "rsi": 41.8,
-      "k": 21.6,
-      "dv": 31.1,
-      "j": 2.8,
+      "p": 0.26,
+      "e20": 1835.93,
+      "e60": 1899.29,
+      "bu": 1891.54,
+      "bl": 1784.87,
+      "dif": -14.83,
+      "dea": -12.79,
+      "hist": -4.07,
+      "rsi": 41.6,
+      "k": 21.2,
+      "dv": 30.9,
+      "j": 1.9,
       "obv": 10023.4
     }
   ],
@@ -8618,21 +8618,21 @@
       "d": "2026-12-29",
       "o": 1792.96,
       "h": 1800.15,
-      "l": 1772.19,
-      "c": 1799.43,
+      "l": 1772.49,
+      "c": 1798.42,
       "v": 243.46,
-      "p": -0.14,
-      "e20": 1926.21,
-      "e60": 2085.48,
-      "bu": 2194.36,
-      "bl": 1691.41,
-      "dif": -100.09,
-      "dea": -100.07,
-      "hist": -0.04,
-      "rsi": 36.6,
-      "k": 40.0,
-      "dv": 36.2,
-      "j": 47.7,
+      "p": -0.19,
+      "e20": 1926.11,
+      "e60": 2085.45,
+      "bu": 2194.42,
+      "bl": 1691.24,
+      "dif": -100.17,
+      "dea": -100.08,
+      "hist": -0.17,
+      "rsi": 36.5,
+      "k": 39.9,
+      "dv": 36.1,
+      "j": 47.4,
       "obv": 8177.5
     }
   ]
