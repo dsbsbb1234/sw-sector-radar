@@ -361,8 +361,8 @@
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 0.984,
-        "atr_stop": 0.934,
-        "atr_stop_pct": 4.69
+        "atr_stop": 0.935,
+        "atr_stop_pct": 4.59
       },
       {
         "code": "515230",

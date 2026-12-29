@@ -358,17 +358,17 @@
         "role": "主力",
         "price": 0.971,
         "pct_chg": -1.12,
-        "ret_20d": -8.83,
-        "tracking_diff_20d": -5.79,
+        "ret_20d": -8.74,
+        "tracking_diff_20d": -5.7,
         "today_amount_wan": 13939.0,
-        "ma20_amount_wan": 13632.1,
+        "ma20_amount_wan": 13632.8,
         "liquidity_grade": "中",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 1.037,
-        "atr_stop": 0.932,
-        "atr_stop_pct": 4.02
+        "atr_stop": 0.931,
+        "atr_stop_pct": 4.12
       },
       {
         "code": "159768",

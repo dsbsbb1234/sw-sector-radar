@@ -162,7 +162,7 @@
       "name": "基本面与排雷",
       "status": "pass",
       "summary": "安全垫较厚 · PE分位71.1%",
-      "detail": "近期业绩预告偏暖(预喜 17/21家)"
+      "detail": "近期业绩预告偏暖(预喜 16/20家)"
     },
     {
       "step": 3,
@@ -304,10 +304,10 @@
     "loss_ratio_pct": 25.5,
     "st_count": 17,
     "st_ratio_pct": 3.1,
-    "forecast_total": 21,
-    "forecast_pos": 17,
+    "forecast_total": 20,
+    "forecast_pos": 16,
     "forecast_neg": 4,
-    "forecast_neg_ratio_pct": 19.0,
+    "forecast_neg_ratio_pct": 20.0,
     "forecast_dominant_period": "2026-09-30",
     "high_pledge_count": 6,
     "high_pledge_ratio_pct": 1.1,
@@ -315,7 +315,7 @@
     "flags": [
       {
         "type": "safe",
-        "text": "近期业绩预告偏暖(预喜 17/21家)"
+        "text": "近期业绩预告偏暖(预喜 16/20家)"
       }
     ]
   },
