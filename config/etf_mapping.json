@@ -1,0 +1,239 @@
+{
+  "801010": {
+    "has_pure_etf": true,
+    "note": "畜牧与农业主流高流动性ETF",
+    "etfs": [
+      {"code": "159865", "market": "sz", "name": "养殖ETF", "role": "主力"},
+      {"code": "159825", "market": "sz", "name": "农业ETF", "role": "备选"}
+    ]
+  },
+  "801030": {
+    "has_pure_etf": true,
+    "note": "细分化工主题代表ETF",
+    "etfs": [
+      {"code": "159870", "market": "sz", "name": "化工ETF", "role": "主力"},
+      {"code": "516020", "market": "sh", "name": "化工ETF华宝", "role": "备选"}
+    ]
+  },
+  "801040": {
+    "has_pure_etf": true,
+    "note": "中证钢铁指数跟踪ETF",
+    "etfs": [
+      {"code": "515210", "market": "sh", "name": "钢铁ETF", "role": "主力"}
+    ]
+  },
+  "801050": {
+    "has_pure_etf": true,
+    "note": "有色金属全行业代表ETF",
+    "etfs": [
+      {"code": "512400", "market": "sh", "name": "有色金属ETF", "role": "主力"},
+      {"code": "159876", "market": "sz", "name": "有色龙头ETF", "role": "备选"}
+    ]
+  },
+  "801080": {
+    "has_pure_etf": true,
+    "note": "半导体与消费电子为电子核心权重方向",
+    "etfs": [
+      {"code": "512480", "market": "sh", "name": "半导体ETF", "role": "主力"},
+      {"code": "159732", "market": "sz", "name": "消费电子ETF", "role": "备选"}
+    ]
+  },
+  "801110": {
+    "has_pure_etf": true,
+    "note": "中证全指家用电器指数ETF",
+    "etfs": [
+      {"code": "159996", "market": "sz", "name": "家电ETF", "role": "主力"}
+    ]
+  },
+  "801120": {
+    "has_pure_etf": true,
+    "note": "白酒与食品饮料高流动性ETF",
+    "etfs": [
+      {"code": "512690", "market": "sh", "name": "酒ETF", "role": "主力"},
+      {"code": "515170", "market": "sh", "name": "食品饮料ETF", "role": "备选"}
+    ]
+  },
+  "801130": {
+    "has_pure_etf": false,
+    "note": "A股暂无纯正高流动性纺织服饰单行业ETF，提供主要消费ETF作宽口径参考，实操建议结合行业龙头",
+    "etfs": [
+      {"code": "159928", "market": "sz", "name": "消费ETF(参考)", "role": "近似参考"}
+    ]
+  },
+  "801140": {
+    "has_pure_etf": false,
+    "note": "A股暂无纯正高流动性轻工制造单行业ETF，提供建材ETF作地产链近似参考，实操建议关注细分龙头",
+    "etfs": [
+      {"code": "159745", "market": "sz", "name": "建材ETF(参考)", "role": "近似参考"}
+    ]
+  },
+  "801150": {
+    "has_pure_etf": true,
+    "note": "医药与医疗器械核心ETF",
+    "etfs": [
+      {"code": "512010", "market": "sh", "name": "医药ETF", "role": "主力"},
+      {"code": "512170", "market": "sh", "name": "医疗ETF", "role": "备选"}
+    ]
+  },
+  "801160": {
+    "has_pure_etf": true,
+    "note": "公用事业以电力权重为主",
+    "etfs": [
+      {"code": "159611", "market": "sz", "name": "电力ETF", "role": "主力"},
+      {"code": "561560", "market": "sh", "name": "电力ETF华泰", "role": "备选"}
+    ]
+  },
+  "801170": {
+    "has_pure_etf": true,
+    "note": "交通运输行业ETF（注意观察日常成交额流动性）",
+    "etfs": [
+      {"code": "159666", "market": "sz", "name": "交通运输ETF", "role": "主力"},
+      {"code": "561320", "market": "sh", "name": "交通运输ETF国泰", "role": "备选"}
+    ]
+  },
+  "801180": {
+    "has_pure_etf": true,
+    "note": "房地产行业高流动性ETF",
+    "etfs": [
+      {"code": "512200", "market": "sh", "name": "房地产ETF", "role": "主力"},
+      {"code": "159768", "market": "sz", "name": "房地产ETF银华", "role": "备选"}
+    ]
+  },
+  "801200": {
+    "has_pure_etf": false,
+    "note": "A股暂无纯正高流动性商贸零售单行业ETF，以主要消费ETF作近似参考",
+    "etfs": [
+      {"code": "159928", "market": "sz", "name": "消费ETF(参考)", "role": "近似参考"}
+    ]
+  },
+  "801210": {
+    "has_pure_etf": true,
+    "note": "社服板块以旅游酒店免税为主",
+    "etfs": [
+      {"code": "159766", "market": "sz", "name": "旅游ETF", "role": "主力"}
+    ]
+  },
+  "801230": {
+    "has_pure_etf": false,
+    "note": "综合行业成分分散，市场无对应纯正行业ETF",
+    "etfs": []
+  },
+  "801710": {
+    "has_pure_etf": true,
+    "note": "建筑材料主题代表ETF",
+    "etfs": [
+      {"code": "159745", "market": "sz", "name": "建材ETF", "role": "主力"},
+      {"code": "516750", "market": "sh", "name": "建材ETF富国", "role": "备选"}
+    ]
+  },
+  "801720": {
+    "has_pure_etf": true,
+    "note": "建筑装饰以基建央国企为核心权重",
+    "etfs": [
+      {"code": "516970", "market": "sh", "name": "基建50ETF", "role": "主力"},
+      {"code": "159635", "market": "sz", "name": "基建ETF", "role": "备选"}
+    ]
+  },
+  "801730": {
+    "has_pure_etf": true,
+    "note": "电力设备覆盖新能源电池、光伏、电网设备",
+    "etfs": [
+      {"code": "516160", "market": "sh", "name": "新能源ETF", "role": "主力"},
+      {"code": "515790", "market": "sh", "name": "光伏ETF", "role": "备选"}
+    ]
+  },
+  "801740": {
+    "has_pure_etf": true,
+    "note": "国防军工主流高流动性ETF",
+    "etfs": [
+      {"code": "512660", "market": "sh", "name": "军工ETF", "role": "主力"},
+      {"code": "512670", "market": "sh", "name": "国防ETF", "role": "备选"}
+    ]
+  },
+  "801750": {
+    "has_pure_etf": true,
+    "note": "计算机与信创软件代表ETF",
+    "etfs": [
+      {"code": "512720", "market": "sh", "name": "计算机ETF", "role": "主力"},
+      {"code": "515230", "market": "sh", "name": "软件ETF", "role": "备选"}
+    ]
+  },
+  "801760": {
+    "has_pure_etf": true,
+    "note": "传媒与游戏核心ETF",
+    "etfs": [
+      {"code": "512980", "market": "sh", "name": "传媒ETF", "role": "主力"},
+      {"code": "159869", "market": "sz", "name": "游戏ETF", "role": "备选"}
+    ]
+  },
+  "801770": {
+    "has_pure_etf": true,
+    "note": "通信设备与算力光模块代表ETF",
+    "etfs": [
+      {"code": "515880", "market": "sh", "name": "通信ETF", "role": "主力"},
+      {"code": "515050", "market": "sh", "name": "5G通信ETF", "role": "备选"}
+    ]
+  },
+  "801780": {
+    "has_pure_etf": true,
+    "note": "中证银行高流动性ETF",
+    "etfs": [
+      {"code": "512800", "market": "sh", "name": "银行ETF", "role": "主力"},
+      {"code": "515020", "market": "sh", "name": "银行ETF华夏", "role": "备选"}
+    ]
+  },
+  "801790": {
+    "has_pure_etf": true,
+    "note": "非银金融以券商与保险为主",
+    "etfs": [
+      {"code": "512880", "market": "sh", "name": "证券ETF", "role": "主力"},
+      {"code": "512070", "market": "sh", "name": "证券保险ETF", "role": "备选"}
+    ]
+  },
+  "801880": {
+    "has_pure_etf": true,
+    "note": "整车及新能源汽车产业链ETF",
+    "etfs": [
+      {"code": "516110", "market": "sh", "name": "汽车ETF", "role": "主力"},
+      {"code": "515030", "market": "sh", "name": "新能源车ETF", "role": "备选"}
+    ]
+  },
+  "801890": {
+    "has_pure_etf": true,
+    "note": "工程机械与工业自动化/机器人ETF",
+    "etfs": [
+      {"code": "159886", "market": "sz", "name": "机械ETF", "role": "主力"},
+      {"code": "562500", "market": "sh", "name": "机器人ETF", "role": "备选"}
+    ]
+  },
+  "801950": {
+    "has_pure_etf": true,
+    "note": "中证煤炭高流动性代表ETF",
+    "etfs": [
+      {"code": "515220", "market": "sh", "name": "煤炭ETF", "role": "主力"}
+    ]
+  },
+  "801960": {
+    "has_pure_etf": true,
+    "note": "石油石化与油气开采代表ETF",
+    "etfs": [
+      {"code": "561360", "market": "sh", "name": "石油ETF", "role": "主力"},
+      {"code": "159697", "market": "sz", "name": "油气ETF", "role": "备选"}
+    ]
+  },
+  "801970": {
+    "has_pure_etf": true,
+    "note": "中证环保产业代表ETF",
+    "etfs": [
+      {"code": "512580", "market": "sh", "name": "环保ETF", "role": "主力"},
+      {"code": "159861", "market": "sz", "name": "环保ETF国泰", "role": "备选"}
+    ]
+  },
+  "801980": {
+    "has_pure_etf": false,
+    "note": "A股暂无纯正美容护理单行业ETF，以主要消费ETF作宽口径参考，实操建议关注美妆医美龙头",
+    "etfs": [
+      {"code": "159928", "market": "sz", "name": "消费ETF(参考)", "role": "近似参考"}
+    ]
+  }
+}

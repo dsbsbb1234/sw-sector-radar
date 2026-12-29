@@ -1,0 +1,5333 @@
+{
+  "meta": {
+    "title": "A股申万一级行业技术分析与ETF择时看板",
+    "version": "1.0.0",
+    "trade_date": "2026-12-29",
+    "generated_at": "2026-12-29 17:58:07",
+    "elapsed_sec": 33.13,
+    "sector_count": 31,
+    "degraded_count": 7,
+    "degraded_items": [
+      "etf_sz159865:cached:HTTP Error 501: Not Implemented",
+      "etf_sh512200:cached:HTTP Error 501: Not Implemented",
+      "etf_sz159766:cached:HTTP Error 501: Not Implemented",
+      "etf_sh515050:cached:HTTP Error 501: Not Implemented",
+      "etf_sh512800:cached:HTTP Error 501: Not Implemented",
+      "etf_sz159697:cached:HTTP Error 501: Not Implemented",
+      "etf_sh512580:cached:HTTP Error 501: Not Implemented"
+    ]
+  },
+  "risk_defaults": {
+    "total_capital": 500000,
+    "max_risk_per_trade_pct": 1.5,
+    "max_single_sector_pct": 20.0,
+    "min_reward_risk_ratio": 2.0,
+    "excellent_reward_risk_ratio": 3.0,
+    "headwind_position_factor": 0.5,
+    "neutral_position_factor": 0.8,
+    "tailwind_position_factor": 1.0,
+    "atr_stop_multiplier": 1.5,
+    "etf_low_liquidity_wan": 5000.0
+  },
+  "market_env": {
+    "regime": "逆风预警区",
+    "temperature_score": 0,
+    "position_factor": 0.5,
+    "advice": "大盘处于空头或流动性承压环境，单行业右侧突破假信号概率显著上升，建议仓位上限折半并严守止损。",
+    "indices": [
+      {
+        "code": "000300",
+        "name": "沪深300",
+        "date": "2026-12-29",
+        "close": 3912.01,
+        "pct_chg": 0.31,
+        "pct_5d": -1.13,
+        "pct_20d": -4.17,
+        "ema20": 3967.86,
+        "ema60": 4088.51,
+        "adx": 21.9,
+        "rsi": 35.2,
+        "d_bull": false,
+        "w_bull": false,
+        "w_top_pressure": false,
+        "trend_label": "周日共振空头"
+      },
+      {
+        "code": "000985",
+        "name": "中证全指",
+        "date": "2026-12-29",
+        "close": 4825.99,
+        "pct_chg": 0.44,
+        "pct_5d": -2.47,
+        "pct_20d": -4.24,
+        "ema20": 4926.86,
+        "ema60": 5118.3,
+        "adx": 21.8,
+        "rsi": 39.7,
+        "d_bull": false,
+        "w_bull": false,
+        "w_top_pressure": false,
+        "trend_label": "周日共振空头"
+      },
+      {
+        "code": "000001",
+        "name": "上证指数",
+        "date": "2026-12-29",
+        "close": 3562.5,
+        "pct_chg": 0.25,
+        "pct_5d": -1.13,
+        "pct_20d": -2.48,
+        "ema20": 3599.99,
+        "ema60": 3662.96,
+        "adx": 18.0,
+        "rsi": 40.0,
+        "d_bull": false,
+        "w_bull": false,
+        "w_top_pressure": false,
+        "trend_label": "周日共振空头"
+      }
+    ],
+    "breadth": {
+      "valid_stocks": 5029,
+      "st_excluded": 192,
+      "up_count": 3202,
+      "down_count": 1689,
+      "flat_count": 138,
+      "up_ratio_pct": 63.7,
+      "big_up_count": 242,
+      "big_down_count": 66,
+      "limit_up_est": 63,
+      "limit_down_est": 15,
+      "total_amount_yi": 11612.0,
+      "amount_vs_ma20": 0.78
+    },
+    "macro": {
+      "rzrq_yi": 21894.06,
+      "rzrq_date": "2026-12-28",
+      "rzrq_chg_5d_yi": -421.5,
+      "bond10y_pct": 1.5456,
+      "bond10y_date": "2026-12-28"
+    },
+    "liquidity_alerts": [
+      "两市成交额较20日均额萎缩(0.78x)，流动性偏紧",
+      "近5日两融余额净流出 422 亿元，杠杆资金收缩"
+    ]
+  },
+  "market_backtest": {
+    "主升回踩买点": {
+      "count": 510,
+      "horizons": {
+        "5": {
+          "win_rate": 53.1,
+          "avg_ret": 0.22,
+          "median_ret": 0.21,
+          "median_mdd": -1.56
+        },
+        "10": {
+          "win_rate": 53.7,
+          "avg_ret": 0.36,
+          "median_ret": 0.47,
+          "median_mdd": -2.3
+        },
+        "20": {
+          "win_rate": 51.8,
+          "avg_ret": 0.29,
+          "median_ret": 0.4,
+          "median_mdd": -3.45
+        }
+      }
+    },
+    "放量突破买点": {
+      "count": 147,
+      "horizons": {
+        "5": {
+          "win_rate": 47.6,
+          "avg_ret": 0.22,
+          "median_ret": -0.15,
+          "median_mdd": -1.99
+        },
+        "10": {
+          "win_rate": 51.0,
+          "avg_ret": 0.05,
+          "median_ret": 0.06,
+          "median_mdd": -2.65
+        },
+        "20": {
+          "win_rate": 53.7,
+          "avg_ret": 0.18,
+          "median_ret": 0.37,
+          "median_mdd": -3.67
+        }
+      }
+    },
+    "缩量变盘突破": {
+      "count": 117,
+      "horizons": {
+        "5": {
+          "win_rate": 51.3,
+          "avg_ret": 0.2,
+          "median_ret": 0.08,
+          "median_mdd": -1.56
+        },
+        "10": {
+          "win_rate": 47.9,
+          "avg_ret": -0.41,
+          "median_ret": -0.07,
+          "median_mdd": -2.65
+        },
+        "20": {
+          "win_rate": 51.3,
+          "avg_ret": 0.19,
+          "median_ret": 0.2,
+          "median_mdd": -2.95
+        }
+      }
+    },
+    "底部背离预警": {
+      "count": 217,
+      "horizons": {
+        "5": {
+          "win_rate": 51.2,
+          "avg_ret": -0.03,
+          "median_ret": 0.15,
+          "median_mdd": -1.79
+        },
+        "10": {
+          "win_rate": 54.8,
+          "avg_ret": 0.28,
+          "median_ret": 0.76,
+          "median_mdd": -2.21
+        },
+        "20": {
+          "win_rate": 58.5,
+          "avg_ret": 0.4,
+          "median_ret": 1.04,
+          "median_mdd": -3.04
+        }
+      }
+    },
+    "超跌均值回归": {
+      "count": 56,
+      "horizons": {
+        "5": {
+          "win_rate": 66.1,
+          "avg_ret": 0.69,
+          "median_ret": 1.21,
+          "median_mdd": -3.36
+        },
+        "10": {
+          "win_rate": 67.9,
+          "avg_ret": 1.98,
+          "median_ret": 3.41,
+          "median_mdd": -3.52
+        },
+        "20": {
+          "win_rate": 75.0,
+          "avg_ret": 3.67,
+          "median_ret": 6.91,
+          "median_mdd": -3.76
+        }
+      }
+    }
+  },
+  "radar": {
+    "buy_signals": [
+      {
+        "code": "801780",
+        "name": "银行",
+        "regime": "缩量变盘前夕",
+        "total_score": 85,
+        "pct_chg": 1.06,
+        "signals": [
+          "主升回踩买点",
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 2.0,
+        "stop_loss_pct": 2.06,
+        "checklist_pass": 3,
+        "primary_etf": {
+          "code": "512800",
+          "name": "银行ETF",
+          "pct_chg": 0.76,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801120",
+        "name": "食品饮料",
+        "regime": "单边上升",
+        "total_score": 83,
+        "pct_chg": 0.51,
+        "signals": [
+          "主升回踩买点"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 1.61,
+        "stop_loss_pct": 2.28,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "512690",
+          "name": "酒ETF",
+          "pct_chg": 0.86,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801110",
+        "name": "家用电器",
+        "regime": "单边上升",
+        "total_score": 75,
+        "pct_chg": 0.49,
+        "signals": [
+          "主升回踩买点"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 1.68,
+        "stop_loss_pct": 1.68,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "159996",
+          "name": "家电ETF",
+          "pct_chg": 0.65,
+          "liquidity_grade": "中",
+          "has_pure_etf": true
+        }
+      }
+    ],
+    "squeeze_watch": [
+      {
+        "code": "801780",
+        "name": "银行",
+        "regime": "缩量变盘前夕",
+        "total_score": 85,
+        "pct_chg": 1.06,
+        "signals": [
+          "主升回踩买点",
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 2.0,
+        "stop_loss_pct": 2.06,
+        "checklist_pass": 3,
+        "primary_etf": {
+          "code": "512800",
+          "name": "银行ETF",
+          "pct_chg": 0.76,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801750",
+        "name": "计算机",
+        "regime": "缩量变盘前夕",
+        "total_score": 60,
+        "pct_chg": 2.41,
+        "signals": [
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "tf_conflict",
+            "level": "danger",
+            "label": "周日冲突",
+            "detail": "日线转强或出信号，但周线仍处于EMA20下方空头压制，须防弱反弹。"
+          },
+          {
+            "code": "etf_liq",
+            "level": "info",
+            "label": "ETF流动性偏低",
+            "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+          },
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 3.95,
+        "stop_loss_pct": 2.95,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "512720",
+          "name": "计算机ETF",
+          "pct_chg": 1.66,
+          "liquidity_grade": "低",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801960",
+        "name": "石油石化",
+        "regime": "缩量变盘前夕",
+        "total_score": 52,
+        "pct_chg": -0.24,
+        "signals": [
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "tf_conflict",
+            "level": "danger",
+            "label": "周日冲突",
+            "detail": "日线转强或出信号，但周线仍处于EMA20下方空头压制，须防弱反弹。"
+          },
+          {
+            "code": "etf_liq",
+            "level": "info",
+            "label": "ETF流动性偏低",
+            "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+          },
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 3.86,
+        "stop_loss_pct": 2.2,
+        "checklist_pass": 4,
+        "primary_etf": {
+          "code": "561360",
+          "name": "石油ETF",
+          "pct_chg": -0.08,
+          "liquidity_grade": "低",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801890",
+        "name": "机械设备",
+        "regime": "缩量变盘前夕",
+        "total_score": 50,
+        "pct_chg": 1.12,
+        "signals": [
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "etf_liq",
+            "level": "info",
+            "label": "ETF流动性偏低",
+            "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+          },
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 5.95,
+        "stop_loss_pct": 4.81,
+        "checklist_pass": 4,
+        "primary_etf": {
+          "code": "159886",
+          "name": "机械ETF",
+          "pct_chg": -0.57,
+          "liquidity_grade": "低",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801950",
+        "name": "煤炭",
+        "regime": "缩量变盘前夕",
+        "total_score": 49,
+        "pct_chg": -0.96,
+        "signals": [
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 2.87,
+        "stop_loss_pct": 2.71,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "515220",
+          "name": "煤炭ETF",
+          "pct_chg": -1.08,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801790",
+        "name": "非银金融",
+        "regime": "缩量变盘前夕",
+        "total_score": 47,
+        "pct_chg": 0.22,
+        "signals": [
+          "底部背离预警",
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 4.91,
+        "stop_loss_pct": 1.73,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "512880",
+          "name": "证券ETF",
+          "pct_chg": -0.1,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801740",
+        "name": "国防军工",
+        "regime": "缩量变盘前夕",
+        "total_score": 42,
+        "pct_chg": 0.86,
+        "signals": [
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 11.47,
+        "stop_loss_pct": 2.12,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "512660",
+          "name": "军工ETF",
+          "pct_chg": 0.96,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      }
+    ],
+    "bottom_watch": [
+      {
+        "code": "801790",
+        "name": "非银金融",
+        "regime": "缩量变盘前夕",
+        "total_score": 47,
+        "pct_chg": 0.22,
+        "signals": [
+          "底部背离预警",
+          "缩量变盘蓄势"
+        ],
+        "warnings": [
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 4.91,
+        "stop_loss_pct": 1.73,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "512880",
+          "name": "证券ETF",
+          "pct_chg": -0.1,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801770",
+        "name": "通信",
+        "regime": "底部筑底预警",
+        "total_score": 44,
+        "pct_chg": 1.84,
+        "signals": [
+          "底部背离预警"
+        ],
+        "warnings": [
+          {
+            "code": "div_unconfirmed",
+            "level": "warn",
+            "label": "背离未确认",
+            "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+          },
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          }
+        ],
+        "rr_ratio": 22.89,
+        "stop_loss_pct": 3.94,
+        "checklist_pass": 2,
+        "primary_etf": {
+          "code": "515880",
+          "name": "通信ETF",
+          "pct_chg": 1.63,
+          "liquidity_grade": "高",
+          "has_pure_etf": true
+        }
+      }
+    ],
+    "risk_alerts": [
+      {
+        "code": "801230",
+        "name": "综合",
+        "regime": "底部筑底预警",
+        "total_score": 32,
+        "pct_chg": -0.59,
+        "signals": [],
+        "warnings": [
+          {
+            "code": "div_unconfirmed",
+            "level": "warn",
+            "label": "背离未确认",
+            "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+          },
+          {
+            "code": "etf_liq",
+            "level": "info",
+            "label": "无纯正行业ETF",
+            "detail": "综合行业成分分散，市场无对应纯正行业ETF"
+          },
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          },
+          {
+            "code": "fund_risk",
+            "level": "danger",
+            "label": "基本面排雷警示",
+            "detail": "ST风险股偏多(2家/10.0%)；板块亏损股占比较高(35.0%)；高股权质押(≥30%)个股达 2 家(10.0%)"
+          }
+        ],
+        "rr_ratio": 9.65,
+        "stop_loss_pct": 4.95,
+        "checklist_pass": 1,
+        "primary_etf": {
+          "code": "",
+          "name": "无纯正ETF",
+          "pct_chg": null,
+          "liquidity_grade": "-",
+          "has_pure_etf": false
+        }
+      },
+      {
+        "code": "801180",
+        "name": "房地产",
+        "regime": "底部筑底预警",
+        "total_score": 28,
+        "pct_chg": -1.0,
+        "signals": [],
+        "warnings": [
+          {
+            "code": "div_unconfirmed",
+            "level": "warn",
+            "label": "背离未确认",
+            "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+          },
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          },
+          {
+            "code": "fund_risk",
+            "level": "danger",
+            "label": "基本面排雷警示",
+            "detail": "ST风险股偏多(9家/9.5%)；板块亏损股占比较高(69.5%)；高股权质押(≥30%)个股达 5 家(5.3%)"
+          }
+        ],
+        "rr_ratio": 10.39,
+        "stop_loss_pct": 3.71,
+        "checklist_pass": 1,
+        "primary_etf": {
+          "code": "512200",
+          "name": "房地产ETF",
+          "pct_chg": -1.12,
+          "liquidity_grade": "中",
+          "has_pure_etf": true
+        }
+      },
+      {
+        "code": "801720",
+        "name": "建筑装饰",
+        "regime": "弱势下跌",
+        "total_score": 24,
+        "pct_chg": -0.33,
+        "signals": [],
+        "warnings": [
+          {
+            "code": "etf_liq",
+            "level": "info",
+            "label": "ETF流动性偏低",
+            "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+          },
+          {
+            "code": "mkt_headwind",
+            "level": "danger",
+            "label": "大盘逆风",
+            "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+          },
+          {
+            "code": "fund_risk",
+            "level": "danger",
+            "label": "基本面排雷警示",
+            "detail": "高估值防杀估值(PE 5年分位 88%)；ST风险股偏多(16家/11.0%)；板块亏损股占比较高(44.5%)"
+          }
+        ],
+        "rr_ratio": 8.48,
+        "stop_loss_pct": 2.28,
+        "checklist_pass": 1,
+        "primary_etf": {
+          "code": "516970",
+          "name": "基建50ETF",
+          "pct_chg": -0.62,
+          "liquidity_grade": "低",
+          "has_pure_etf": true
+        }
+      }
+    ]
+  },
+  "sectors": [
+    {
+      "code": "801780",
+      "name": "银行",
+      "group": "金融地产",
+      "date": "2026-12-29",
+      "close": 4548.95,
+      "pct_chg": 1.06,
+      "pct_5d": 3.12,
+      "pct_20d": 1.04,
+      "regime": "缩量变盘前夕",
+      "total_score": 85,
+      "dim_scores": {
+        "trend": 92,
+        "momentum": 87,
+        "volume": 77,
+        "osc": 85
+      },
+      "w_bull": true,
+      "d_bull": true,
+      "resonance": "周日共振多",
+      "signals": [
+        "主升回踩买点",
+        "缩量变盘蓄势"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 3,
+      "rr_ratio": 2.0,
+      "rr_grade": "达标(≥2:1)",
+      "stop_loss_pct": 2.06,
+      "ref_stop": 4455.15,
+      "resistance": 4736.55,
+      "upside_pct": 4.12,
+      "up_ratio_pct": 92.9,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 2.32,
+      "pe": 6.87,
+      "pe_pctile_5y": 97.9,
+      "pb": 0.55,
+      "pb_pctile_5y": 82.6,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 97.81,
+        "rs_momentum": 100.69,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 102.91,
+            "rs_momentum": 99.92
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 99.34,
+            "rs_momentum": 97.45
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.41,
+            "rs_momentum": 94.52
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 95.52,
+            "rs_momentum": 95.74
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 97.0,
+            "rs_momentum": 99.02
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 97.81,
+            "rs_momentum": 100.69
+          }
+        ]
+      },
+      "rps20": 51.6,
+      "rps60": 96.8,
+      "primary_etf": {
+        "code": "512800",
+        "name": "银行ETF",
+        "pct_chg": 0.76,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周多",
+          "tone": "bull"
+        },
+        "ema_align": {
+          "text": "多头排列",
+          "tone": "bull"
+        },
+        "adx": {
+          "val": 18.2,
+          "text": "18(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零上金叉",
+          "tone": "bull"
+        },
+        "rps20": {
+          "val": 52.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 1.06,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线上",
+          "tone": "bull"
+        },
+        "rsi": {
+          "val": 64.5,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "86/72",
+          "tone": "bull"
+        },
+        "bbw_pctile": {
+          "val": 8.0,
+          "text": "8%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.06,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801120",
+      "name": "食品饮料",
+      "group": "消费",
+      "date": "2026-12-29",
+      "close": 15426.66,
+      "pct_chg": 0.51,
+      "pct_5d": -0.9,
+      "pct_20d": 5.09,
+      "regime": "单边上升",
+      "total_score": 83,
+      "dim_scores": {
+        "trend": 100,
+        "momentum": 73,
+        "volume": 71,
+        "osc": 72
+      },
+      "w_bull": true,
+      "d_bull": true,
+      "resonance": "周日共振多",
+      "signals": [
+        "主升回踩买点"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 1.61,
+      "rr_grade": "不足(<2:1)",
+      "stop_loss_pct": 2.28,
+      "ref_stop": 15074.57,
+      "resistance": 15991.26,
+      "upside_pct": 3.66,
+      "up_ratio_pct": 77.9,
+      "big_up_count": 4,
+      "limit_up_count": 2,
+      "amount_share_pct": 2.05,
+      "pe": 23.82,
+      "pe_pctile_5y": 53.9,
+      "pb": 3.59,
+      "pb_pctile_5y": 12.4,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 100.23,
+        "rs_momentum": 97.99,
+        "quadrant": "走弱",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 102.66,
+            "rs_momentum": 97.17
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 101.34,
+            "rs_momentum": 97.15
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 102.52,
+            "rs_momentum": 98.12
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 101.49,
+            "rs_momentum": 99.4
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 100.67,
+            "rs_momentum": 98.57
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 100.23,
+            "rs_momentum": 97.99
+          }
+        ]
+      },
+      "rps20": 96.8,
+      "rps60": 100.0,
+      "primary_etf": {
+        "code": "512690",
+        "name": "酒ETF",
+        "pct_chg": 0.86,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周多",
+          "tone": "bull"
+        },
+        "ema_align": {
+          "text": "多头排列",
+          "tone": "bull"
+        },
+        "adx": {
+          "val": 25.6,
+          "text": "26(强多)",
+          "tone": "bull"
+        },
+        "macd": {
+          "text": "零上回调",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 97.0,
+          "tone": "bull"
+        },
+        "vol_ratio": {
+          "val": 0.64,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线上",
+          "tone": "bull"
+        },
+        "rsi": {
+          "val": 57.0,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "38/38",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 49.0,
+          "text": "49%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 2.28,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801170",
+      "name": "交通运输",
+      "group": "红利防御",
+      "date": "2026-12-29",
+      "close": 2088.12,
+      "pct_chg": -0.8,
+      "pct_5d": 0.23,
+      "pct_20d": 3.82,
+      "regime": "单边上升",
+      "total_score": 81,
+      "dim_scores": {
+        "trend": 92,
+        "momentum": 85,
+        "volume": 56,
+        "osc": 72
+      },
+      "w_bull": true,
+      "d_bull": true,
+      "resonance": "周日共振多",
+      "signals": [],
+      "recent_signals": [
+        "主升回踩买点"
+      ],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 3,
+      "rr_ratio": 1.54,
+      "rr_grade": "不足(<2:1)",
+      "stop_loss_pct": 1.58,
+      "ref_stop": 2055.14,
+      "resistance": 2139.07,
+      "upside_pct": 2.44,
+      "up_ratio_pct": 32.8,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 1.77,
+      "pe": 16.2,
+      "pe_pctile_5y": 64.9,
+      "pb": 1.2,
+      "pb_pctile_5y": 12.4,
+      "fund_status": "pass",
+      "fund_label": "安全垫较厚",
+      "rrg": {
+        "rs_ratio": 99.9,
+        "rs_momentum": 102.83,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 99.33,
+            "rs_momentum": 94.71
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 96.16,
+            "rs_momentum": 93.31
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.14,
+            "rs_momentum": 94.91
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 97.27,
+            "rs_momentum": 99.42
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 99.33,
+            "rs_momentum": 102.5
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 99.9,
+            "rs_momentum": 102.83
+          }
+        ]
+      },
+      "rps20": 77.4,
+      "rps60": 90.3,
+      "primary_etf": {
+        "code": "159666",
+        "name": "交通运输ETF",
+        "pct_chg": -0.69,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周多",
+          "tone": "bull"
+        },
+        "ema_align": {
+          "text": "多头排列",
+          "tone": "bull"
+        },
+        "adx": {
+          "val": 10.6,
+          "text": "11(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零上金叉",
+          "tone": "bull"
+        },
+        "rps20": {
+          "val": 77.0,
+          "tone": "bull"
+        },
+        "vol_ratio": {
+          "val": 0.96,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线上",
+          "tone": "bull"
+        },
+        "rsi": {
+          "val": 54.9,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "80/77",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 31.0,
+          "text": "31%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 1.58,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801110",
+      "name": "家用电器",
+      "group": "消费",
+      "date": "2026-12-29",
+      "close": 8948.92,
+      "pct_chg": 0.49,
+      "pct_5d": -0.64,
+      "pct_20d": 2.76,
+      "regime": "单边上升",
+      "total_score": 75,
+      "dim_scores": {
+        "trend": 100,
+        "momentum": 61,
+        "volume": 49,
+        "osc": 72
+      },
+      "w_bull": true,
+      "d_bull": true,
+      "resonance": "周日共振多",
+      "signals": [
+        "主升回踩买点"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 1.68,
+      "rr_grade": "不足(<2:1)",
+      "stop_loss_pct": 1.68,
+      "ref_stop": 8798.18,
+      "resistance": 9201.92,
+      "upside_pct": 2.83,
+      "up_ratio_pct": 69.2,
+      "big_up_count": 4,
+      "limit_up_count": 2,
+      "amount_share_pct": 1.8,
+      "pe": 16.04,
+      "pe_pctile_5y": 93.1,
+      "pb": 2.32,
+      "pb_pctile_5y": 27.2,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 100.69,
+        "rs_momentum": 98.2,
+        "quadrant": "走弱",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 104.37,
+            "rs_momentum": 99.0
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 102.27,
+            "rs_momentum": 97.71
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 102.68,
+            "rs_momentum": 96.61
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 101.83,
+            "rs_momentum": 98.05
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 101.22,
+            "rs_momentum": 98.57
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 100.69,
+            "rs_momentum": 98.2
+          }
+        ]
+      },
+      "rps20": 67.7,
+      "rps60": 93.5,
+      "primary_etf": {
+        "code": "159996",
+        "name": "家电ETF",
+        "pct_chg": 0.65,
+        "liquidity_grade": "中",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周多",
+          "tone": "bull"
+        },
+        "ema_align": {
+          "text": "多头排列",
+          "tone": "bull"
+        },
+        "adx": {
+          "val": 22.7,
+          "text": "23(强多)",
+          "tone": "bull"
+        },
+        "macd": {
+          "text": "零上回调",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 68.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.67,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 55.1,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "30/32",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 31.0,
+          "text": "31%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 1.68,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801750",
+      "name": "计算机",
+      "group": "科技成长",
+      "date": "2026-12-29",
+      "close": 4008.32,
+      "pct_chg": 2.41,
+      "pct_5d": -1.11,
+      "pct_20d": 4.51,
+      "regime": "缩量变盘前夕",
+      "total_score": 60,
+      "dim_scores": {
+        "trend": 25,
+        "momentum": 71,
+        "volume": 65,
+        "osc": 85
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周空日弹",
+      "signals": [
+        "缩量变盘蓄势"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "tf_conflict",
+          "level": "danger",
+          "label": "周日冲突",
+          "detail": "日线转强或出信号，但周线仍处于EMA20下方空头压制，须防弱反弹。"
+        },
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 3.95,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.95,
+      "ref_stop": 3890.02,
+      "resistance": 4475.09,
+      "upside_pct": 11.65,
+      "up_ratio_pct": 92.1,
+      "big_up_count": 70,
+      "limit_up_count": 16,
+      "amount_share_pct": 10.62,
+      "pe": 54.79,
+      "pe_pctile_5y": 33.0,
+      "pb": 3.27,
+      "pb_pctile_5y": 32.0,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 102.77,
+        "rs_momentum": 99.54,
+        "quadrant": "走弱",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 92.39,
+            "rs_momentum": 91.7
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 100.41,
+            "rs_momentum": 98.05
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 104.59,
+            "rs_momentum": 109.09
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 102.72,
+            "rs_momentum": 104.84
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 103.19,
+            "rs_momentum": 100.24
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 102.77,
+            "rs_momentum": 99.54
+          }
+        ]
+      },
+      "rps20": 83.9,
+      "rps60": 71.0,
+      "primary_etf": {
+        "code": "512720",
+        "name": "计算机ETF",
+        "pct_chg": 1.66,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "站上20日",
+          "tone": "neutral"
+        },
+        "adx": {
+          "val": 13.0,
+          "text": "13(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零上回调",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 84.0,
+          "tone": "bull"
+        },
+        "vol_ratio": {
+          "val": 0.99,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 50.9,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "27/29",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 1.0,
+          "text": "1%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.95,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801880",
+      "name": "汽车",
+      "group": "制造",
+      "date": "2026-12-29",
+      "close": 5737.32,
+      "pct_chg": 1.15,
+      "pct_5d": -2.2,
+      "pct_20d": 3.44,
+      "regime": "区间震荡",
+      "total_score": 59,
+      "dim_scores": {
+        "trend": 25,
+        "momentum": 78,
+        "volume": 72,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 3.21,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 3.78,
+      "ref_stop": 5520.38,
+      "resistance": 6432.87,
+      "upside_pct": 12.12,
+      "up_ratio_pct": 68.8,
+      "big_up_count": 20,
+      "limit_up_count": 8,
+      "amount_share_pct": 4.86,
+      "pe": 24.42,
+      "pe_pctile_5y": 17.7,
+      "pb": 1.92,
+      "pb_pctile_5y": 6.3,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 102.78,
+        "rs_momentum": 103.54,
+        "quadrant": "领先",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 93.2,
+            "rs_momentum": 89.51
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.26,
+            "rs_momentum": 92.79
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.3,
+            "rs_momentum": 98.67
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 100.88,
+            "rs_momentum": 104.53
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 103.41,
+            "rs_momentum": 104.79
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 102.78,
+            "rs_momentum": 103.54
+          }
+        ]
+      },
+      "rps20": 71.0,
+      "rps60": 61.3,
+      "primary_etf": {
+        "code": "516110",
+        "name": "汽车ETF",
+        "pct_chg": 0.95,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 15.0,
+          "text": "15(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零上金叉",
+          "tone": "bull"
+        },
+        "rps20": {
+          "val": 71.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.88,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线上",
+          "tone": "bull"
+        },
+        "rsi": {
+          "val": 49.2,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "36/53",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 33.0,
+          "text": "33%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 3.78,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801960",
+      "name": "石油石化",
+      "group": "红利防御",
+      "date": "2026-12-29",
+      "close": 2573.18,
+      "pct_chg": -0.24,
+      "pct_5d": -0.36,
+      "pct_20d": 1.48,
+      "regime": "缩量变盘前夕",
+      "total_score": 52,
+      "dim_scores": {
+        "trend": 15,
+        "momentum": 52,
+        "volume": 61,
+        "osc": 85
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周空日弹",
+      "signals": [
+        "缩量变盘蓄势"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "tf_conflict",
+          "level": "danger",
+          "label": "周日冲突",
+          "detail": "日线转强或出信号，但周线仍处于EMA20下方空头压制，须防弱反弹。"
+        },
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 4,
+      "rr_ratio": 3.86,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.2,
+      "ref_stop": 2516.61,
+      "resistance": 2791.56,
+      "upside_pct": 8.49,
+      "up_ratio_pct": 55.6,
+      "big_up_count": 1,
+      "limit_up_count": 0,
+      "amount_share_pct": 0.67,
+      "pe": 13.78,
+      "pe_pctile_5y": 29.1,
+      "pb": 1.3,
+      "pb_pctile_5y": 55.1,
+      "fund_status": "pass",
+      "fund_label": "安全垫较厚",
+      "rrg": {
+        "rs_ratio": 99.15,
+        "rs_momentum": 103.34,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 94.2,
+            "rs_momentum": 94.74
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 93.91,
+            "rs_momentum": 97.88
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 95.42,
+            "rs_momentum": 100.81
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 96.64,
+            "rs_momentum": 103.2
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 98.7,
+            "rs_momentum": 103.51
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 99.15,
+            "rs_momentum": 103.34
+          }
+        ]
+      },
+      "rps20": 58.1,
+      "rps60": 83.9,
+      "primary_etf": {
+        "code": "561360",
+        "name": "石油ETF",
+        "pct_chg": -0.08,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "站上20日",
+          "tone": "neutral"
+        },
+        "adx": {
+          "val": 17.3,
+          "text": "17(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下反弹",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 58.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.77,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线上",
+          "tone": "bull"
+        },
+        "rsi": {
+          "val": 50.1,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "64/68",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 12.0,
+          "text": "12%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.2,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801890",
+      "name": "机械设备",
+      "group": "制造",
+      "date": "2026-12-29",
+      "close": 1750.51,
+      "pct_chg": 1.12,
+      "pct_5d": -2.12,
+      "pct_20d": 1.74,
+      "regime": "缩量变盘前夕",
+      "total_score": 50,
+      "dim_scores": {
+        "trend": 15,
+        "momentum": 25,
+        "volume": 76,
+        "osc": 85
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [
+        "缩量变盘蓄势"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 4,
+      "rr_ratio": 5.95,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 4.81,
+      "ref_stop": 1666.35,
+      "resistance": 2251.17,
+      "upside_pct": 28.6,
+      "up_ratio_pct": 77.5,
+      "big_up_count": 36,
+      "limit_up_count": 8,
+      "amount_share_pct": 9.41,
+      "pe": 33.83,
+      "pe_pctile_5y": 70.0,
+      "pb": 2.57,
+      "pb_pctile_5y": 63.9,
+      "fund_status": "pass",
+      "fund_label": "安全垫较厚",
+      "rrg": {
+        "rs_ratio": 102.55,
+        "rs_momentum": 102.08,
+        "quadrant": "领先",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 94.04,
+            "rs_momentum": 96.03
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 98.1,
+            "rs_momentum": 99.67
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 100.09,
+            "rs_momentum": 108.29
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 102.33,
+            "rs_momentum": 106.17
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 102.67,
+            "rs_momentum": 103.2
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 102.55,
+            "rs_momentum": 102.08
+          }
+        ]
+      },
+      "rps20": 61.3,
+      "rps60": 22.6,
+      "primary_etf": {
+        "code": "159886",
+        "name": "机械ETF",
+        "pct_chg": -0.57,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 20.7,
+          "text": "21(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 61.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.82,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线上",
+          "tone": "bull"
+        },
+        "rsi": {
+          "val": 46.3,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "26/35",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 8.0,
+          "text": "8%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 4.81,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801950",
+      "name": "煤炭",
+      "group": "红利防御",
+      "date": "2026-12-29",
+      "close": 3228.32,
+      "pct_chg": -0.96,
+      "pct_5d": -1.86,
+      "pct_20d": 1.17,
+      "regime": "缩量变盘前夕",
+      "total_score": 49,
+      "dim_scores": {
+        "trend": 5,
+        "momentum": 76,
+        "volume": 38,
+        "osc": 85
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [
+        "缩量变盘蓄势"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 2.87,
+      "rr_grade": "达标(≥2:1)",
+      "stop_loss_pct": 2.71,
+      "ref_stop": 3140.89,
+      "resistance": 3479.19,
+      "upside_pct": 7.77,
+      "up_ratio_pct": 6.1,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 0.56,
+      "pe": 16.45,
+      "pe_pctile_5y": 78.4,
+      "pb": 1.49,
+      "pb_pctile_5y": 75.3,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 99.16,
+        "rs_momentum": 103.47,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 95.95,
+            "rs_momentum": 98.68
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.23,
+            "rs_momentum": 99.25
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.04,
+            "rs_momentum": 100.26
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 98.07,
+            "rs_momentum": 103.93
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 99.23,
+            "rs_momentum": 104.21
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 99.16,
+            "rs_momentum": 103.47
+          }
+        ]
+      },
+      "rps20": 54.8,
+      "rps60": 87.1,
+      "primary_etf": {
+        "code": "515220",
+        "name": "煤炭ETF",
+        "pct_chg": -1.08,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 14.9,
+          "text": "15(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零上金叉",
+          "tone": "bull"
+        },
+        "rps20": {
+          "val": 55.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.74,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线上",
+          "tone": "bull"
+        },
+        "rsi": {
+          "val": 47.0,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "30/47",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 13.0,
+          "text": "13%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.71,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801150",
+      "name": "医药生物",
+      "group": "医药",
+      "date": "2026-12-29",
+      "close": 7094.11,
+      "pct_chg": 0.26,
+      "pct_5d": -2.57,
+      "pct_20d": 3.54,
+      "regime": "区间震荡",
+      "total_score": 48,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 37,
+        "volume": 52,
+        "osc": 75
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 5.08,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.74,
+      "ref_stop": 6899.4,
+      "resistance": 8082.3,
+      "upside_pct": 13.93,
+      "up_ratio_pct": 63.8,
+      "big_up_count": 10,
+      "limit_up_count": 1,
+      "amount_share_pct": 5.32,
+      "pe": 28.53,
+      "pe_pctile_5y": 42.9,
+      "pb": 2.37,
+      "pb_pctile_5y": 9.8,
+      "fund_status": "pass",
+      "fund_label": "安全垫较厚",
+      "rrg": {
+        "rs_ratio": 98.12,
+        "rs_momentum": 102.21,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 94.39,
+            "rs_momentum": 92.9
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.38,
+            "rs_momentum": 93.41
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.63,
+            "rs_momentum": 98.97
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 97.57,
+            "rs_momentum": 104.27
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 98.61,
+            "rs_momentum": 103.45
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.12,
+            "rs_momentum": 102.21
+          }
+        ]
+      },
+      "rps20": 74.2,
+      "rps60": 64.5,
+      "primary_etf": {
+        "code": "512010",
+        "name": "医药ETF",
+        "pct_chg": 0.0,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 11.9,
+          "text": "12(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 74.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.79,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 42.2,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "23/33",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 1.0,
+          "text": "1%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.74,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801790",
+      "name": "非银金融",
+      "group": "金融地产",
+      "date": "2026-12-29",
+      "close": 1612.03,
+      "pct_chg": 0.22,
+      "pct_5d": 0.55,
+      "pct_20d": -2.72,
+      "regime": "缩量变盘前夕",
+      "total_score": 47,
+      "dim_scores": {
+        "trend": 15,
+        "momentum": 54,
+        "volume": 41,
+        "osc": 85
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [
+        "底部背离预警",
+        "缩量变盘蓄势"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 4.91,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 1.73,
+      "ref_stop": 1584.22,
+      "resistance": 1749.05,
+      "upside_pct": 8.5,
+      "up_ratio_pct": 39.0,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 1.91,
+      "pe": 11.06,
+      "pe_pctile_5y": 5.2,
+      "pb": 1.0,
+      "pb_pctile_5y": 10.0,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 98.78,
+        "rs_momentum": 100.86,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 101.02,
+            "rs_momentum": 97.49
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 98.43,
+            "rs_momentum": 96.49
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.79,
+            "rs_momentum": 96.01
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 95.76,
+            "rs_momentum": 97.0
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 97.77,
+            "rs_momentum": 99.53
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.78,
+            "rs_momentum": 100.86
+          }
+        ]
+      },
+      "rps20": 16.1,
+      "rps60": 77.4,
+      "primary_etf": {
+        "code": "512880",
+        "name": "证券ETF",
+        "pct_chg": -0.1,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 18.0,
+          "text": "18(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下反弹",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 16.0,
+          "tone": "bear"
+        },
+        "vol_ratio": {
+          "val": 0.89,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 47.3,
+          "tone": "bull"
+        },
+        "kdj": {
+          "val": "55/40",
+          "tone": "bull"
+        },
+        "bbw_pctile": {
+          "val": 12.0,
+          "text": "12%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 1.73,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801770",
+      "name": "通信",
+      "group": "科技成长",
+      "date": "2026-12-29",
+      "close": 4142.69,
+      "pct_chg": 1.84,
+      "pct_5d": -4.06,
+      "pct_20d": -12.81,
+      "regime": "底部筑底预警",
+      "total_score": 44,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 15,
+        "volume": 75,
+        "osc": 68
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [
+        "底部背离预警"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "div_unconfirmed",
+          "level": "warn",
+          "label": "背离未确认",
+          "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 22.89,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 3.94,
+      "ref_stop": 3979.54,
+      "resistance": 7879.6,
+      "upside_pct": 90.2,
+      "up_ratio_pct": 87.2,
+      "big_up_count": 10,
+      "limit_up_count": 3,
+      "amount_share_pct": 6.93,
+      "pe": 25.6,
+      "pe_pctile_5y": 5.0,
+      "pb": 3.08,
+      "pb_pctile_5y": 71.2,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 99.88,
+        "rs_momentum": 100.74,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 96.66,
+            "rs_momentum": 101.99
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 98.74,
+            "rs_momentum": 103.06
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 99.02,
+            "rs_momentum": 103.33
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 100.23,
+            "rs_momentum": 101.97
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 99.83,
+            "rs_momentum": 101.05
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 99.88,
+            "rs_momentum": 100.74
+          }
+        ]
+      },
+      "rps20": 3.2,
+      "rps60": 3.2,
+      "primary_etf": {
+        "code": "515880",
+        "name": "通信ETF",
+        "pct_chg": 1.63,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 23.8,
+          "text": "24(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 3.0,
+          "tone": "bear"
+        },
+        "vol_ratio": {
+          "val": 0.79,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线上",
+          "tone": "bull"
+        },
+        "rsi": {
+          "val": 39.1,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "16/20",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 44.0,
+          "text": "44%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 3.94,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801130",
+      "name": "纺织服饰",
+      "group": "消费",
+      "date": "2026-12-29",
+      "close": 1420.75,
+      "pct_chg": 0.48,
+      "pct_5d": -2.83,
+      "pct_20d": 6.17,
+      "regime": "区间震荡",
+      "total_score": 43,
+      "dim_scores": {
+        "trend": 15,
+        "momentum": 49,
+        "volume": 45,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "无纯正行业ETF",
+          "detail": "A股暂无纯正高流动性纺织服饰单行业ETF，提供主要消费ETF作宽口径参考，实操建议结合行业龙头"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 4.58,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 1.97,
+      "ref_stop": 1392.83,
+      "resistance": 1549.1,
+      "upside_pct": 9.03,
+      "up_ratio_pct": 61.9,
+      "big_up_count": 3,
+      "limit_up_count": 1,
+      "amount_share_pct": 0.67,
+      "pe": 23.71,
+      "pe_pctile_5y": 56.9,
+      "pb": 1.64,
+      "pb_pctile_5y": 21.1,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 99.96,
+        "rs_momentum": 101.31,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 91.99,
+            "rs_momentum": 89.99
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.04,
+            "rs_momentum": 91.33
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 98.58,
+            "rs_momentum": 100.17
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 101.81,
+            "rs_momentum": 107.14
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 101.39,
+            "rs_momentum": 103.51
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 99.96,
+            "rs_momentum": 101.31
+          }
+        ]
+      },
+      "rps20": 100.0,
+      "rps60": 74.2,
+      "primary_etf": {
+        "code": "159928",
+        "name": "消费ETF(参考)",
+        "pct_chg": 0.56,
+        "liquidity_grade": "高",
+        "has_pure_etf": false
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 18.1,
+          "text": "18(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 100.0,
+          "tone": "bull"
+        },
+        "vol_ratio": {
+          "val": 0.72,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 44.5,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "19/30",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 38.0,
+          "text": "38%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 1.97,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801740",
+      "name": "国防军工",
+      "group": "科技成长",
+      "date": "2026-12-29",
+      "close": 1387.67,
+      "pct_chg": 0.86,
+      "pct_5d": -1.99,
+      "pct_20d": -0.56,
+      "regime": "缩量变盘前夕",
+      "total_score": 42,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 42,
+        "volume": 56,
+        "osc": 75
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [
+        "缩量变盘蓄势"
+      ],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 11.47,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.12,
+      "ref_stop": 1358.22,
+      "resistance": 1725.15,
+      "upside_pct": 24.32,
+      "up_ratio_pct": 85.2,
+      "big_up_count": 13,
+      "limit_up_count": 2,
+      "amount_share_pct": 2.46,
+      "pe": 48.9,
+      "pe_pctile_5y": 12.7,
+      "pb": 2.62,
+      "pb_pctile_5y": 10.5,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 98.94,
+        "rs_momentum": 103.1,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 93.4,
+            "rs_momentum": 93.38
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 96.16,
+            "rs_momentum": 96.24
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.14,
+            "rs_momentum": 103.99
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 97.4,
+            "rs_momentum": 104.55
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 98.51,
+            "rs_momentum": 103.23
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.94,
+            "rs_momentum": 103.1
+          }
+        ]
+      },
+      "rps20": 35.5,
+      "rps60": 35.5,
+      "primary_etf": {
+        "code": "512660",
+        "name": "军工ETF",
+        "pct_chg": 0.96,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 28.2,
+          "text": "28(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下反弹",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 36.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.74,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 44.7,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "29/29",
+          "tone": "bull"
+        },
+        "bbw_pctile": {
+          "val": 8.0,
+          "text": "8%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.12,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801200",
+      "name": "商贸零售",
+      "group": "消费",
+      "date": "2026-12-29",
+      "close": 1535.76,
+      "pct_chg": -0.37,
+      "pct_5d": -5.37,
+      "pct_20d": 0.03,
+      "regime": "底部筑底预警",
+      "total_score": 40,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 30,
+        "volume": 47,
+        "osc": 68
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "div_unconfirmed",
+          "level": "warn",
+          "label": "背离未确认",
+          "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+        },
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "无纯正行业ETF",
+          "detail": "A股暂无纯正高流动性商贸零售单行业ETF，以主要消费ETF作近似参考"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 6.28,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 3.11,
+      "ref_stop": 1488.0,
+      "resistance": 1835.72,
+      "upside_pct": 19.53,
+      "up_ratio_pct": 64.6,
+      "big_up_count": 2,
+      "limit_up_count": 2,
+      "amount_share_pct": 0.76,
+      "pe": 28.72,
+      "pe_pctile_5y": 18.1,
+      "pb": 1.43,
+      "pb_pctile_5y": 9.0,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 96.15,
+        "rs_momentum": 100.68,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 92.07,
+            "rs_momentum": 89.93
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 93.23,
+            "rs_momentum": 92.3
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.91,
+            "rs_momentum": 99.74
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 97.89,
+            "rs_momentum": 104.76
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 97.19,
+            "rs_momentum": 102.34
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 96.15,
+            "rs_momentum": 100.68
+          }
+        ]
+      },
+      "rps20": 45.2,
+      "rps60": 45.2,
+      "primary_etf": {
+        "code": "159928",
+        "name": "消费ETF(参考)",
+        "pct_chg": 0.56,
+        "liquidity_grade": "高",
+        "has_pure_etf": false
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 20.5,
+          "text": "21(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 45.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.58,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 34.5,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "11/17",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 44.0,
+          "text": "44%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 3.11,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801760",
+      "name": "传媒",
+      "group": "科技成长",
+      "date": "2026-12-29",
+      "close": 593.37,
+      "pct_chg": 0.41,
+      "pct_5d": -5.05,
+      "pct_20d": -6.37,
+      "regime": "底部筑底预警",
+      "total_score": 38,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 18,
+        "volume": 52,
+        "osc": 68
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "div_unconfirmed",
+          "level": "warn",
+          "label": "背离未确认",
+          "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 5.45,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 4.57,
+      "ref_stop": 566.24,
+      "resistance": 741.26,
+      "upside_pct": 24.92,
+      "up_ratio_pct": 75.6,
+      "big_up_count": 2,
+      "limit_up_count": 1,
+      "amount_share_pct": 2.0,
+      "pe": 32.44,
+      "pe_pctile_5y": 31.0,
+      "pb": 2.23,
+      "pb_pctile_5y": 33.3,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 96.72,
+        "rs_momentum": 101.88,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 95.49,
+            "rs_momentum": 91.79
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.66,
+            "rs_momentum": 92.51
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 95.3,
+            "rs_momentum": 97.19
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 95.99,
+            "rs_momentum": 100.91
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 97.14,
+            "rs_momentum": 102.36
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 96.72,
+            "rs_momentum": 101.88
+          }
+        ]
+      },
+      "rps20": 6.5,
+      "rps60": 51.6,
+      "primary_etf": {
+        "code": "512980",
+        "name": "传媒ETF",
+        "pct_chg": 0.28,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 14.0,
+          "text": "14(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 6.0,
+          "tone": "bear"
+        },
+        "vol_ratio": {
+          "val": 0.56,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 39.2,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "15/24",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 32.0,
+          "text": "32%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 4.57,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801010",
+      "name": "农林牧渔",
+      "group": "消费",
+      "date": "2026-12-29",
+      "close": 2428.22,
+      "pct_chg": 0.37,
+      "pct_5d": -3.13,
+      "pct_20d": -0.39,
+      "regime": "底部筑底预警",
+      "total_score": 36,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 24,
+        "volume": 40,
+        "osc": 68
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "div_unconfirmed",
+          "level": "warn",
+          "label": "背离未确认",
+          "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 3.47,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.47,
+      "ref_stop": 2368.19,
+      "resistance": 2636.33,
+      "upside_pct": 8.57,
+      "up_ratio_pct": 51.0,
+      "big_up_count": 1,
+      "limit_up_count": 0,
+      "amount_share_pct": 1.56,
+      "pe": 83.02,
+      "pe_pctile_5y": 76.5,
+      "pb": 2.32,
+      "pb_pctile_5y": 15.9,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 94.46,
+        "rs_momentum": 98.65,
+        "quadrant": "滞后",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 96.83,
+            "rs_momentum": 97.95
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.23,
+            "rs_momentum": 91.47
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.34,
+            "rs_momentum": 95.66
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 97.52,
+            "rs_momentum": 104.05
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 95.96,
+            "rs_momentum": 102.07
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 94.46,
+            "rs_momentum": 98.65
+          }
+        ]
+      },
+      "rps20": 38.7,
+      "rps60": 80.6,
+      "primary_etf": {
+        "code": "159865",
+        "name": "养殖ETF",
+        "pct_chg": -0.19,
+        "liquidity_grade": "中",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 17.7,
+          "text": "18(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 39.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.72,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 37.9,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "17/23",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 37.0,
+          "text": "37%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 2.47,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801040",
+      "name": "钢铁",
+      "group": "周期",
+      "date": "2026-12-29",
+      "close": 1841.11,
+      "pct_chg": -1.09,
+      "pct_5d": -2.36,
+      "pct_20d": -0.09,
+      "regime": "底部筑底预警",
+      "total_score": 33,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 28,
+        "volume": 26,
+        "osc": 68
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [
+        "底部背离预警"
+      ],
+      "warnings": [
+        {
+          "code": "div_unconfirmed",
+          "level": "warn",
+          "label": "背离未确认",
+          "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+        },
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 7.5,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.44,
+      "ref_stop": 1796.12,
+      "resistance": 2178.07,
+      "upside_pct": 18.3,
+      "up_ratio_pct": 18.6,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 0.44,
+      "pe": 32.8,
+      "pe_pctile_5y": 81.3,
+      "pb": 0.85,
+      "pb_pctile_5y": 7.7,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 98.09,
+        "rs_momentum": 102.68,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 92.74,
+            "rs_momentum": 93.97
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 93.45,
+            "rs_momentum": 95.61
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 95.56,
+            "rs_momentum": 100.52
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 97.34,
+            "rs_momentum": 105.4
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 97.83,
+            "rs_momentum": 103.71
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.09,
+            "rs_momentum": 102.68
+          }
+        ]
+      },
+      "rps20": 41.9,
+      "rps60": 41.9,
+      "primary_etf": {
+        "code": "515210",
+        "name": "钢铁ETF",
+        "pct_chg": -0.7,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 37.9,
+          "text": "38(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 42.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.83,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 35.2,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "23/27",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 21.0,
+          "text": "21%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.44,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801050",
+      "name": "有色金属",
+      "group": "周期",
+      "date": "2026-12-29",
+      "close": 5903.48,
+      "pct_chg": 0.06,
+      "pct_5d": -3.15,
+      "pct_20d": 4.65,
+      "regime": "弱势下跌",
+      "total_score": 32,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 50,
+        "volume": 48,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 9.59,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 3.94,
+      "ref_stop": 5670.66,
+      "resistance": 8134.16,
+      "upside_pct": 37.79,
+      "up_ratio_pct": 54.3,
+      "big_up_count": 5,
+      "limit_up_count": 1,
+      "amount_share_pct": 4.76,
+      "pe": 12.05,
+      "pe_pctile_5y": 0.7,
+      "pb": 2.15,
+      "pb_pctile_5y": 26.6,
+      "fund_status": "pass",
+      "fund_label": "安全垫较厚",
+      "rrg": {
+        "rs_ratio": 101.3,
+        "rs_momentum": 104.03,
+        "quadrant": "领先",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 95.01,
+            "rs_momentum": 100.7
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 96.39,
+            "rs_momentum": 101.11
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 98.0,
+            "rs_momentum": 107.41
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 99.74,
+            "rs_momentum": 107.27
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 101.17,
+            "rs_momentum": 104.85
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 101.3,
+            "rs_momentum": 104.03
+          }
+        ]
+      },
+      "rps20": 90.3,
+      "rps60": 16.1,
+      "primary_etf": {
+        "code": "512400",
+        "name": "有色金属ETF",
+        "pct_chg": -0.08,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 21.8,
+          "text": "22(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下反弹",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 90.0,
+          "tone": "bull"
+        },
+        "vol_ratio": {
+          "val": 0.85,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 35.9,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "24/34",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 1.0,
+          "text": "1%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 3.94,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801230",
+      "name": "综合",
+      "group": "其他",
+      "date": "2026-12-29",
+      "close": 2910.71,
+      "pct_chg": -0.59,
+      "pct_5d": -7.39,
+      "pct_20d": -2.35,
+      "regime": "底部筑底预警",
+      "total_score": 32,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 12,
+        "volume": 37,
+        "osc": 68
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "div_unconfirmed",
+          "level": "warn",
+          "label": "背离未确认",
+          "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+        },
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "无纯正行业ETF",
+          "detail": "综合行业成分分散，市场无对应纯正行业ETF"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        },
+        {
+          "code": "fund_risk",
+          "level": "danger",
+          "label": "基本面排雷警示",
+          "detail": "ST风险股偏多(2家/10.0%)；板块亏损股占比较高(35.0%)；高股权质押(≥30%)个股达 2 家(10.0%)"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 9.65,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 4.95,
+      "ref_stop": 2766.58,
+      "resistance": 4300.44,
+      "upside_pct": 47.75,
+      "up_ratio_pct": 44.4,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 0.1,
+      "pe": 55.96,
+      "pe_pctile_5y": 57.8,
+      "pb": 1.74,
+      "pb_pctile_5y": 52.3,
+      "fund_status": "fail",
+      "fund_label": "排雷警示",
+      "rrg": {
+        "rs_ratio": 98.02,
+        "rs_momentum": 102.23,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 93.85,
+            "rs_momentum": 101.12
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 95.48,
+            "rs_momentum": 102.56
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.87,
+            "rs_momentum": 105.68
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 98.2,
+            "rs_momentum": 105.45
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 98.47,
+            "rs_momentum": 103.26
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.02,
+            "rs_momentum": 102.23
+          }
+        ]
+      },
+      "rps20": 19.4,
+      "rps60": 9.7,
+      "primary_etf": {
+        "code": "",
+        "name": "无纯正ETF",
+        "pct_chg": null,
+        "liquidity_grade": "-",
+        "has_pure_etf": false
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 29.6,
+          "text": "30(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 19.0,
+          "tone": "bear"
+        },
+        "vol_ratio": {
+          "val": 0.66,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 30.7,
+          "tone": "safe"
+        },
+        "kdj": {
+          "val": "11/20",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 45.0,
+          "text": "45%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 4.95,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801210",
+      "name": "社会服务",
+      "group": "消费",
+      "date": "2026-12-29",
+      "close": 6450.15,
+      "pct_chg": 1.35,
+      "pct_5d": -5.03,
+      "pct_20d": 4.57,
+      "regime": "弱势下跌",
+      "total_score": 31,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 40,
+        "volume": 54,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 5.25,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 3.28,
+      "ref_stop": 6238.3,
+      "resistance": 7561.55,
+      "upside_pct": 17.23,
+      "up_ratio_pct": 81.6,
+      "big_up_count": 6,
+      "limit_up_count": 3,
+      "amount_share_pct": 0.86,
+      "pe": 37.53,
+      "pe_pctile_5y": 19.4,
+      "pb": 2.22,
+      "pb_pctile_5y": 2.5,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 97.47,
+        "rs_momentum": 100.25,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 92.96,
+            "rs_momentum": 92.25
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.88,
+            "rs_momentum": 93.59
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 99.26,
+            "rs_momentum": 105.92
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 100.18,
+            "rs_momentum": 107.94
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 99.08,
+            "rs_momentum": 102.94
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 97.47,
+            "rs_momentum": 100.25
+          }
+        ]
+      },
+      "rps20": 87.1,
+      "rps60": 58.1,
+      "primary_etf": {
+        "code": "159766",
+        "name": "旅游ETF",
+        "pct_chg": -0.38,
+        "liquidity_grade": "中",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 21.7,
+          "text": "22(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 87.0,
+          "tone": "bull"
+        },
+        "vol_ratio": {
+          "val": 0.82,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 40.7,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "14/20",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 44.0,
+          "text": "44%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 3.28,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801140",
+      "name": "轻工制造",
+      "group": "制造",
+      "date": "2026-12-29",
+      "close": 1799.43,
+      "pct_chg": 0.31,
+      "pct_5d": -2.74,
+      "pct_20d": 5.09,
+      "regime": "弱势下跌",
+      "total_score": 31,
+      "dim_scores": {
+        "trend": 5,
+        "momentum": 40,
+        "volume": 48,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "无纯正行业ETF",
+          "detail": "A股暂无纯正高流动性轻工制造单行业ETF，提供建材ETF作地产链近似参考，实操建议关注细分龙头"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 6.59,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.94,
+      "ref_stop": 1746.53,
+      "resistance": 2147.99,
+      "upside_pct": 19.37,
+      "up_ratio_pct": 66.7,
+      "big_up_count": 6,
+      "limit_up_count": 1,
+      "amount_share_pct": 1.06,
+      "pe": 31.79,
+      "pe_pctile_5y": 80.2,
+      "pb": 1.57,
+      "pb_pctile_5y": 8.5,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 99.57,
+        "rs_momentum": 102.88,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 92.82,
+            "rs_momentum": 94.96
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.56,
+            "rs_momentum": 95.45
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.19,
+            "rs_momentum": 104.83
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 99.3,
+            "rs_momentum": 107.91
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 100.05,
+            "rs_momentum": 104.56
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 99.57,
+            "rs_momentum": 102.88
+          }
+        ]
+      },
+      "rps20": 93.5,
+      "rps60": 48.4,
+      "primary_etf": {
+        "code": "159745",
+        "name": "建材ETF(参考)",
+        "pct_chg": -1.29,
+        "liquidity_grade": "低",
+        "has_pure_etf": false
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 22.8,
+          "text": "23(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 94.0,
+          "tone": "bull"
+        },
+        "vol_ratio": {
+          "val": 0.85,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 41.8,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "22/31",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 11.0,
+          "text": "11%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.94,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801160",
+      "name": "公用事业",
+      "group": "红利防御",
+      "date": "2026-12-29",
+      "close": 2346.05,
+      "pct_chg": -0.73,
+      "pct_5d": -1.11,
+      "pct_20d": -1.13,
+      "regime": "底部筑底预警",
+      "total_score": 31,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 18,
+        "volume": 29,
+        "osc": 68
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [
+        "底部背离预警"
+      ],
+      "warnings": [
+        {
+          "code": "div_unconfirmed",
+          "level": "warn",
+          "label": "背离未确认",
+          "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 4.45,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 1.52,
+      "ref_stop": 2310.33,
+      "resistance": 2504.68,
+      "upside_pct": 6.76,
+      "up_ratio_pct": 25.0,
+      "big_up_count": 1,
+      "limit_up_count": 0,
+      "amount_share_pct": 1.87,
+      "pe": 24.2,
+      "pe_pctile_5y": 66.3,
+      "pb": 1.49,
+      "pb_pctile_5y": 13.0,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 97.01,
+        "rs_momentum": 99.45,
+        "quadrant": "滞后",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 100.99,
+            "rs_momentum": 98.01
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 98.96,
+            "rs_momentum": 96.51
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.86,
+            "rs_momentum": 95.2
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 97.29,
+            "rs_momentum": 97.18
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 96.88,
+            "rs_momentum": 99.1
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 97.01,
+            "rs_momentum": 99.45
+          }
+        ]
+      },
+      "rps20": 32.3,
+      "rps60": 67.7,
+      "primary_etf": {
+        "code": "159611",
+        "name": "电力ETF",
+        "pct_chg": -0.7,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 10.5,
+          "text": "10(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 32.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.7,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 37.9,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "19/21",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 37.0,
+          "text": "37%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 1.52,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801030",
+      "name": "基础化工",
+      "group": "周期",
+      "date": "2026-12-29",
+      "close": 3437.64,
+      "pct_chg": -0.14,
+      "pct_5d": -3.55,
+      "pct_20d": 4.21,
+      "regime": "弱势下跌",
+      "total_score": 28,
+      "dim_scores": {
+        "trend": 5,
+        "momentum": 33,
+        "volume": 40,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 8.46,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 3.13,
+      "ref_stop": 3329.95,
+      "resistance": 4347.74,
+      "upside_pct": 26.47,
+      "up_ratio_pct": 50.4,
+      "big_up_count": 8,
+      "limit_up_count": 1,
+      "amount_share_pct": 4.09,
+      "pe": 20.61,
+      "pe_pctile_5y": 44.0,
+      "pb": 1.74,
+      "pb_pctile_5y": 13.9,
+      "fund_status": "pass",
+      "fund_label": "安全垫较厚",
+      "rrg": {
+        "rs_ratio": 100.17,
+        "rs_momentum": 103.11,
+        "quadrant": "领先",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 93.09,
+            "rs_momentum": 96.13
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 95.6,
+            "rs_momentum": 98.3
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 97.47,
+            "rs_momentum": 107.73
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 99.43,
+            "rs_momentum": 107.65
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 100.42,
+            "rs_momentum": 104.41
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 100.17,
+            "rs_momentum": 103.11
+          }
+        ]
+      },
+      "rps20": 80.6,
+      "rps60": 29.0,
+      "primary_etf": {
+        "code": "159870",
+        "name": "化工ETF",
+        "pct_chg": -0.62,
+        "liquidity_grade": "中",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 26.6,
+          "text": "27(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 81.0,
+          "tone": "bull"
+        },
+        "vol_ratio": {
+          "val": 0.74,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 37.3,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "19/29",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 3.0,
+          "text": "3%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 3.13,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801180",
+      "name": "房地产",
+      "group": "金融地产",
+      "date": "2026-12-29",
+      "close": 1476.75,
+      "pct_chg": -1.0,
+      "pct_5d": -7.44,
+      "pct_20d": -3.02,
+      "regime": "底部筑底预警",
+      "total_score": 28,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 14,
+        "volume": 35,
+        "osc": 53
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "div_unconfirmed",
+          "level": "warn",
+          "label": "背离未确认",
+          "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        },
+        {
+          "code": "fund_risk",
+          "level": "danger",
+          "label": "基本面排雷警示",
+          "detail": "ST风险股偏多(9家/9.5%)；板块亏损股占比较高(69.5%)；高股权质押(≥30%)个股达 5 家(5.3%)"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 10.39,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 3.71,
+      "ref_stop": 1421.99,
+      "resistance": 2046.13,
+      "upside_pct": 38.56,
+      "up_ratio_pct": 39.5,
+      "big_up_count": 4,
+      "limit_up_count": 2,
+      "amount_share_pct": 0.97,
+      "pe": 9.9,
+      "pe_pctile_5y": 6.7,
+      "pb": 0.65,
+      "pb_pctile_5y": 12.0,
+      "fund_status": "fail",
+      "fund_label": "排雷警示",
+      "rrg": {
+        "rs_ratio": 96.57,
+        "rs_momentum": 100.97,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 93.23,
+            "rs_momentum": 97.42
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.76,
+            "rs_momentum": 98.86
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.96,
+            "rs_momentum": 103.52
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 97.48,
+            "rs_momentum": 104.92
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 97.13,
+            "rs_momentum": 102.14
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 96.57,
+            "rs_momentum": 100.97
+          }
+        ]
+      },
+      "rps20": 12.9,
+      "rps60": 25.8,
+      "primary_etf": {
+        "code": "512200",
+        "name": "房地产ETF",
+        "pct_chg": -1.12,
+        "liquidity_grade": "中",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 27.5,
+          "text": "28(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 13.0,
+          "tone": "bear"
+        },
+        "vol_ratio": {
+          "val": 0.94,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 25.7,
+          "tone": "safe"
+        },
+        "kdj": {
+          "val": "9/14",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 75.0,
+          "text": "75%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 3.71,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801970",
+      "name": "环保",
+      "group": "制造",
+      "date": "2026-12-29",
+      "close": 1519.01,
+      "pct_chg": 0.45,
+      "pct_5d": -1.98,
+      "pct_20d": -1.54,
+      "regime": "弱势下跌",
+      "total_score": 26,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 29,
+        "volume": 45,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 9.3,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.9,
+      "ref_stop": 1474.94,
+      "resistance": 1928.81,
+      "upside_pct": 26.98,
+      "up_ratio_pct": 61.6,
+      "big_up_count": 5,
+      "limit_up_count": 2,
+      "amount_share_pct": 0.84,
+      "pe": 20.58,
+      "pe_pctile_5y": 27.1,
+      "pb": 1.27,
+      "pb_pctile_5y": 10.7,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 99.38,
+        "rs_momentum": 103.01,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 92.56,
+            "rs_momentum": 98.2
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.86,
+            "rs_momentum": 100.43
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.68,
+            "rs_momentum": 108.08
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 98.32,
+            "rs_momentum": 106.48
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 99.21,
+            "rs_momentum": 104.02
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 99.38,
+            "rs_momentum": 103.01
+          }
+        ]
+      },
+      "rps20": 29.0,
+      "rps60": 32.3,
+      "primary_etf": {
+        "code": "512580",
+        "name": "环保ETF",
+        "pct_chg": -1.4,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 35.4,
+          "text": "35(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下反弹",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 29.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.99,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 39.2,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "20/26",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 13.0,
+          "text": "13%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.9,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801080",
+      "name": "电子",
+      "group": "科技成长",
+      "date": "2026-12-29",
+      "close": 5806.79,
+      "pct_chg": 0.9,
+      "pct_5d": -5.94,
+      "pct_20d": 2.3,
+      "regime": "弱势下跌",
+      "total_score": 24,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 6,
+        "volume": 52,
+        "osc": 60
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 9.11,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 6.51,
+      "ref_stop": 5428.72,
+      "resistance": 9251.65,
+      "upside_pct": 59.32,
+      "up_ratio_pct": 75.8,
+      "big_up_count": 16,
+      "limit_up_count": 1,
+      "amount_share_pct": 19.48,
+      "pe": 34.25,
+      "pe_pctile_5y": 23.9,
+      "pb": 3.9,
+      "pb_pctile_5y": 68.1,
+      "fund_status": "pass",
+      "fund_label": "安全垫较厚",
+      "rrg": {
+        "rs_ratio": 99.78,
+        "rs_momentum": 99.18,
+        "quadrant": "滞后",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 97.08,
+            "rs_momentum": 101.91
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 99.87,
+            "rs_momentum": 102.93
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 100.95,
+            "rs_momentum": 104.66
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 101.6,
+            "rs_momentum": 103.5
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 100.42,
+            "rs_momentum": 100.2
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 99.78,
+            "rs_momentum": 99.18
+          }
+        ]
+      },
+      "rps20": 64.5,
+      "rps60": 6.5,
+      "primary_etf": {
+        "code": "512480",
+        "name": "半导体ETF",
+        "pct_chg": 0.97,
+        "liquidity_grade": "高",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 21.1,
+          "text": "21(弱)",
+          "tone": "neutral"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 64.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.62,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 37.2,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "10/16",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 22.0,
+          "text": "22%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 6.51,
+          "tone": "warn"
+        }
+      }
+    },
+    {
+      "code": "801720",
+      "name": "建筑装饰",
+      "group": "周期",
+      "date": "2026-12-29",
+      "close": 1649.99,
+      "pct_chg": -0.33,
+      "pct_5d": -3.4,
+      "pct_20d": -1.76,
+      "regime": "弱势下跌",
+      "total_score": 24,
+      "dim_scores": {
+        "trend": 5,
+        "momentum": 13,
+        "volume": 44,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        },
+        {
+          "code": "fund_risk",
+          "level": "danger",
+          "label": "基本面排雷警示",
+          "detail": "高估值防杀估值(PE 5年分位 88%)；ST风险股偏多(16家/11.0%)；板块亏损股占比较高(44.5%)"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 8.48,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.28,
+      "ref_stop": 1612.43,
+      "resistance": 1969.0,
+      "upside_pct": 19.33,
+      "up_ratio_pct": 58.5,
+      "big_up_count": 4,
+      "limit_up_count": 3,
+      "amount_share_pct": 1.15,
+      "pe": 13.88,
+      "pe_pctile_5y": 88.3,
+      "pb": 0.6,
+      "pb_pctile_5y": 1.8,
+      "fund_status": "fail",
+      "fund_label": "排雷警示",
+      "rrg": {
+        "rs_ratio": 98.36,
+        "rs_momentum": 102.08,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 91.18,
+            "rs_momentum": 91.36
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 93.83,
+            "rs_momentum": 95.81
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.44,
+            "rs_momentum": 104.64
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 98.5,
+            "rs_momentum": 106.24
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 98.69,
+            "rs_momentum": 103.48
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.36,
+            "rs_momentum": 102.08
+          }
+        ]
+      },
+      "rps20": 22.6,
+      "rps60": 38.7,
+      "primary_etf": {
+        "code": "516970",
+        "name": "基建50ETF",
+        "pct_chg": -0.62,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 34.6,
+          "text": "35(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 23.0,
+          "tone": "bear"
+        },
+        "vol_ratio": {
+          "val": 0.73,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 36.8,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "16/26",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 31.0,
+          "text": "31%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 2.28,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801730",
+      "name": "电力设备",
+      "group": "科技成长",
+      "date": "2026-12-29",
+      "close": 6403.57,
+      "pct_chg": -1.27,
+      "pct_5d": -3.86,
+      "pct_20d": -4.53,
+      "regime": "弱势下跌",
+      "total_score": 24,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 22,
+        "volume": 43,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 12.1,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.94,
+      "ref_stop": 6215.19,
+      "resistance": 8680.57,
+      "upside_pct": 35.56,
+      "up_ratio_pct": 43.7,
+      "big_up_count": 11,
+      "limit_up_count": 3,
+      "amount_share_pct": 7.54,
+      "pe": 21.71,
+      "pe_pctile_5y": 21.2,
+      "pb": 2.04,
+      "pb_pctile_5y": 6.7,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 101.62,
+        "rs_momentum": 103.8,
+        "quadrant": "领先",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 94.25,
+            "rs_momentum": 96.22
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 95.39,
+            "rs_momentum": 95.03
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 96.41,
+            "rs_momentum": 99.12
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 99.76,
+            "rs_momentum": 104.31
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 101.64,
+            "rs_momentum": 104.84
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 101.62,
+            "rs_momentum": 103.8
+          }
+        ]
+      },
+      "rps20": 9.7,
+      "rps60": 19.4,
+      "primary_etf": {
+        "code": "516160",
+        "name": "新能源ETF",
+        "pct_chg": -1.9,
+        "liquidity_grade": "中",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 27.1,
+          "text": "27(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下反弹",
+          "tone": "neutral"
+        },
+        "rps20": {
+          "val": 10.0,
+          "tone": "bear"
+        },
+        "vol_ratio": {
+          "val": 0.91,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 35.9,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "20/29",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 2.0,
+          "text": "2%(压缩)",
+          "tone": "bull"
+        },
+        "atr_stop_pct": {
+          "val": 2.94,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801980",
+      "name": "美容护理",
+      "group": "消费",
+      "date": "2026-12-29",
+      "close": 2968.35,
+      "pct_chg": -1.4,
+      "pct_5d": -4.94,
+      "pct_20d": -1.62,
+      "regime": "弱势下跌",
+      "total_score": 23,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 18,
+        "volume": 41,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "无纯正行业ETF",
+          "detail": "A股暂无纯正美容护理单行业ETF，以主要消费ETF作宽口径参考，实操建议关注美妆医美龙头"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 2,
+      "rr_ratio": 5.83,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 3.32,
+      "ref_stop": 2869.9,
+      "resistance": 3543.1,
+      "upside_pct": 19.36,
+      "up_ratio_pct": 51.9,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 0.22,
+      "pe": 25.49,
+      "pe_pctile_5y": 1.8,
+      "pb": 2.09,
+      "pb_pctile_5y": 0.8,
+      "fund_status": "pass",
+      "fund_label": "安全垫较厚",
+      "rrg": {
+        "rs_ratio": 98.13,
+        "rs_momentum": 100.72,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 93.85,
+            "rs_momentum": 96.43
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 94.49,
+            "rs_momentum": 98.16
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 98.05,
+            "rs_momentum": 102.33
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 99.41,
+            "rs_momentum": 104.79
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 98.75,
+            "rs_momentum": 102.26
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.13,
+            "rs_momentum": 100.72
+          }
+        ]
+      },
+      "rps20": 25.8,
+      "rps60": 54.8,
+      "primary_etf": {
+        "code": "159928",
+        "name": "消费ETF(参考)",
+        "pct_chg": 0.56,
+        "liquidity_grade": "高",
+        "has_pure_etf": false
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 25.5,
+          "text": "26(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 26.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.82,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 36.6,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "11/17",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 67.0,
+          "text": "67%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 3.32,
+          "tone": "neutral"
+        }
+      }
+    },
+    {
+      "code": "801710",
+      "name": "建筑材料",
+      "group": "周期",
+      "date": "2026-12-29",
+      "close": 4423.23,
+      "pct_chg": -0.87,
+      "pct_5d": -4.35,
+      "pct_20d": 0.81,
+      "regime": "弱势下跌",
+      "total_score": 21,
+      "dim_scores": {
+        "trend": 0,
+        "momentum": 15,
+        "volume": 34,
+        "osc": 50
+      },
+      "w_bull": false,
+      "d_bull": false,
+      "resonance": "周日偏空",
+      "signals": [],
+      "recent_signals": [],
+      "warnings": [
+        {
+          "code": "etf_liq",
+          "level": "info",
+          "label": "ETF流动性偏低",
+          "detail": "主力对应ETF近20日均成交额低于5000万元，注意滑点与盘口深度。"
+        },
+        {
+          "code": "mkt_headwind",
+          "level": "danger",
+          "label": "大盘逆风",
+          "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
+        }
+      ],
+      "checklist_pass": 1,
+      "rr_ratio": 20.56,
+      "rr_grade": "优质(≥3:1)",
+      "stop_loss_pct": 2.09,
+      "ref_stop": 4330.82,
+      "resistance": 6324.5,
+      "upside_pct": 42.98,
+      "up_ratio_pct": 35.8,
+      "big_up_count": 0,
+      "limit_up_count": 0,
+      "amount_share_pct": 0.93,
+      "pe": 27.75,
+      "pe_pctile_5y": 71.7,
+      "pb": 1.18,
+      "pb_pctile_5y": 29.7,
+      "fund_status": "warn",
+      "fund_label": "局部需排雷",
+      "rrg": {
+        "rs_ratio": 98.73,
+        "rs_momentum": 100.55,
+        "quadrant": "改善",
+        "tail": [
+          {
+            "date": "2026-11-27",
+            "rs_ratio": 94.98,
+            "rs_momentum": 98.16
+          },
+          {
+            "date": "2026-12-04",
+            "rs_ratio": 97.0,
+            "rs_momentum": 99.46
+          },
+          {
+            "date": "2026-12-11",
+            "rs_ratio": 98.68,
+            "rs_momentum": 103.47
+          },
+          {
+            "date": "2026-12-18",
+            "rs_ratio": 99.61,
+            "rs_momentum": 104.72
+          },
+          {
+            "date": "2026-12-25",
+            "rs_ratio": 98.87,
+            "rs_momentum": 101.7
+          },
+          {
+            "date": "2027-01-01",
+            "rs_ratio": 98.73,
+            "rs_momentum": 100.55
+          }
+        ]
+      },
+      "rps20": 48.4,
+      "rps60": 12.9,
+      "primary_etf": {
+        "code": "159745",
+        "name": "建材ETF",
+        "pct_chg": -1.29,
+        "liquidity_grade": "低",
+        "has_pure_etf": true
+      },
+      "matrix": {
+        "w_trend": {
+          "text": "周空",
+          "tone": "bear"
+        },
+        "ema_align": {
+          "text": "空头排列",
+          "tone": "bear"
+        },
+        "adx": {
+          "val": 27.2,
+          "text": "27(强空)",
+          "tone": "bear"
+        },
+        "macd": {
+          "text": "零下走弱",
+          "tone": "bear"
+        },
+        "rps20": {
+          "val": 48.0,
+          "tone": "neutral"
+        },
+        "vol_ratio": {
+          "val": 0.75,
+          "tone": "neutral"
+        },
+        "obv": {
+          "text": "均线下",
+          "tone": "bear"
+        },
+        "rsi": {
+          "val": 33.9,
+          "tone": "neutral"
+        },
+        "kdj": {
+          "val": "12/16",
+          "tone": "bear"
+        },
+        "bbw_pctile": {
+          "val": 24.0,
+          "text": "24%(常态)",
+          "tone": "neutral"
+        },
+        "atr_stop_pct": {
+          "val": 2.09,
+          "tone": "neutral"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+name: 每日盘后自动更新并发布申万行业看板
+
+on:
+  # 每个交易日（周一至周五）北京时间 16:30（UTC 08:30）和 18:30（UTC 10:30）自动运行
+  # 16:30 抢先输出当日盘后快照；18:30 补齐申万估值归档与两融数据（无变化则自动跳过提交）
+  schedule:
+    - cron: '30 8 * * 1-5'
+    - cron: '30 10 * * 1-5'
+
+  # 修改配置文件（如 etf_mapping.json / strategy_params.json）或源码后自动重新生成并发布
+  push:
+    branches: ['main', 'master']
+    paths-ignore:
+      - 'data/fetch_log.json'
+      - 'data/sw_constituents.json'
+      - 'web/data/**'
+      - '**.md'
+
+  # 支持在 GitHub Actions 页面随时手动立即运行（可选强制刷新申万成分股）
+  workflow_dispatch:
+    inputs:
+      force_constituents:
+        description: '强制刷新申万31行业官方成分股映射（半年调样时可勾选）'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'sw-sector-radar-pages'
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 2. 安装 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: 3. 安装最小计算依赖 (pandas / numpy)
+        run: pip install -r requirements.txt
+
+      - name: 4. 恢复历史行情与5年估值增量缓存（大幅提速）
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: sw-radar-cache-${{ github.run_id }}
+          restore-keys: |
+            sw-radar-cache-
+
+      - name: 5. 采集申万31行业、ETF与全市场广度并生成静态JSON快照
+        env:
+          TZ: Asia/Shanghai
+        run: |
+          if [ "${{ inputs.force_constituents }}" = "true" ]; then
+            python src/build_snapshot.py --force-constituents
+          else
+            python src/build_snapshot.py
+          fi
+
+      - name: 6. 校验生成快照完整性（防止异常空数据覆盖线上站点）
+        run: |
+          python - <<'EOF'
+          import glob, json
+          with open('web/data/overview.json', 'r', encoding='utf-8') as f:
+              raw = f.read()
+          assert 'NaN' not in raw and 'Infinity' not in raw, 'NaN/Infinity detected'
+          ov = json.loads(raw)
+          cnt = len(ov.get('sectors', []))
+          files = glob.glob('web/data/sectors/*.json')
+          print('Verified trade_date=%s, sectors=%d, detail_files=%d' % (ov['meta']['trade_date'], cnt, len(files)))
+          assert cnt >= 28 and len(files) >= 28, f'Insufficient sectors built: {cnt}'
+          EOF
+
+      - name: 7. 将最新快照写回仓库（同步触发 EdgeOne/Cloudflare Pages 镜像更新）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/overview.json web/data/sectors data/fetch_log.json data/sw_constituents.json
+          if ! git diff --cached --quiet; then
+            TZ=Asia/Shanghai git commit -m "chore: 盘后自动更新申万行业技术分析数据 ($(date +'%Y-%m-%d %H:%M')) [skip ci]"
+            git push
+          else
+            echo "数据无变化，跳过提交。"
+          fi
+
+      - name: 8. 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 9. 打包 web/ 静态看板
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'web'
+
+      - name: 10. 发布到 GitHub Pages 公开网页
+        id: deployment
+        uses: actions/deploy-pages@v4

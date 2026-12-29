@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-12-29 17:57:34",
+  "modules": {
+    "sw_current": "ok(31)",
+    "sw_constituents": "cached_fresh",
+    "em_forecast": "ok",
+    "em_high_pledge": "ok",
+    "em_macro": {
+      "rzrq": "ok",
+      "bond10y": "ok"
+    },
+    "bench_sh000300": "ok(600)",
+    "bench_sh000985": "ok(600)",
+    "bench_sh000001": "ok(600)",
+    "sw_klines": "ok(31/31)",
+    "sw_valuations": "ok(31/31)",
+    "etf_klines": "ok(42/49)",
+    "qq_quotes": "ok(5273/5273)"
+  },
+  "degraded_items": [
+    "etf_sz159865:cached:HTTP Error 501: Not Implemented",
+    "etf_sh512200:cached:HTTP Error 501: Not Implemented",
+    "etf_sz159766:cached:HTTP Error 501: Not Implemented",
+    "etf_sh515050:cached:HTTP Error 501: Not Implemented",
+    "etf_sh512800:cached:HTTP Error 501: Not Implemented",
+    "etf_sz159697:cached:HTTP Error 501: Not Implemented",
+    "etf_sh512580:cached:HTTP Error 501: Not Implemented"
+  ],
+  "elapsed_sec": 17.34,
+  "finished_at": "2026-12-29 17:57:51",
+  "total_elapsed_sec": 33.13,
+  "latest_trade_date": "2026-12-29",
+  "sectors_built": 31
+}

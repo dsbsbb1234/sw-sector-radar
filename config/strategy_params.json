@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "horizon": "中短线波段（周线定方向 + 日线找买点）",
+  "risk_defaults": {
+    "total_capital": 500000,
+    "max_risk_per_trade_pct": 1.5,
+    "max_single_sector_pct": 20.0,
+    "min_reward_risk_ratio": 2.0,
+    "excellent_reward_risk_ratio": 3.0,
+    "headwind_position_factor": 0.5,
+    "neutral_position_factor": 0.8,
+    "tailwind_position_factor": 1.0,
+    "atr_stop_multiplier": 1.5,
+    "etf_low_liquidity_wan": 5000.0
+  },
+  "indicator_params": {
+    "ema_short": 20,
+    "ema_long": 60,
+    "ema_fast": 5,
+    "ema_mid": 10,
+    "macd_fast": 12,
+    "macd_slow": 26,
+    "macd_signal": 9,
+    "rsi_period": 14,
+    "kdj_n": 9,
+    "kdj_m1": 3,
+    "kdj_m2": 3,
+    "adx_period": 14,
+    "boll_period": 20,
+    "boll_std": 2.0,
+    "atr_period": 14,
+    "supertrend_period": 10,
+    "supertrend_mult": 3.0,
+    "bbw_lookback": 120,
+    "vol_ma_period": 20,
+    "rrg_rs_ma": 20,
+    "rrg_mom_period": 10,
+    "rrg_tail_weeks": 6
+  },
+  "fundamental_thresholds": {
+    "pe_high_pct": 85.0,
+    "pe_low_pct": 25.0,
+    "pb_high_pct": 85.0,
+    "pb_low_pct": 25.0,
+    "st_ratio_warn_pct": 5.0,
+    "loss_ratio_warn_pct": 30.0,
+    "forecast_neg_warn_pct": 45.0,
+    "high_pledge_ratio_threshold": 30.0,
+    "high_pledge_sector_warn_pct": 5.0
+  },
+  "backtest_params": {
+    "lookback_days": 500,
+    "cooldown_days": 10,
+    "horizons": [5, 10, 20]
+  }
+}
