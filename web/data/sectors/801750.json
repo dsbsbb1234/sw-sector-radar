@@ -5,10 +5,10 @@
     "group": "科技成长",
     "val_anchor": "PE",
     "date": "2026-12-30",
-    "close": 4001.94,
-    "pct_chg": -0.2,
-    "pct_5d": 1.16,
-    "pct_20d": -0.37,
+    "close": 3996.65,
+    "pct_chg": -0.33,
+    "pct_5d": 1.02,
+    "pct_20d": -0.5,
     "regime": "缩量变盘前夕",
     "action": {
       "code": "watch_trigger",
@@ -16,8 +16,8 @@
       "tone": "info",
       "radar_bucket": "watch_squeeze",
       "position_scale": 0.0,
-      "one_liner": "布林带带宽压缩至近半年低位（2%分位），多空蓄势临近变盘；暂不提前重仓，放入自选盯盘，待放量（量比≥1.3）向上突破 4165.85 时顺势跟进。",
-      "trigger_condition": "放量阳线站上布林上轨 4165.85（且量比 ≥ 1.3）",
+      "one_liner": "布林带带宽压缩至近半年低位（2%分位），多空蓄势临近变盘；暂不提前重仓，放入自选盯盘，待放量（量比≥1.3）向上突破 4165.80 时顺势跟进。",
+      "trigger_condition": "放量阳线站上布林上轨 4165.80（且量比 ≥ 1.3）",
       "constraints": [
         "大盘逆风(仓位系数×0.5)",
         "周线未站稳多头",
@@ -25,12 +25,12 @@
         "对应ETF流动性偏低/缺失"
       ]
     },
-    "total_score": 51,
-    "score_delta_5d": -9,
+    "total_score": 50,
+    "score_delta_5d": -10,
     "dim_scores": {
       "trend": 25,
-      "momentum": 66,
-      "volume": 36,
+      "momentum": 65,
+      "volume": 34,
       "osc": 85
     },
     "w_bull": false,
@@ -61,14 +61,14 @@
       }
     ],
     "checklist_pass": 2,
-    "rr_ratio": 4.19,
+    "rr_ratio": 4.42,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 2.82,
-    "ref_stop": 3889.02,
+    "stop_loss_pct": 2.71,
+    "ref_stop": 3888.54,
     "resistance": 4475.09,
-    "upside_pct": 11.82,
-    "up_ratio_pct": 27.1,
-    "big_up_count": 12,
+    "upside_pct": 11.97,
+    "up_ratio_pct": 24.0,
+    "big_up_count": 14,
     "limit_up_count": 6,
     "amount_share_pct": 12.24,
     "crowding_pctile_5y": 84.2,
@@ -110,7 +110,7 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 102.46,
+      "rs_ratio": 102.44,
       "rs_momentum": 99.42,
       "quadrant": "走弱",
       "prev_quadrant": "领先",
@@ -143,7 +143,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 102.46,
+          "rs_ratio": 102.44,
           "rs_momentum": 99.42
         }
       ],
@@ -195,14 +195,14 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 102.46,
+          "rs_ratio": 102.44,
           "rs_momentum": 99.42
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 102.8,
-      "rs_momentum": 98.36,
+      "rs_ratio": 102.79,
+      "rs_momentum": 98.35,
       "quadrant": "走弱",
       "prev_quadrant": "走弱",
       "quad_shift": "",
@@ -234,8 +234,8 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 102.8,
-          "rs_momentum": 98.36
+          "rs_ratio": 102.79,
+          "rs_momentum": 98.35
         }
       ],
       "daily_tail": [
@@ -286,17 +286,17 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 102.8,
-          "rs_momentum": 98.36
+          "rs_ratio": 102.79,
+          "rs_momentum": 98.35
         }
       ]
     },
-    "rps20": 74.2,
+    "rps20": 71.0,
     "rps60": 64.5,
     "primary_etf": {
       "code": "512720",
       "name": "计算机ETF",
-      "pct_chg": 0.51,
+      "pct_chg": 0.31,
       "liquidity_grade": "低",
       "corr_60d": 0.98,
       "has_pure_etf": true
@@ -320,11 +320,11 @@
         "tone": "neutral"
       },
       "rps20": {
-        "val": 74.0,
+        "val": 71.0,
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.91,
+        "val": 0.92,
         "tone": "neutral"
       },
       "crowding": {
@@ -337,11 +337,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 50.6,
+        "val": 50.3,
         "tone": "bull"
       },
       "kdj": {
-        "val": "31/30",
+        "val": "30/30",
         "tone": "bull"
       },
       "bbw_pctile": {
@@ -350,7 +350,7 @@
         "tone": "bull"
       },
       "atr_stop_pct": {
-        "val": 2.82,
+        "val": 2.71,
         "tone": "neutral"
       }
     }
@@ -374,22 +374,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "pass",
-      "summary": "缩量变盘前夕（四维分 51 · 5日Δ -9）",
+      "summary": "缩量变盘前夕（四维分 50 · 5日Δ -10）",
       "detail": "启用：布林带带宽(BBW压缩)、关键前高/上轨枢纽、成交量比(待放量确认) ｜ 屏蔽：均线滞后金叉(盘整易缠绕)、短线KDJ高频噪音"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 4.19:1（优质(≥3:1)） · 拥挤度 84.2%",
-      "detail": "量比 0.91，OBV低于20日均线，交易拥挤度属“偏热”；上方空间 +11.8%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 4.42:1（优质(≥3:1)） · 拥挤度 84.2%",
+      "detail": "量比 0.92，OBV低于20日均线，交易拥挤度属“偏热”；上方空间 +12.0%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 3889.02（幅度 -2.8%）",
-      "detail": "结构支撑 3889.02 ｜ 1.5×ATR止损 3811.83；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 3888.54（幅度 -2.7%）",
+      "detail": "结构支撑 3888.54 ｜ 1.5×ATR止损 3806.54；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -412,17 +412,17 @@
     ]
   },
   "risk_panel": {
-    "close": 4001.94,
+    "close": 3996.65,
     "atr": 126.74,
     "atr_pct": 3.17,
-    "atr_stop": 3811.83,
-    "struct_stop": 3889.02,
-    "ref_stop": 3889.02,
-    "stop_loss_pct": 2.82,
+    "atr_stop": 3806.54,
+    "struct_stop": 3888.54,
+    "ref_stop": 3888.54,
+    "stop_loss_pct": 2.71,
     "resistance": 4475.09,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 11.82,
-    "rr_ratio": 4.19,
+    "upside_pct": 11.97,
+    "rr_ratio": 4.42,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -450,13 +450,13 @@
     "valid_non_st": 317,
     "st_count": 18,
     "st_ratio_pct": 5.4,
-    "up_count": 86,
-    "down_count": 230,
-    "up_ratio_pct": 27.1,
-    "big_up_count": 12,
-    "big_down_count": 26,
+    "up_count": 76,
+    "down_count": 237,
+    "up_ratio_pct": 24.0,
+    "big_up_count": 14,
+    "big_down_count": 30,
     "limit_up_count": 6,
-    "amount_yi": 1297.4,
+    "amount_yi": 1313.9,
     "amount_share_pct": 12.24,
     "amount_share_ma20_pct": 9.99,
     "amount_share_chg": 2.25,
@@ -467,26 +467,26 @@
       {
         "code": "300674",
         "name": "宇信科技",
-        "price": 23.06,
-        "pct_chg": 11.67,
-        "amount_yi": 36.73,
-        "turnover": 23.98
+        "price": 23.19,
+        "pct_chg": 12.3,
+        "amount_yi": 36.91,
+        "turnover": 24.09
       },
       {
         "code": "002439",
         "name": "启明星辰",
         "price": 21.3,
         "pct_chg": 10.02,
-        "amount_yi": 56.65,
-        "turnover": 37.17
+        "amount_yi": 56.7,
+        "turnover": 37.21
       },
       {
         "code": "003029",
         "name": "吉大正元",
         "price": 28.56,
         "pct_chg": 10.02,
-        "amount_yi": 4.05,
-        "turnover": 8.13
+        "amount_yi": 4.07,
+        "turnover": 8.17
       },
       {
         "code": "002912",
@@ -494,15 +494,15 @@
         "price": 28.44,
         "pct_chg": 10.02,
         "amount_yi": 0.56,
-        "turnover": 1.21
+        "turnover": 1.22
       },
       {
         "code": "002474",
         "name": "榕基软件",
         "price": 7.6,
         "pct_chg": 9.99,
-        "amount_yi": 10.03,
-        "turnover": 24.68
+        "amount_yi": 10.04,
+        "turnover": 24.71
       }
     ]
   },
@@ -557,20 +557,20 @@
         "name": "计算机ETF国泰",
         "alias": "计算机ETF",
         "role": "主力",
-        "price": 0.985,
-        "pct_chg": 0.51,
-        "ret_20d": -2.28,
-        "tracking_diff_20d": -1.92,
+        "price": 0.983,
+        "pct_chg": 0.31,
+        "ret_20d": -2.48,
+        "tracking_diff_20d": -1.98,
         "corr_60d": 0.98,
-        "today_amount_wan": 2278.0,
-        "ma20_amount_wan": 1776.3,
+        "today_amount_wan": 2384.0,
+        "ma20_amount_wan": 1781.6,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 0.984,
-        "atr_stop": 0.94,
-        "atr_stop_pct": 4.57
+        "atr_stop": 0.938,
+        "atr_stop_pct": 4.58
       },
       {
         "code": "515230",
@@ -578,19 +578,19 @@
         "name": "软件ETF国泰",
         "alias": "软件ETF",
         "role": "备选",
-        "price": 0.658,
-        "pct_chg": 0.15,
-        "ret_20d": 2.97,
-        "tracking_diff_20d": 3.34,
+        "price": 0.657,
+        "pct_chg": 0.0,
+        "ret_20d": 2.82,
+        "tracking_diff_20d": 3.32,
         "corr_60d": 0.97,
-        "today_amount_wan": 23337.0,
-        "ma20_amount_wan": 20786.9,
+        "today_amount_wan": 23999.0,
+        "ma20_amount_wan": 20820.0,
         "liquidity_grade": "高",
         "d_bull": true,
         "w_bull": true,
         "trend_label": "周日多头",
         "ema20": 0.643,
-        "atr_stop": 0.625,
+        "atr_stop": 0.624,
         "atr_stop_pct": 5.02
       }
     ]
@@ -6917,21 +6917,21 @@
       "o": 3992.15,
       "h": 4056.32,
       "l": 3942.94,
-      "c": 4001.94,
-      "v": 1297.38,
-      "p": -0.2,
-      "e20": 3989.91,
-      "e60": 4058.67,
-      "bu": 4165.85,
-      "bl": 3889.02,
-      "dif": 3.944,
-      "dea": 6.656,
-      "hist": -5.423,
-      "rsi": 50.6,
-      "k": 30.8,
-      "dv": 30.0,
-      "j": 32.5,
-      "obv": 68304.6
+      "c": 3996.65,
+      "v": 1313.94,
+      "p": -0.33,
+      "e20": 3989.41,
+      "e60": 4058.5,
+      "bu": 4165.8,
+      "bl": 3888.54,
+      "dif": 3.522,
+      "dea": 6.572,
+      "hist": -6.099,
+      "rsi": 50.3,
+      "k": 30.2,
+      "dv": 29.7,
+      "j": 31.0,
+      "obv": 68288.1
     }
   ],
   "weekly_kline": [
@@ -7353,7 +7353,7 @@
       "k": 33.7,
       "dv": 40.3,
       "j": 20.4,
-      "obv": -35305.0
+      "obv": -35305.1
     },
     {
       "d": "2025-01-27",
@@ -7626,7 +7626,7 @@
       "k": 35.4,
       "dv": 45.3,
       "j": 15.5,
-      "obv": -34524.1
+      "obv": -34524.2
     },
     {
       "d": "2025-04-30",
@@ -7710,7 +7710,7 @@
       "k": 42.3,
       "dv": 41.6,
       "j": 43.6,
-      "obv": -35089.5
+      "obv": -35089.6
     },
     {
       "d": "2025-05-30",
@@ -7731,7 +7731,7 @@
       "k": 50.2,
       "dv": 44.4,
       "j": 61.6,
-      "obv": -30558.1
+      "obv": -30558.2
     },
     {
       "d": "2025-06-06",
@@ -7941,7 +7941,7 @@
       "k": 85.5,
       "dv": 80.3,
       "j": 95.8,
-      "obv": -28304.8
+      "obv": -28304.9
     },
     {
       "d": "2025-08-15",
@@ -8172,7 +8172,7 @@
       "k": 42.4,
       "dv": 55.0,
       "j": 17.2,
-      "obv": -12094.8
+      "obv": -12094.9
     },
     {
       "d": "2025-10-31",
@@ -8235,7 +8235,7 @@
       "k": 26.3,
       "dv": 40.6,
       "j": -2.2,
-      "obv": -16425.1
+      "obv": -16425.2
     },
     {
       "d": "2025-11-21",
@@ -8319,7 +8319,7 @@
       "k": 16.4,
       "dv": 22.4,
       "j": 4.5,
-      "obv": -27648.5
+      "obv": -27648.6
     },
     {
       "d": "2025-12-19",
@@ -8382,7 +8382,7 @@
       "k": 31.5,
       "dv": 25.1,
       "j": 44.3,
-      "obv": -23630.1
+      "obv": -23630.2
     },
     {
       "d": "2026-01-09",
@@ -9222,7 +9222,7 @@
       "k": 18.2,
       "dv": 26.5,
       "j": 1.7,
-      "obv": -60635.0
+      "obv": -60635.1
     },
     {
       "d": "2026-10-23",
@@ -9285,7 +9285,7 @@
       "k": 23.9,
       "dv": 23.8,
       "j": 24.2,
-      "obv": -55903.9
+      "obv": -55904.0
     },
     {
       "d": "2026-11-13",
@@ -9439,21 +9439,21 @@
       "o": 3958.05,
       "h": 4070.16,
       "l": 3901.07,
-      "c": 4001.94,
-      "v": 3918.3,
-      "p": 0.97,
-      "e20": 4110.67,
-      "e60": 4476.4,
-      "bu": 4551.75,
-      "bl": 3637.9,
-      "dif": -184.776,
-      "dea": -214.312,
-      "hist": 59.072,
-      "rsi": 44.8,
-      "k": 63.4,
-      "dv": 53.9,
-      "j": 82.4,
-      "obv": -53326.7
+      "c": 3996.65,
+      "v": 3934.86,
+      "p": 0.84,
+      "e20": 4110.17,
+      "e60": 4476.22,
+      "bu": 4551.71,
+      "bl": 3637.41,
+      "dif": -185.198,
+      "dea": -214.396,
+      "hist": 58.397,
+      "rsi": 44.6,
+      "k": 63.2,
+      "dv": 53.8,
+      "j": 81.9,
+      "obv": -53310.2
     }
   ],
   "primary_etf_kline": [
@@ -12591,21 +12591,21 @@
       "o": 0.979,
       "h": 0.994,
       "l": 0.968,
-      "c": 0.985,
-      "v": 2278.0,
-      "p": 0.51,
+      "c": 0.983,
+      "v": 2384.0,
+      "p": 0.31,
       "e20": 0.984,
       "e60": 1.011,
       "bu": 1.028,
       "bl": 0.957,
-      "dif": -0.0033,
+      "dif": -0.0034,
       "dea": -0.0023,
-      "hist": -0.002,
-      "rsi": 49.8,
-      "k": 28.7,
-      "dv": 24.6,
-      "j": 36.9,
-      "obv": -590.5
+      "hist": -0.0022,
+      "rsi": 49.3,
+      "k": 27.5,
+      "dv": 24.2,
+      "j": 34.2,
+      "obv": -484.5
     }
   ]
 }

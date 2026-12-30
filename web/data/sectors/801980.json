@@ -5,10 +5,10 @@
     "group": "消费",
     "val_anchor": "PE",
     "date": "2026-12-30",
-    "close": 2943.54,
-    "pct_chg": -0.87,
-    "pct_5d": -4.06,
-    "pct_20d": -3.3,
+    "close": 2942.73,
+    "pct_chg": -0.89,
+    "pct_5d": -4.09,
+    "pct_20d": -3.32,
     "regime": "弱势下跌",
     "action": {
       "code": "avoid_risk",
@@ -52,12 +52,12 @@
       }
     ],
     "checklist_pass": 2,
-    "rr_ratio": 6.17,
+    "rr_ratio": 6.18,
     "rr_grade": "优质(≥3:1)",
     "stop_loss_pct": 3.3,
-    "ref_stop": 2846.45,
+    "ref_stop": 2845.64,
     "resistance": 3543.1,
-    "upside_pct": 20.37,
+    "upside_pct": 20.4,
     "up_ratio_pct": 22.2,
     "big_up_count": 0,
     "limit_up_count": 0,
@@ -93,7 +93,7 @@
     "fund_status": "pass",
     "fund_label": "安全垫较厚",
     "rrg": {
-      "rs_ratio": 97.55,
+      "rs_ratio": 97.56,
       "rs_momentum": 100.08,
       "quadrant": "改善",
       "prev_quadrant": "改善",
@@ -126,7 +126,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 97.55,
+          "rs_ratio": 97.56,
           "rs_momentum": 100.08
         }
       ],
@@ -178,13 +178,13 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 97.55,
+          "rs_ratio": 97.56,
           "rs_momentum": 100.08
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 97.18,
+      "rs_ratio": 97.2,
       "rs_momentum": 99.3,
       "quadrant": "滞后",
       "prev_quadrant": "改善",
@@ -217,7 +217,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 97.18,
+          "rs_ratio": 97.2,
           "rs_momentum": 99.3
         }
       ],
@@ -269,7 +269,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 97.18,
+          "rs_ratio": 97.2,
           "rs_momentum": 99.3
         }
       ]
@@ -307,7 +307,7 @@
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.66,
+        "val": 0.67,
         "tone": "neutral"
       },
       "crowding": {
@@ -320,7 +320,7 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 35.0,
+        "val": 34.9,
         "tone": "neutral"
       },
       "kdj": {
@@ -364,15 +364,15 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 6.17:1（优质(≥3:1)） · 拥挤度 26.9%",
-      "detail": "量比 0.66，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +20.4%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 6.18:1（优质(≥3:1)） · 拥挤度 26.9%",
+      "detail": "量比 0.67，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +20.4%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 2846.45（幅度 -3.3%）",
-      "detail": "结构支撑 2911.29 ｜ 1.5×ATR止损 2846.45；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 2845.64（幅度 -3.3%）",
+      "detail": "结构支撑 2911.12 ｜ 1.5×ATR止损 2845.64；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -394,17 +394,17 @@
     ]
   },
   "risk_panel": {
-    "close": 2943.54,
+    "close": 2942.73,
     "atr": 64.73,
     "atr_pct": 2.2,
-    "atr_stop": 2846.45,
-    "struct_stop": 2911.29,
-    "ref_stop": 2846.45,
+    "atr_stop": 2845.64,
+    "struct_stop": 2911.12,
+    "ref_stop": 2845.64,
     "stop_loss_pct": 3.3,
     "resistance": 3543.1,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 20.37,
-    "rr_ratio": 6.17,
+    "upside_pct": 20.4,
+    "rr_ratio": 6.18,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -432,7 +432,7 @@
     "big_up_count": 0,
     "big_down_count": 2,
     "limit_up_count": 0,
-    "amount_yi": 22.7,
+    "amount_yi": 23.0,
     "amount_share_pct": 0.25,
     "amount_share_ma20_pct": 0.24,
     "amount_share_chg": 0.01,
@@ -445,40 +445,40 @@
         "name": "中顺洁柔",
         "price": 7.37,
         "pct_chg": 1.1,
-        "amount_yi": 0.63,
-        "turnover": 0.68
+        "amount_yi": 0.65,
+        "turnover": 0.7
       },
       {
         "code": "300888",
         "name": "稳健医疗",
         "price": 28.58,
         "pct_chg": 0.95,
-        "amount_yi": 0.56,
+        "amount_yi": 0.57,
         "turnover": 0.34
       },
       {
         "code": "603605",
         "name": "珀莱雅",
-        "price": 47.66,
-        "pct_chg": 0.48,
-        "amount_yi": 1.21,
-        "turnover": 0.65
+        "price": 47.65,
+        "pct_chg": 0.46,
+        "amount_yi": 1.24,
+        "turnover": 0.66
       },
       {
         "code": "600315",
         "name": "上海家化",
-        "price": 18.21,
-        "pct_chg": 0.33,
-        "amount_yi": 0.86,
-        "turnover": 0.71
+        "price": 18.18,
+        "pct_chg": 0.17,
+        "amount_yi": 0.88,
+        "turnover": 0.72
       },
       {
         "code": "300957",
         "name": "贝泰妮",
-        "price": 25.42,
-        "pct_chg": -0.12,
-        "amount_yi": 0.92,
-        "turnover": 0.85
+        "price": 25.41,
+        "pct_chg": -0.16,
+        "amount_yi": 0.94,
+        "turnover": 0.88
       }
     ]
   },
@@ -528,10 +528,10 @@
         "price": 0.734,
         "pct_chg": 1.38,
         "ret_20d": 5.61,
-        "tracking_diff_20d": 8.91,
+        "tracking_diff_20d": 8.93,
         "corr_60d": 0.38,
-        "today_amount_wan": 39152.0,
-        "ma20_amount_wan": 53766.3,
+        "today_amount_wan": 39531.0,
+        "ma20_amount_wan": 53785.2,
         "liquidity_grade": "高",
         "d_bull": true,
         "w_bull": true,
@@ -6859,21 +6859,21 @@
       "o": 2963.21,
       "h": 2971.11,
       "l": 2913.42,
-      "c": 2943.54,
-      "v": 22.68,
-      "p": -0.87,
-      "e20": 3081.22,
-      "e60": 3199.67,
-      "bu": 3290.68,
-      "bl": 2911.29,
-      "dif": -48.43,
-      "dea": -32.751,
-      "hist": -31.357,
-      "rsi": 35.0,
-      "k": 11.2,
-      "dv": 15.2,
-      "j": 3.2,
-      "obv": 685.2
+      "c": 2942.73,
+      "v": 23.03,
+      "p": -0.89,
+      "e20": 3081.14,
+      "e60": 3199.64,
+      "bu": 3290.77,
+      "bl": 2911.12,
+      "dif": -48.495,
+      "dea": -32.764,
+      "hist": -31.461,
+      "rsi": 34.9,
+      "k": 11.1,
+      "dv": 15.1,
+      "j": 3.0,
+      "obv": 684.8
     }
   ],
   "weekly_kline": [
@@ -8324,7 +8324,7 @@
       "k": 19.3,
       "dv": 16.5,
       "j": 25.0,
-      "obv": 10.2
+      "obv": 10.1
     },
     {
       "d": "2026-01-09",
@@ -8513,7 +8513,7 @@
       "k": 35.3,
       "dv": 43.1,
       "j": 19.7,
-      "obv": -215.1
+      "obv": -215.2
     },
     {
       "d": "2026-03-20",
@@ -8702,7 +8702,7 @@
       "k": 24.0,
       "dv": 25.3,
       "j": 21.5,
-      "obv": -447.5
+      "obv": -447.6
     },
     {
       "d": "2026-05-22",
@@ -9381,21 +9381,21 @@
       "o": 3002.01,
       "h": 3019.77,
       "l": 2913.42,
-      "c": 2943.54,
-      "v": 76.01,
-      "p": -2.18,
-      "e20": 3239.18,
-      "e60": 3665.27,
-      "bu": 3678.07,
-      "bl": 2859.86,
-      "dif": -177.51,
-      "dea": -171.66,
-      "hist": -11.7,
+      "c": 2942.73,
+      "v": 76.36,
+      "p": -2.2,
+      "e20": 3239.1,
+      "e60": 3665.25,
+      "bu": 3678.16,
+      "bl": 2859.69,
+      "dif": -177.575,
+      "dea": -171.673,
+      "hist": -11.803,
       "rsi": 36.0,
       "k": 25.8,
       "dv": 28.1,
-      "j": 21.2,
-      "obv": -1709.0
+      "j": 21.1,
+      "obv": -1709.4
     }
   ],
   "primary_etf_kline": [
@@ -12534,7 +12534,7 @@
       "h": 0.735,
       "l": 0.722,
       "c": 0.734,
-      "v": 39152.0,
+      "v": 39531.0,
       "p": 1.38,
       "e20": 0.725,
       "e60": 0.707,
@@ -12547,7 +12547,7 @@
       "k": 53.8,
       "dv": 39.9,
       "j": 81.5,
-      "obv": -700101.6
+      "obv": -699722.6
     }
   ]
 }

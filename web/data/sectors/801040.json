@@ -5,10 +5,10 @@
     "group": "周期",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 1867.38,
-    "pct_chg": 1.41,
-    "pct_5d": 0.51,
-    "pct_20d": -1.12,
+    "close": 1871.79,
+    "pct_chg": 1.65,
+    "pct_5d": 0.75,
+    "pct_20d": -0.89,
     "regime": "底部筑底预警",
     "action": {
       "code": "watch_trigger",
@@ -16,8 +16,8 @@
       "tone": "info",
       "radar_bucket": "left_watch",
       "position_scale": 0.0,
-      "one_liner": "已出现「底部背离预警」（下跌动能减速），但尚未完成右侧结构反转；切忌盲目接飞刀，放入自选跟踪，待放量阳线站稳 EMA20（1885.48）后再出手。",
-      "trigger_condition": "收盘放量站上 EMA20（1885.48）完成右侧确认",
+      "one_liner": "已出现「底部背离预警」（下跌动能减速），但尚未完成右侧结构反转；切忌盲目接飞刀，放入自选跟踪，待放量阳线站稳 EMA20（1885.90）后再出手。",
+      "trigger_condition": "收盘放量站上 EMA20（1885.90）完成右侧确认",
       "constraints": [
         "大盘逆风(仓位系数×0.5)",
         "周线未站稳多头",
@@ -26,10 +26,10 @@
       ]
     },
     "total_score": 52,
-    "score_delta_5d": 8,
+    "score_delta_5d": 9,
     "dim_scores": {
       "trend": 0,
-      "momentum": 66,
+      "momentum": 67,
       "volume": 51,
       "osc": 68
     },
@@ -41,12 +41,6 @@
     ],
     "recent_signals": [],
     "warnings": [
-      {
-        "code": "div_unconfirmed",
-        "level": "warn",
-        "label": "背离未确认",
-        "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
-      },
       {
         "code": "etf_liq",
         "level": "info",
@@ -61,15 +55,15 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 10.34,
+    "rr_ratio": 8.99,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 1.61,
-    "ref_stop": 1837.24,
+    "stop_loss_pct": 1.82,
+    "ref_stop": 1837.77,
     "resistance": 2178.07,
-    "upside_pct": 16.64,
+    "upside_pct": 16.36,
     "up_ratio_pct": 74.4,
     "big_up_count": 2,
-    "limit_up_count": 0,
+    "limit_up_count": 1,
     "amount_share_pct": 0.37,
     "crowding_pctile_5y": 7.9,
     "crowding_label": "冷门出清",
@@ -106,8 +100,8 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 98.14,
-      "rs_momentum": 102.25,
+      "rs_ratio": 98.21,
+      "rs_momentum": 102.27,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -139,8 +133,8 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 98.14,
-          "rs_momentum": 102.25
+          "rs_ratio": 98.21,
+          "rs_momentum": 102.27
         }
       ],
       "daily_tail": [
@@ -191,14 +185,14 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 98.14,
-          "rs_momentum": 102.25
+          "rs_ratio": 98.21,
+          "rs_momentum": 102.27
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 98.32,
-      "rs_momentum": 102.3,
+      "rs_ratio": 98.41,
+      "rs_momentum": 102.34,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -230,8 +224,8 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 98.32,
-          "rs_momentum": 102.3
+          "rs_ratio": 98.41,
+          "rs_momentum": 102.34
         }
       ],
       "daily_tail": [
@@ -282,17 +276,17 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 98.32,
-          "rs_momentum": 102.3
+          "rs_ratio": 98.41,
+          "rs_momentum": 102.34
         }
       ]
     },
-    "rps20": 64.5,
+    "rps20": 67.7,
     "rps60": 58.1,
     "primary_etf": {
       "code": "515210",
       "name": "钢铁ETF",
-      "pct_chg": 1.32,
+      "pct_chg": 1.42,
       "liquidity_grade": "低",
       "corr_60d": 0.97,
       "has_pure_etf": true
@@ -316,11 +310,11 @@
         "tone": "neutral"
       },
       "rps20": {
-        "val": 64.0,
+        "val": 68.0,
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 1.03,
+        "val": 1.08,
         "tone": "neutral"
       },
       "crowding": {
@@ -333,11 +327,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 42.5,
+        "val": 43.5,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "32/29",
+        "val": "34/30",
         "tone": "bull"
       },
       "bbw_pctile": {
@@ -346,7 +340,7 @@
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 1.61,
+        "val": 1.82,
         "tone": "neutral"
       }
     }
@@ -370,22 +364,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "warn",
-      "summary": "底部筑底预警（四维分 52 · 5日Δ +8）",
+      "summary": "底部筑底预警（四维分 52 · 5日Δ +9）",
       "detail": "启用：MACD/RSI底背离、OBV率先抬升、冷门出清拥挤度 ｜ 屏蔽：滞后中长均线空头排列、单次背离即重仓(需等右侧站稳)"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 10.34:1（优质(≥3:1)） · 拥挤度 7.9%",
-      "detail": "量比 1.03，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +16.6%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 8.99:1（优质(≥3:1)） · 拥挤度 7.9%",
+      "detail": "量比 1.08，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +16.4%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1837.24（幅度 -1.6%）",
-      "detail": "结构支撑 1837.24 ｜ 1.5×ATR止损 1820.89；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 1837.77（幅度 -1.8%）",
+      "detail": "结构支撑 1837.77 ｜ 1.5×ATR止损 1825.30；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -408,25 +402,19 @@
     ]
   },
   "risk_panel": {
-    "close": 1867.38,
+    "close": 1871.79,
     "atr": 30.99,
     "atr_pct": 1.66,
-    "atr_stop": 1820.89,
-    "struct_stop": 1837.24,
-    "ref_stop": 1837.24,
-    "stop_loss_pct": 1.61,
+    "atr_stop": 1825.3,
+    "struct_stop": 1837.77,
+    "ref_stop": 1837.77,
+    "stop_loss_pct": 1.82,
     "resistance": 2178.07,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 16.64,
-    "rr_ratio": 10.34,
+    "upside_pct": 16.36,
+    "rr_ratio": 8.99,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
-      {
-        "code": "div_unconfirmed",
-        "level": "warn",
-        "label": "背离未确认",
-        "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"
-      },
       {
         "code": "etf_liq",
         "level": "info",
@@ -451,8 +439,8 @@
     "up_ratio_pct": 74.4,
     "big_up_count": 2,
     "big_down_count": 0,
-    "limit_up_count": 0,
-    "amount_yi": 52.8,
+    "limit_up_count": 1,
+    "amount_yi": 55.2,
     "amount_share_pct": 0.37,
     "amount_share_ma20_pct": 0.35,
     "amount_share_chg": 0.02,
@@ -463,42 +451,42 @@
       {
         "code": "000717",
         "name": "中南股份",
-        "price": 1.82,
-        "pct_chg": 7.06,
-        "amount_yi": 1.07,
-        "turnover": 2.42
+        "price": 1.87,
+        "pct_chg": 10.0,
+        "amount_yi": 1.23,
+        "turnover": 2.78
       },
       {
         "code": "601005",
         "name": "重庆钢铁",
         "price": 1.1,
         "pct_chg": 6.8,
-        "amount_yi": 2.69,
-        "turnover": 3.03
+        "amount_yi": 3.17,
+        "turnover": 3.55
       },
       {
         "code": "000708",
         "name": "中信特钢",
-        "price": 13.37,
-        "pct_chg": 4.53,
-        "amount_yi": 2.29,
-        "turnover": 0.34
+        "price": 13.34,
+        "pct_chg": 4.3,
+        "amount_yi": 2.36,
+        "turnover": 0.36
       },
       {
         "code": "600282",
         "name": "南钢股份",
-        "price": 4.73,
-        "pct_chg": 3.96,
-        "amount_yi": 2.05,
-        "turnover": 0.71
+        "price": 4.74,
+        "pct_chg": 4.18,
+        "amount_yi": 2.14,
+        "turnover": 0.74
       },
       {
         "code": "600019",
         "name": "宝钢股份",
         "price": 6.16,
         "pct_chg": 3.88,
-        "amount_yi": 7.15,
-        "turnover": 0.55
+        "amount_yi": 7.55,
+        "turnover": 0.58
       }
     ]
   },
@@ -549,19 +537,19 @@
         "name": "钢铁ETF国泰",
         "alias": "钢铁ETF",
         "role": "主力",
-        "price": 0.999,
-        "pct_chg": 1.32,
-        "ret_20d": -0.6,
-        "tracking_diff_20d": 0.53,
+        "price": 1.0,
+        "pct_chg": 1.42,
+        "ret_20d": -0.5,
+        "tracking_diff_20d": 0.39,
         "corr_60d": 0.97,
-        "today_amount_wan": 6353.0,
-        "ma20_amount_wan": 4830.9,
+        "today_amount_wan": 6421.0,
+        "ma20_amount_wan": 4834.3,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 1.004,
-        "atr_stop": 0.973,
+        "atr_stop": 0.974,
         "atr_stop_pct": 2.6
       }
     ]
@@ -6873,21 +6861,21 @@
       "o": 1836.33,
       "h": 1881.09,
       "l": 1836.33,
-      "c": 1867.38,
-      "v": 52.84,
-      "p": 1.41,
-      "e20": 1885.48,
-      "e60": 1973.15,
-      "bu": 1936.26,
-      "bl": 1837.24,
-      "dif": -26.871,
-      "dea": -28.145,
-      "hist": 2.546,
-      "rsi": 42.5,
-      "k": 32.4,
-      "dv": 29.0,
-      "j": 39.1,
-      "obv": 1035.8
+      "c": 1871.79,
+      "v": 55.2,
+      "p": 1.65,
+      "e20": 1885.9,
+      "e60": 1973.29,
+      "bu": 1936.17,
+      "bl": 1837.77,
+      "dif": -26.52,
+      "dea": -28.074,
+      "hist": 3.109,
+      "rsi": 43.5,
+      "k": 34.3,
+      "dv": 29.6,
+      "j": 43.6,
+      "obv": 1038.1
     }
   ],
   "weekly_kline": [
@@ -9395,21 +9383,21 @@
       "o": 1832.54,
       "h": 1881.09,
       "l": 1830.3,
-      "c": 1867.38,
-      "v": 146.15,
-      "p": 1.61,
-      "e20": 2012.92,
-      "e60": 2223.28,
-      "bu": 2288.53,
-      "bl": 1766.37,
-      "dif": -124.809,
-      "dea": -123.444,
-      "hist": -2.73,
-      "rsi": 30.9,
-      "k": 17.5,
-      "dv": 17.8,
-      "j": 17.0,
-      "obv": -2433.6
+      "c": 1871.79,
+      "v": 148.51,
+      "p": 1.85,
+      "e20": 2013.34,
+      "e60": 2223.43,
+      "bu": 2288.21,
+      "bl": 1767.12,
+      "dif": -124.457,
+      "dea": -123.373,
+      "hist": -2.167,
+      "rsi": 31.4,
+      "k": 18.2,
+      "dv": 18.0,
+      "j": 18.6,
+      "obv": -2431.2
     }
   ],
   "primary_etf_kline": [
@@ -12547,21 +12535,21 @@
       "o": 0.986,
       "h": 1.005,
       "l": 0.983,
-      "c": 0.999,
-      "v": 6353.0,
-      "p": 1.32,
+      "c": 1.0,
+      "v": 6421.0,
+      "p": 1.42,
       "e20": 1.004,
       "e60": 1.041,
       "bu": 1.031,
       "bl": 0.977,
-      "dif": -0.0095,
+      "dif": -0.0094,
       "dea": -0.0096,
-      "hist": 0.0001,
-      "rsi": 45.9,
-      "k": 34.1,
-      "dv": 31.9,
-      "j": 38.4,
-      "obv": -59687.9
+      "hist": 0.0002,
+      "rsi": 46.3,
+      "k": 34.8,
+      "dv": 32.2,
+      "j": 40.2,
+      "obv": -59619.9
     }
   ]
 }
