@@ -5,25 +5,23 @@
     "group": "金融地产",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 1487.17,
-    "pct_chg": 0.73,
-    "pct_5d": -4.73,
-    "pct_20d": -6.43,
+    "close": 1454.95,
+    "pct_chg": -1.46,
+    "pct_5d": -6.79,
+    "pct_20d": -8.46,
     "regime": "底部筑底预警",
-    "total_score": 41,
-    "score_delta_5d": -11,
+    "total_score": 27,
+    "score_delta_5d": -12,
     "dim_scores": {
       "trend": 0,
-      "momentum": 27,
-      "volume": 52,
-      "osc": 68
+      "momentum": 16,
+      "volume": 30,
+      "osc": 53
     },
     "w_bull": false,
     "d_bull": false,
     "resonance": "周日偏空",
-    "signals": [
-      "底部背离预警"
-    ],
+    "signals": [],
     "recent_signals": [],
     "warnings": [
       {
@@ -46,14 +44,14 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 10.62,
+    "rr_ratio": 10.83,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 3.54,
-    "ref_stop": 1434.54,
+    "stop_loss_pct": 3.75,
+    "ref_stop": 1400.39,
     "resistance": 2046.13,
-    "upside_pct": 37.59,
-    "up_ratio_pct": 75.6,
-    "big_up_count": 5,
+    "upside_pct": 40.63,
+    "up_ratio_pct": 27.9,
+    "big_up_count": 2,
     "limit_up_count": 2,
     "amount_share_pct": 1.04,
     "crowding_pctile_5y": 19.4,
@@ -68,8 +66,8 @@
     "fund_status": "fail",
     "fund_label": "排雷警示",
     "rrg": {
-      "rs_ratio": 96.45,
-      "rs_momentum": 100.56,
+      "rs_ratio": 96.24,
+      "rs_momentum": 100.49,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -101,14 +99,14 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 96.45,
-          "rs_momentum": 100.56
+          "rs_ratio": 96.24,
+          "rs_momentum": 100.49
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 95.71,
-      "rs_momentum": 100.13,
+      "rs_ratio": 95.54,
+      "rs_momentum": 100.08,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -140,17 +138,17 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 95.71,
-          "rs_momentum": 100.13
+          "rs_ratio": 95.54,
+          "rs_momentum": 100.08
         }
       ]
     },
-    "rps20": 19.4,
+    "rps20": 16.1,
     "rps60": 29.0,
     "primary_etf": {
       "code": "512200",
       "name": "房地产ETF",
-      "pct_chg": 0.72,
+      "pct_chg": -1.34,
       "liquidity_grade": "中",
       "corr_60d": 0.99,
       "has_pure_etf": true
@@ -165,7 +163,7 @@
         "tone": "bear"
       },
       "adx": {
-        "val": 29.1,
+        "val": 29.3,
         "text": "29(强空)",
         "tone": "bear"
       },
@@ -174,11 +172,11 @@
         "tone": "bear"
       },
       "rps20": {
-        "val": 19.0,
+        "val": 16.0,
         "tone": "bear"
       },
       "vol_ratio": {
-        "val": 0.16,
+        "val": 0.49,
         "tone": "neutral"
       },
       "crowding": {
@@ -191,20 +189,20 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 28.4,
+        "val": 23.8,
         "tone": "safe"
       },
       "kdj": {
-        "val": "12/13",
+        "val": "6/11",
         "tone": "bear"
       },
       "bbw_pctile": {
-        "val": 80.0,
-        "text": "80%(常态)",
+        "val": 83.0,
+        "text": "83%(常态)",
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 3.54,
+        "val": 3.75,
         "tone": "neutral"
       }
     }
@@ -228,22 +226,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "warn",
-      "summary": "底部筑底预警（四维分 41 · 5日Δ -11）",
+      "summary": "底部筑底预警（四维分 27 · 5日Δ -12）",
       "detail": "启用：MACD/RSI底背离、OBV率先抬升、冷门出清拥挤度 ｜ 屏蔽：滞后中长均线空头排列、单次背离即重仓(需等右侧站稳)"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 10.62:1（优质(≥3:1)） · 拥挤度 19.4%",
-      "detail": "量比 0.16，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +37.6%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 10.83:1（优质(≥3:1)） · 拥挤度 19.4%",
+      "detail": "量比 0.49，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +40.6%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1434.54（幅度 -3.5%）",
-      "detail": "结构支撑 1474.79 ｜ 1.5×ATR止损 1434.54；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 1400.39（幅度 -3.8%）",
+      "detail": "结构支撑 1382.20 ｜ 1.5×ATR止损 1400.39；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -266,17 +264,17 @@
     ]
   },
   "risk_panel": {
-    "close": 1487.17,
-    "atr": 35.08,
-    "atr_pct": 2.36,
-    "atr_stop": 1434.54,
-    "struct_stop": 1474.79,
-    "ref_stop": 1434.54,
-    "stop_loss_pct": 3.54,
+    "close": 1454.95,
+    "atr": 36.38,
+    "atr_pct": 2.5,
+    "atr_stop": 1400.39,
+    "struct_stop": 1382.2,
+    "ref_stop": 1400.39,
+    "stop_loss_pct": 3.75,
     "resistance": 2046.13,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 37.59,
-    "rr_ratio": 10.62,
+    "upside_pct": 40.63,
+    "rr_ratio": 10.83,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -304,13 +302,13 @@
     "valid_non_st": 86,
     "st_count": 9,
     "st_ratio_pct": 9.5,
-    "up_count": 65,
-    "down_count": 15,
-    "up_ratio_pct": 75.6,
-    "big_up_count": 5,
-    "big_down_count": 4,
+    "up_count": 24,
+    "down_count": 60,
+    "up_ratio_pct": 27.9,
+    "big_up_count": 2,
+    "big_down_count": 11,
     "limit_up_count": 2,
-    "amount_yi": 20.4,
+    "amount_yi": 62.1,
     "amount_share_pct": 1.04,
     "amount_share_ma20_pct": 0.91,
     "amount_share_chg": 0.13,
@@ -323,40 +321,40 @@
         "name": "金 融 街",
         "price": 1.85,
         "pct_chg": 10.12,
-        "amount_yi": 0.8,
-        "turnover": 1.45
+        "amount_yi": 2.48,
+        "turnover": 4.48
       },
       {
         "code": "000736",
         "name": "中交发展",
-        "price": 3.8,
-        "pct_chg": 7.04,
-        "amount_yi": 0.46,
-        "turnover": 1.66
+        "price": 3.66,
+        "pct_chg": 3.1,
+        "amount_yi": 0.94,
+        "turnover": 3.4
       },
       {
-        "code": "000031",
-        "name": "大悦城",
-        "price": 1.72,
-        "pct_chg": 6.83,
-        "amount_yi": 0.34,
-        "turnover": 0.47
-      },
-      {
-        "code": "600622",
-        "name": "光大嘉宝",
-        "price": 1.67,
-        "pct_chg": 6.37,
-        "amount_yi": 0.32,
-        "turnover": 1.3
+        "code": "601588",
+        "name": "北辰实业",
+        "price": 1.15,
+        "pct_chg": 2.68,
+        "amount_yi": 0.38,
+        "turnover": 1.23
       },
       {
         "code": "000069",
         "name": "华侨城Ａ",
-        "price": 1.06,
-        "pct_chg": 4.95,
-        "amount_yi": 0.97,
-        "turnover": 1.33
+        "price": 1.03,
+        "pct_chg": 1.98,
+        "amount_yi": 1.7,
+        "turnover": 2.35
+      },
+      {
+        "code": "600622",
+        "name": "光大嘉宝",
+        "price": 1.6,
+        "pct_chg": 1.91,
+        "amount_yi": 0.59,
+        "turnover": 2.42
       }
     ]
   },
@@ -415,20 +413,20 @@
         "name": "房地产ETF南方",
         "alias": "房地产ETF",
         "role": "主力",
-        "price": 0.978,
-        "pct_chg": 0.72,
-        "ret_20d": -5.14,
-        "tracking_diff_20d": 1.29,
+        "price": 0.958,
+        "pct_chg": -1.34,
+        "ret_20d": -7.08,
+        "tracking_diff_20d": 1.37,
         "corr_60d": 0.99,
-        "today_amount_wan": 1442.0,
-        "ma20_amount_wan": 13190.8,
+        "today_amount_wan": 4487.0,
+        "ma20_amount_wan": 13343.0,
         "liquidity_grade": "中",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
-        "ema20": 1.032,
-        "atr_stop": 0.94,
-        "atr_stop_pct": 3.89
+        "ema20": 1.03,
+        "atr_stop": 0.919,
+        "atr_stop_pct": 4.07
       },
       {
         "code": "159768",
@@ -436,20 +434,20 @@
         "name": "房地产ETF银华",
         "alias": "房地产ETF银华",
         "role": "备选",
-        "price": 0.396,
-        "pct_chg": 0.25,
-        "ret_20d": 0.0,
-        "tracking_diff_20d": 6.43,
+        "price": 0.393,
+        "pct_chg": -0.51,
+        "ret_20d": -0.76,
+        "tracking_diff_20d": 7.7,
         "corr_60d": 0.84,
-        "today_amount_wan": 273.0,
-        "ma20_amount_wan": 2906.3,
+        "today_amount_wan": 1160.0,
+        "ma20_amount_wan": 2950.6,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 0.405,
-        "atr_stop": 0.38,
-        "atr_stop_pct": 4.04
+        "atr_stop": 0.377,
+        "atr_stop_pct": 4.07
       }
     ]
   },
@@ -1215,10 +1213,10 @@
             },
             "20": {
               "win_rate": 56.9,
-              "avg_ret": 0.44,
+              "avg_ret": 0.43,
               "median_ret": 1.13,
               "median_mdd": -2.79,
-              "pl_ratio": 0.94
+              "pl_ratio": 0.93
             }
           }
         },
@@ -1310,11 +1308,6 @@
         "date": "2026-09-29",
         "signal": "主升回踩买点",
         "price": 1994.39
-      },
-      {
-        "date": "2026-12-30",
-        "signal": "底部背离预警",
-        "price": 1487.17
       }
     ],
     "lookback_days": 500,
@@ -6763,23 +6756,23 @@
     {
       "d": "2026-12-30",
       "o": 1469.8,
-      "h": 1487.4,
-      "l": 1469.8,
-      "c": 1487.17,
-      "v": 20.36,
-      "p": 0.73,
-      "e20": 1578.21,
-      "e60": 1686.99,
-      "bu": 1715.92,
-      "bl": 1474.79,
-      "dif": -51.35,
-      "dea": -42.14,
-      "hist": -18.42,
-      "rsi": 28.4,
-      "k": 11.7,
-      "dv": 12.9,
-      "j": 9.3,
-      "obv": 9979.4
+      "h": 1487.91,
+      "l": 1452.21,
+      "c": 1454.95,
+      "v": 62.06,
+      "p": -1.46,
+      "e20": 1575.14,
+      "e60": 1685.93,
+      "bu": 1720.74,
+      "bl": 1466.75,
+      "dif": -53.92,
+      "dea": -42.654,
+      "hist": -22.532,
+      "rsi": 23.8,
+      "k": 6.4,
+      "dv": 11.2,
+      "j": -3.2,
+      "obv": 9897.0
     }
   ],
   "weekly_kline": [
@@ -8860,7 +8853,7 @@
       "k": 26.7,
       "dv": 17.8,
       "j": 44.5,
-      "obv": -9642.6
+      "obv": -9642.7
     },
     {
       "d": "2026-08-14",
@@ -8881,7 +8874,7 @@
       "k": 40.9,
       "dv": 25.5,
       "j": 71.6,
-      "obv": -8793.6
+      "obv": -8793.7
     },
     {
       "d": "2026-08-21",
@@ -9238,7 +9231,7 @@
       "k": 22.6,
       "dv": 21.2,
       "j": 25.3,
-      "obv": -9371.6
+      "obv": -9371.7
     },
     {
       "d": "2026-12-18",
@@ -9286,22 +9279,22 @@
       "d": "2026-12-30",
       "o": 1489.15,
       "h": 1509.24,
-      "l": 1456.65,
-      "c": 1487.17,
-      "v": 251.38,
-      "p": -1.19,
-      "e20": 1718.01,
-      "e60": 1906.3,
-      "bu": 2074.49,
-      "bl": 1444.17,
-      "dif": -115.64,
-      "dea": -94.665,
-      "hist": -41.951,
-      "rsi": 30.6,
-      "k": 13.6,
-      "dv": 17.7,
-      "j": 5.2,
-      "obv": -10851.0
+      "l": 1452.21,
+      "c": 1454.95,
+      "v": 293.08,
+      "p": -3.33,
+      "e20": 1714.94,
+      "e60": 1905.25,
+      "bu": 2078.7,
+      "bl": 1436.73,
+      "dif": -118.211,
+      "dea": -95.179,
+      "hist": -46.064,
+      "rsi": 29.3,
+      "k": 10.7,
+      "dv": 16.8,
+      "j": -1.5,
+      "obv": -10892.7
     }
   ],
   "primary_etf_kline": [
@@ -12438,22 +12431,22 @@
       "d": "2026-12-30",
       "o": 0.969,
       "h": 0.978,
-      "l": 0.966,
-      "c": 0.978,
-      "v": 1442.0,
-      "p": 0.72,
-      "e20": 1.032,
-      "e60": 1.09,
-      "bu": 1.119,
-      "bl": 0.97,
-      "dif": -0.0263,
-      "dea": -0.0189,
-      "hist": -0.0148,
-      "rsi": 31.1,
-      "k": 12.1,
-      "dv": 14.7,
-      "j": 7.1,
-      "obv": 57274.0
+      "l": 0.956,
+      "c": 0.958,
+      "v": 4487.0,
+      "p": -1.34,
+      "e20": 1.03,
+      "e60": 1.089,
+      "bu": 1.122,
+      "bl": 0.965,
+      "dif": -0.0279,
+      "dea": -0.0192,
+      "hist": -0.0173,
+      "rsi": 26.5,
+      "k": 6.9,
+      "dv": 12.9,
+      "j": -5.0,
+      "obv": 51345.0
     }
   ]
 }
