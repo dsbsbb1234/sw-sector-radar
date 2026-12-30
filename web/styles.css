@@ -1,4 +1,9 @@
 /* 金十数据风格（v3.0）· 极净亮白金融蓝双端设计系统（桌面7:3工作台 + 手机原生TabBar App） */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; animation-timing-function: ease-out; }
+.topbar { view-transition-name: j10-topbar; }
+.mobile-tabbar { view-transition-name: j10-mobile-tabbar; }
+
 :root {
   --bg: #f4f6fa;
   --surface: #ffffff;

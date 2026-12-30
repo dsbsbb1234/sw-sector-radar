@@ -7,7 +7,9 @@
   const STAR_KEY = "sw_sector_radar_stars_v1";
   const GH_TOKEN_KEY = "sw_sector_radar_gh_token_v1";
   const CACHED_OV_KEY = "sw_sector_radar_cached_overview_v1";
+  const LAST_LIVE_KEY = "sw_sector_radar_last_live_v1";
   const REMOTE_DATA_MIRRORS = [
+    "https://dsbsbb1234.github.io/sw-sector-radar/data",
     "https://gcore.jsdelivr.net/gh/dsbsbb1234/sw-sector-radar@main/web/data",
     "https://fastly.jsdelivr.net/gh/dsbsbb1234/sw-sector-radar@main/web/data",
   ];
@@ -15,6 +17,8 @@
   const state = {
     page: PAGE,
     overview: null,
+    baseGeneratedAt: "",
+    lastLive: null,
     activeDataBase: "./data",
     liveUniverse: null,
     sectorCache: {},
@@ -147,22 +151,99 @@
     return state.rrgFreq === "daily" && Array.isArray(r.daily_tail) && r.daily_tail.length ? r.daily_tail : r.tail || [];
   }
 
-  // ---------------- 初始化 ----------------
+  function parseTs(str) {
+    if (!str) return 0;
+    const t = Date.parse(String(str).trim().replace(" ", "T"));
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function loadSavedLive() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LAST_LIVE_KEY) || "null");
+      if (saved && saved.ok && saved.updated_at) return saved;
+    } catch (_) {}
+    return null;
+  }
+
+  function saveLiveToStorage(live) {
+    if (!live || !live.ok || !live.updated_at) return;
+    try {
+      const prev = loadSavedLive();
+      if (!prev || parseTs(live.updated_at) >= parseTs(prev.updated_at)) {
+        localStorage.setItem(LAST_LIVE_KEY, JSON.stringify(live));
+      }
+    } catch (_) {}
+  }
+
+  function replaySavedLiveIfNewer() {
+    const savedLive = loadSavedLive();
+    if (!savedLive || !state.overview) return false;
+    const baseTs = parseTs(state.baseGeneratedAt || state.overview?.meta?.generated_at);
+    const liveTs = parseTs(savedLive.updated_at);
+    const baseDate = state.overview?.meta?.trade_date || "";
+    const liveDate = savedLive.trade_date || "";
+    // 严格单调递增：只要最近一次实时快照晚于当前盘后基底且交易日不落后，自动回放，绝不退回旧数据
+    if (liveTs > baseTs && (!baseDate || !liveDate || liveDate >= baseDate)) {
+      state.lastLive = savedLive;
+      applyLiveSnapshot(savedLive, { persist: false, skipRender: true });
+      return true;
+    }
+    return false;
+  }
+
+  function calcSectorBudget(stopLossPct, posScale) {
+    const cap = state.riskCfg.total_capital || 500000;
+    const riskPct = state.riskCfg.max_risk_per_trade_pct || 1.5;
+    const secCapPct = state.riskCfg.max_single_sector_pct || 20;
+    const mktFactor = state.overview?.market_env?.position_factor ?? 1.0;
+    const stopP = Math.max(0.5, Number(stopLossPct) || 4.0);
+    const byStop = (cap * (riskPct / 100)) / (stopP / 100);
+    const byCap = cap * (secCapPct / 100) * mktFactor;
+    const baseLimit = Math.min(byStop, byCap);
+    const scale = posScale == null ? 1 : posScale;
+    const money = baseLimit * scale;
+    return {
+      cap,
+      maxLossMoney: cap * (riskPct / 100),
+      sectorEnvCap: byCap,
+      money,
+      pct: (money / cap) * 100,
+    };
+  }
+
+  // ---------------- 初始化（0ms本地缓存瞬出 + 严格单调不回退） ----------------
   async function init() {
     state.stars = loadStars();
     bindCommonEvents();
     bindPageEvents();
+
+    let instantRendered = false;
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHED_OV_KEY) || "null");
+      if (cached?.meta?.generated_at && Array.isArray(cached.sectors)) {
+        state.overview = cached;
+        state.baseGeneratedAt = cached.meta.generated_at;
+        state.riskCfg = loadRiskCfg(cached.risk_defaults);
+        replaySavedLiveIfNewer();
+        renderAll();
+        instantRendered = true;
+      }
+    } catch (_) {}
+
     try {
       const resp = await fetch("./data/overview.json?t=" + Date.now());
       if (!resp.ok) throw new Error("无法加载 overview.json");
-      let data = await resp.json();
-      try {
-        const cached = JSON.parse(localStorage.getItem(CACHED_OV_KEY) || "null");
-        if (cached?.meta?.generated_at && cached.meta.generated_at > (data?.meta?.generated_at || "")) data = cached;
-      } catch (_) {}
-      state.overview = data;
-      state.riskCfg = loadRiskCfg(data.risk_defaults);
-      renderAll();
+      const bundled = await resp.json();
+      const bundledTs = parseTs(bundled?.meta?.generated_at);
+      const currentBaseTs = parseTs(state.baseGeneratedAt);
+      if (!instantRendered || bundledTs > currentBaseTs) {
+        state.overview = bundled;
+        state.baseGeneratedAt = bundled?.meta?.generated_at || "";
+        state.riskCfg = loadRiskCfg(bundled.risk_defaults);
+        try { localStorage.setItem(CACHED_OV_KEY, JSON.stringify(bundled)); } catch (_) {}
+        replaySavedLiveIfNewer();
+        renderAll();
+      }
       syncNewerDailySnapshotInBackground();
 
       if (window.location.hash === "#setup-token") {
@@ -171,32 +252,36 @@
         setTimeout(() => $("set-gh-token")?.focus(), 120);
       }
     } catch (err) {
-      showToast("数据加载失败：" + err.message, 6000);
+      if (!instantRendered) showToast("数据加载失败：" + err.message, 6000);
     }
   }
 
   async function syncNewerDailySnapshotInBackground() {
     const host = window.location.hostname || "";
     if (host === "127.0.0.1" || host === "localhost" || host === "") return;
-    const curGen = state.overview?.meta?.generated_at || "";
+    const curBaseTs = parseTs(state.baseGeneratedAt || state.overview?.meta?.generated_at);
+    let bestFresh = null, bestBase = "", bestTs = curBaseTs;
     for (const base of REMOTE_DATA_MIRRORS) {
       try {
         const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 4500);
+        const timer = setTimeout(() => ctrl.abort(), 4000);
         const r = await fetch(`${base}/overview.json?t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
         clearTimeout(timer);
         if (!r.ok) continue;
         const fresh = await r.json();
-        if (fresh?.meta?.generated_at && fresh.meta.generated_at > curGen && !state.overview?.meta?.is_live_mode) {
-          state.activeDataBase = base;
-          state.sectorCache = {};
-          state.overview = fresh;
-          try { localStorage.setItem(CACHED_OV_KEY, JSON.stringify(fresh)); } catch (_) {}
-          renderAll();
-          showToast(`已同步最新盘后数据：${fresh.meta.trade_date}`, 3000);
-        }
-        return;
+        const fTs = parseTs(fresh?.meta?.generated_at);
+        if (fTs > bestTs) { bestTs = fTs; bestFresh = fresh; bestBase = base; }
       } catch (_) {}
+    }
+    if (bestFresh) {
+      state.activeDataBase = bestBase;
+      state.sectorCache = {};
+      state.overview = bestFresh;
+      state.baseGeneratedAt = bestFresh.meta.generated_at;
+      try { localStorage.setItem(CACHED_OV_KEY, JSON.stringify(bestFresh)); } catch (_) {}
+      replaySavedLiveIfNewer();
+      renderAll();
+      showToast(`已同步最新盘后数据：${bestFresh.meta.trade_date}`, 3000);
     }
   }
 
@@ -243,8 +328,11 @@
     }
     const chip = $("meta-health");
     const htxt = $("meta-health-text");
-    if (chip && htxt && !m.is_live_mode) {
-      if (m.degraded_count > 0) {
+    if (chip && htxt) {
+      if (m.is_live_mode) {
+        chip.classList.remove("warn");
+        htxt.textContent = `⚡实时 ${(m.generated_at || "").slice(11, 16)}`;
+      } else if (m.degraded_count > 0) {
         chip.classList.add("warn");
         htxt.textContent = `缓存(${m.degraded_count})`;
       } else {
@@ -252,11 +340,13 @@
         htxt.textContent = state.page === "live" ? `${(m.generated_at || "").slice(11, 16)}` : `31行业正常`;
       }
     }
-    if ($("live-updated-sub") && !m.is_live_mode) {
-      $("live-updated-sub").textContent = `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
+    if ($("live-updated-sub")) {
+      $("live-updated-sub").textContent = m.is_live_mode
+        ? `⚡实时 ${(m.generated_at || "").slice(5, 19)}`
+        : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `快照：${m.generated_at} · v3.0`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v3.0.1`;
     }
   }
 
@@ -323,7 +413,11 @@
     if ($("mkt-big-up")) $("mkt-big-up").textContent = b.big_up_count;
     if ($("mkt-big-down")) $("mkt-big-down").textContent = b.big_down_count;
     if ($("mkt-amount")) $("mkt-amount").textContent = `${Math.round(b.total_amount_yi || 0).toLocaleString()} 亿`;
-    if ($("live-pos-factor")) $("live-pos-factor").textContent = `${Math.round(env.position_factor * 100)}% (×${env.position_factor})`;
+    const bud = calcSectorBudget(4.0, 1.0);
+    if ($("live-pos-factor")) $("live-pos-factor").textContent = `${fmtMoney(bud.sectorEnvCap)}`;
+    if ($("live-risk-budget-line")) {
+      $("live-risk-budget-line").innerHTML = `<span>总资金 <strong>${fmtMoney(bud.cap)}</strong></span><span>单笔止损红线 <strong class="text-fail">${fmtMoney(bud.maxLossMoney)}</strong> (${state.riskCfg.max_risk_per_trade_pct}%)</span>`;
+    }
     const regEl = $("live-mkt-regime");
     if (regEl) {
       regEl.textContent = `${env.regime} · ${env.temperature_score}分`;
@@ -481,7 +575,8 @@
     lbl.textContent = env.regime;
     lbl.className = "temp-badge-big " + (env.regime === "顺风区" ? "tone-tailwind" : env.regime === "震荡中性区" ? "tone-neutral" : "tone-headwind");
     $("mkt-temp-score").textContent = env.temperature_score;
-    $("mkt-pos-factor-head").textContent = `建议仓位系数 ${Math.round(env.position_factor * 100)}%`;
+    const bud = calcSectorBudget(4.0, 1.0);
+    $("mkt-pos-factor-head").textContent = `单行业上限 ${fmtMoney(bud.sectorEnvCap)} · 单笔红线 ${fmtMoney(bud.maxLossMoney)}`;
     const bd = env.score_breakdown;
     $("mkt-temp-breakdown").textContent = bd ? `趋势${bd.trend} · 广度${bd.breadth} · 流动${bd.liquidity}` : "";
     $("mkt-advice").textContent = env.advice;
@@ -539,8 +634,10 @@
     }
     feed.innerHTML = arr
       .map((item) => {
-        const act = item.action || { label: "关注", tone: "neutral", trigger_condition: "", one_liner: "" };
+        const act = item.action || { label: "关注", tone: "neutral", trigger_condition: "", one_liner: "", position_scale: 0 };
         const delta = item.score_delta_5d || 0;
+        const bud = calcSectorBudget(item.stop_loss_pct, act.position_scale ?? 0);
+        const capHint = (act.position_scale ?? 0) > 0 ? `<strong class="text-info">建议上限 ${fmtMoney(bud.money)} (${bud.pct.toFixed(1)}%)</strong>` : `<span>盈亏 ${fmtNum(item.rr_ratio, 1)}:1</span>`;
         return `
           <div class="radar-feed-item" data-code="${item.code}" title="${esc(act.one_liner)}">
             <div class="rf-top">
@@ -550,7 +647,7 @@
             <div class="rf-cond">${esc(act.trigger_condition || act.one_liner.slice(0, 44))}</div>
             <div class="rf-meta">
               <span>分 ${item.total_score}(${delta >= 0 ? "+" : ""}${delta}) · 体检 ${item.checklist_pass}/5</span>
-              <span>盈亏 ${fmtNum(item.rr_ratio, 1)}:1 · ${esc(item.primary_etf?.name || "无ETF")}</span>
+              <span>${capHint}</span>
             </div>
           </div>`;
       })
@@ -1150,6 +1247,7 @@
         if (!resp.ok && state.activeDataBase !== "./data") resp = await fetch(`./data/sectors/${code}.json?t=${Date.now()}`);
         if (!resp.ok) throw new Error("行业详情文件读取失败");
         detail = await resp.json();
+        if (state.lastLive) applyLiveToSingleDetail(code, detail, state.lastLive);
         state.sectorCache[code] = detail;
       }
       state.currentDetail = detail;
@@ -1541,9 +1639,49 @@
     };
   }
 
-  function applyLiveSnapshot(live) {
+  function applyLiveToSingleDetail(code, det, live) {
+    if (!det || !live) return;
+    const fresh = (state.overview?.sectors || []).find((s) => s.code === code);
+    const cur = (live.sw_current || {})[code];
+    const sb = (live.sector_breadth || {})[code];
+    const etfQuotes = live.etfs || {};
+    if (fresh) Object.assign(det.summary, fresh);
+    if (fresh && det.daily_kline?.length) {
+      det.risk_panel.close = fresh.close;
+      det.risk_panel.stop_loss_pct = fresh.stop_loss_pct;
+      det.risk_panel.upside_pct = fresh.upside_pct;
+      det.risk_panel.rr_ratio = fresh.rr_ratio;
+      det.risk_panel.rr_grade = fresh.rr_grade;
+      const lastBar = det.daily_kline[det.daily_kline.length - 1];
+      const dt = live.trade_date || lastBar.d;
+      if (dt === lastBar.d) {
+        lastBar.c = fresh.close; lastBar.h = Math.max(lastBar.h, fresh.close); lastBar.l = Math.min(lastBar.l, fresh.close); lastBar.p = fresh.pct_chg ?? lastBar.p;
+      } else if (dt > lastBar.d) {
+        det.daily_kline.push({ ...lastBar, d: dt, o: cur?.open || fresh.close, h: cur?.high || fresh.close, l: cur?.low || fresh.close, c: fresh.close, p: fresh.pct_chg ?? 0 });
+      }
+    }
+    if (sb && det.breadth) {
+      det.breadth.up_ratio_pct = sb.up_ratio_pct; det.breadth.big_up_count = sb.big_up_count; det.breadth.limit_up_count = sb.limit_up_count;
+      if (sb.top_gainers?.length) det.breadth.top_gainers = sb.top_gainers;
+    }
+    (det.etfs?.items || []).forEach((e) => {
+      const eq = etfQuotes[e.symbol];
+      if (eq && eq.price > 0) {
+        e.price = Number(eq.price.toFixed(3)); e.pct_chg = Number((eq.pct_chg ?? e.pct_chg).toFixed(2));
+        if (eq.amount_wan > 0) e.today_amount_wan = Number(eq.amount_wan.toFixed(1));
+      }
+    });
+  }
+
+  function applyLiveSnapshot(live, opts = {}) {
+    const { persist = true, skipRender = false } = opts;
     const ov = state.overview;
     if (!ov || !live?.ok) return;
+    if (ov.meta.is_live_mode && parseTs(live.updated_at) < parseTs(ov.meta.generated_at)) return;
+
+    state.lastLive = live;
+    if (persist) saveLiveToStorage(live);
+
     if (live.trade_date) ov.meta.trade_date = live.trade_date;
     ov.meta.generated_at = live.updated_at || ov.meta.generated_at;
     ov.meta.elapsed_sec = Number(((live.elapsed_ms || 0) / 1000).toFixed(2));
@@ -1592,24 +1730,20 @@
     });
 
     const byCode = Object.fromEntries((ov.sectors || []).map((s) => [s.code, s]));
+    Object.values(ov.radar || {}).forEach((arr) => {
+      (arr || []).forEach((item) => {
+        const fresh = byCode[item.code];
+        if (fresh) { item.pct_chg = fresh.pct_chg; item.rr_ratio = fresh.rr_ratio; item.stop_loss_pct = fresh.stop_loss_pct; }
+      });
+    });
     Object.entries(state.sectorCache).forEach(([code, det]) => {
-      const fresh = byCode[code], cur = swCur[code], sb = sbMap[code];
-      if (fresh) Object.assign(det.summary, fresh);
-      if (fresh && det.daily_kline?.length) {
-        det.risk_panel.close = fresh.close; det.risk_panel.stop_loss_pct = fresh.stop_loss_pct; det.risk_panel.upside_pct = fresh.upside_pct; det.risk_panel.rr_ratio = fresh.rr_ratio; det.risk_panel.rr_grade = fresh.rr_grade;
-        const lastBar = det.daily_kline[det.daily_kline.length - 1];
-        const dt = live.trade_date || lastBar.d;
-        if (dt === lastBar.d) { lastBar.c = fresh.close; lastBar.h = Math.max(lastBar.h, fresh.close); lastBar.l = Math.min(lastBar.l, fresh.close); lastBar.p = fresh.pct_chg ?? lastBar.p; }
-        else if (dt > lastBar.d) det.daily_kline.push({ ...lastBar, d: dt, o: cur?.open || fresh.close, h: cur?.high || fresh.close, l: cur?.low || fresh.close, c: fresh.close, p: fresh.pct_chg ?? 0 });
-      }
-      if (sb && det.breadth) { det.breadth.up_ratio_pct = sb.up_ratio_pct; det.breadth.big_up_count = sb.big_up_count; det.breadth.limit_up_count = sb.limit_up_count; if (sb.top_gainers?.length) det.breadth.top_gainers = sb.top_gainers; }
-      (det.etfs?.items || []).forEach((e) => { const eq = etfQuotes[e.symbol]; if (eq && eq.price > 0) { e.price = Number(eq.price.toFixed(3)); e.pct_chg = Number((eq.pct_chg ?? e.pct_chg).toFixed(2)); if (eq.amount_wan > 0) e.today_amount_wan = Number(eq.amount_wan.toFixed(1)); } });
+      applyLiveToSingleDetail(code, det, live);
     });
 
-    renderAll();
-    if (state.currentDetail && !$("detail-overlay").classList.contains("hidden")) renderDetail(state.currentDetail);
-    if ($("meta-health-text")) $("meta-health-text").textContent = `⚡实时 ${ov.meta.elapsed_sec}s`;
-    if ($("live-updated-sub")) $("live-updated-sub").textContent = `实时 ${live.updated_at.slice(11)} · 耗时${ov.meta.elapsed_sec}s`;
+    if (!skipRender) {
+      renderAll();
+      if (state.currentDetail && !$("detail-overlay").classList.contains("hidden")) renderDetail(state.currentDetail);
+    }
   }
 
   // ---------------- 事件绑定 ----------------
@@ -1747,8 +1881,11 @@
       const tk = ($("set-gh-token").value || "").trim();
       try { if (tk) localStorage.setItem(GH_TOKEN_KEY, tk); else localStorage.removeItem(GH_TOKEN_KEY); } catch (_) {}
       $("settings-overlay").classList.add("hidden");
-      if (state.currentDetail) renderDetail(state.currentDetail);
-      showToast("账户级风控参数已保存（跨三页生效）");
+      // 保存风控参数后立刻重绘整个主页面与详情抽屉，让你修改资金/风控比例瞬间可见！
+      renderAll();
+      if (state.currentDetail && !$("detail-overlay").classList.contains("hidden")) renderDetail(state.currentDetail);
+      const b = calcSectorBudget(4.0, 1.0);
+      showToast(`已生效：单行业上限 ${fmtMoney(b.sectorEnvCap)} · 单笔红线 ${fmtMoney(b.maxLossMoney)}`, 4000);
     });
   }
 
