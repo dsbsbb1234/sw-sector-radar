@@ -30,7 +30,7 @@ def fetch_fast_live_snapshot():
 
     t0 = time.time()
     uni = load_json(os.path.join(CONFIG_DIR, "live_universe.json"), {})
-    benchmarks = uni.get("benchmarks", ["sh000300", "sh000985", "sh000001"])
+    benchmarks = uni.get("benchmarks", ["sh000001", "sz399001", "sz399006", "sh000688", "sh000985", "sh000300"])
     etfs_list = uni.get("etfs", [])
     sec_stocks_raw = uni.get("sector_core_stocks", {})
     sec_stocks = {

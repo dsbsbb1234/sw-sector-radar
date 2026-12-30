@@ -100,14 +100,23 @@ def analyze_market_environment(raw, bench_dfs, sw_dfs, params):
     macro = raw["macro"]
     risk_cfg = params.get("risk_defaults", {})
 
-    hs300_state = _summarize_index_state(
-        bench_dfs["sh000300"]["d"], bench_dfs["sh000300"]["w"], "沪深300", "000300", quotes.get("sh000300")
+    sh_state = _summarize_index_state(
+        bench_dfs["sh000001"]["d"], bench_dfs["sh000001"]["w"], "上证指数", "000001", quotes.get("sh000001")
+    )
+    sz_state = _summarize_index_state(
+        bench_dfs["sz399001"]["d"], bench_dfs["sz399001"]["w"], "深证成指", "399001", quotes.get("sz399001")
+    )
+    cyb_state = _summarize_index_state(
+        bench_dfs["sz399006"]["d"], bench_dfs["sz399006"]["w"], "创业板指", "399006", quotes.get("sz399006")
+    )
+    kc50_state = _summarize_index_state(
+        bench_dfs["sh000688"]["d"], bench_dfs["sh000688"]["w"], "科创50", "000688", quotes.get("sh000688")
     )
     zzqz_state = _summarize_index_state(
         bench_dfs["sh000985"]["d"], bench_dfs["sh000985"]["w"], "中证全指", "000985", quotes.get("sh000985")
     )
-    sh_state = _summarize_index_state(
-        bench_dfs["sh000001"]["d"], bench_dfs["sh000001"]["w"], "上证指数", "000001", quotes.get("sh000001")
+    hs300_state = _summarize_index_state(
+        bench_dfs["sh000300"]["d"], bench_dfs["sh000300"]["w"], "沪深300", "000300", quotes.get("sh000300")
     )
 
     # 全市场成分股广度（去重、剔除停牌和ST统计真实广度）
@@ -222,7 +231,7 @@ def analyze_market_environment(raw, bench_dfs, sw_dfs, params):
         },
         "position_factor": pos_factor,
         "advice": advice,
-        "indices": [hs300_state, zzqz_state, sh_state],
+        "indices": [sh_state, sz_state, cyb_state, kc50_state, zzqz_state, hs300_state],
         "breadth": {
             "valid_stocks": valid_total,
             "st_excluded": st_cnt,

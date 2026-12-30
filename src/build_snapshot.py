@@ -183,7 +183,7 @@ def build_all(force_constituents=False):
     print("[计算 1/3] 计算大盘基准与 31 个申万一级行业周/日线全套技术指标...", flush=True)
     quotes = raw["quotes"]
     bench_dfs = {}
-    for sym in ("sh000300", "sh000985", "sh000001"):
+    for sym in ("sh000001", "sz399001", "sz399006", "sh000688", "sh000985", "sh000300"):
         b_recs = merge_qq_quote_if_newer(raw["benchmarks"].get(sym, []), quotes.get(sym), is_etf=False)
         d = compute_core_indicators(records_to_df(b_recs), ind_params)
         w = compute_core_indicators(resample_weekly(d), ind_params) if not d.empty else d

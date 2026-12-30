@@ -303,14 +303,15 @@
     $("bench-cards").innerHTML = (env.indices || [])
       .map((idx) => {
         const cls = idx.w_bull && idx.d_bull ? "tag-bull" : !idx.w_bull && !idx.d_bull ? "tag-bear" : "tag-warn";
+        const shortTrend = idx.w_bull && idx.d_bull ? "周日多头" : !idx.w_bull && !idx.d_bull ? "周日空头" : idx.w_bull ? "周多日调" : "周空日弹";
         return `
-          <div class="bench-card">
+          <div class="bench-card" title="${esc(idx.name)}(${idx.code}) · ${esc(idx.trend_label)}">
             <div class="bench-head">
               <span>${esc(idx.name)}</span>
-              <span class="tag-mini ${cls}">${esc(idx.trend_label)}</span>
+              <span class="tag-mini ${cls}">${esc(shortTrend)}</span>
             </div>
             <div class="bench-price ${pctClass(idx.pct_chg)}">
-              ${fmtNum(idx.close, 2)} <small style="font-size:12.5px">${fmtPct(idx.pct_chg)}</small>
+              ${fmtNum(idx.close, 2)}<span class="bench-pct">${fmtPct(idx.pct_chg)}</span>
             </div>
             <div class="bench-sub">
               <span>5日 ${fmtPct(idx.pct_5d, 1)}</span>
@@ -1797,8 +1798,15 @@
       ov.meta.elapsed_sec = Number(((live.elapsed_ms || 0) / 1000).toFixed(2));
       ov.meta.is_live_mode = true;
 
-      // 1. 刷新大盘三大基准指数
-      const idxMap = { "000300": "sh000300", "000985": "sh000985", "000001": "sh000001" };
+      // 1. 刷新大盘六大核心宽基指数（上证/深证成指/创业板指/科创50/中证全指/沪深300）
+      const idxMap = {
+        "000001": "sh000001",
+        "399001": "sz399001",
+        "399006": "sz399006",
+        "000688": "sh000688",
+        "000985": "sh000985",
+        "000300": "sh000300",
+      };
       (ov.market_env?.indices || []).forEach((idx) => {
         const q = live.indices?.[idxMap[idx.code]];
         if (q && q.price > 0) {

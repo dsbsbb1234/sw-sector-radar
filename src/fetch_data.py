@@ -579,18 +579,17 @@ def fetch_all_raw(force_constituents=False):
         "degraded_items": [],
     }
 
-    # A. 并行启动：申万最新快照、成分股映射、业绩预告、高股权质押、宏观流动性、三大基准指数K线
-    print("[1/4] 拉取申万行业结构、基准指数、业绩预告与宏观流动性...")
+    # A. 并行启动：申万最新快照、成分股映射、业绩预告、高股权质押、宏观流动性、六大基准指数K线
+    print("[1/4] 拉取申万行业结构、六大基准指数、业绩预告与宏观流动性...")
     pledge_th = params.get("fundamental_thresholds", {}).get("high_pledge_ratio_threshold", 30.0)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+    bench_syms = ("sh000001", "sz399001", "sz399006", "sh000688", "sh000985", "sh000300")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
         fut_sw_cur = ex.submit(fetch_sw_current)
         fut_const = ex.submit(fetch_sw_constituents, industries, force_constituents)
         fut_forecast = ex.submit(fetch_em_earnings_forecast)
         fut_pledge = ex.submit(fetch_em_high_pledge, pledge_th)
         fut_macro = ex.submit(fetch_em_macro_liquidity)
-        fut_hs300 = ex.submit(fetch_qq_kline, "sh000300", 600, False)
-        fut_zzqz = ex.submit(fetch_qq_kline, "sh000985", 600, False)
-        fut_sh = ex.submit(fetch_qq_kline, "sh000001", 600, False)
+        bench_futs = {sym: ex.submit(fetch_qq_kline, sym, 600, False) for sym in bench_syms}
 
         try:
             sw_current = fut_sw_cur.result()
@@ -617,7 +616,7 @@ def fetch_all_raw(force_constituents=False):
         health["modules"]["em_macro"] = macro_pkg.get("status", {})
 
         benchmarks = {}
-        for key, fut in [("sh000300", fut_hs300), ("sh000985", fut_zzqz), ("sh000001", fut_sh)]:
+        for key, fut in bench_futs.items():
             recs, st = fut.result()
             benchmarks[key] = recs
             health["modules"][f"bench_{key}"] = f"{st}({len(recs)})"
@@ -678,7 +677,7 @@ def fetch_all_raw(force_constituents=False):
     for stocks in const_map.values():
         for s in stocks:
             all_stock_syms.append(stock_to_qq_symbol(s["code"]))
-    all_quote_syms = ["sh000300", "sh000985", "sh000001"] + list(unique_etfs.keys()) + all_stock_syms
+    all_quote_syms = ["sh000001", "sz399001", "sz399006", "sh000688", "sh000985", "sh000300"] + list(unique_etfs.keys()) + all_stock_syms
     quotes = fetch_qq_batch_quotes(all_quote_syms)
     health["modules"]["qq_quotes"] = f"ok({len(quotes)}/{len(set(all_quote_syms))})"
 
