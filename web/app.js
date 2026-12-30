@@ -645,11 +645,12 @@
       if (quads[q]) quads[q].push(s);
     });
 
+    // 与左侧 RRG 四象限空间位置 100% 对应：左上=改善、右上=领先、左下=滞后、右下=走弱
     const quadMeta = [
-      { key: "领先", desc: "强且加速", color: "#d93025" },
-      { key: "改善", desc: "弱势转强", color: "#2563eb" },
-      { key: "走弱", desc: "高位减速", color: "#d97706" },
-      { key: "滞后", desc: "弱势观望", color: "#0e9f6e" },
+      { key: "改善", desc: "左上 · 弱势转强", color: "#2563eb" },
+      { key: "领先", desc: "右上 · 强且加速", color: "#d93025" },
+      { key: "滞后", desc: "左下 · 弱势观望", color: "#0e9f6e" },
+      { key: "走弱", desc: "右下 · 高位减速", color: "#d97706" },
     ];
     $("rrg-quad-summary").innerHTML = quadMeta
       .map((qm) => {
@@ -766,7 +767,7 @@
 
     state.rrgChart.setOption(
       {
-        grid: { left: 48, right: 24, top: 24, bottom: 38 },
+        grid: { left: 52, right: 34, top: 38, bottom: 44 },
         tooltip: {
           trigger: "item",
           formatter: (p) => {
@@ -778,8 +779,8 @@
               <div>综合评分: <b>${s.total_score}</b> (5日Δ ${s.score_delta_5d >= 0 ? "+" : ""}${s.score_delta_5d}) ｜ 拥挤度 ${s.crowding_pctile_5y ?? "--"}%</div>`;
           },
         },
-        xAxis: { name: `RS-Ratio 相对强弱（>100 跑赢${benchName}）`, nameLocation: "middle", nameGap: 23, min: minX, max: maxX, splitLine: { lineStyle: { color: "#e2e8f0", type: "dotted" } } },
-        yAxis: { name: "RS-Momentum 动量", min: minY, max: maxY, splitLine: { lineStyle: { color: "#e2e8f0", type: "dotted" } } },
+        xAxis: { name: `RS-Ratio 相对强弱（>100 跑赢${benchName}）`, nameLocation: "middle", nameGap: 25, min: minX, max: maxX, splitLine: { lineStyle: { color: "#e2e8f0", type: "dotted" } } },
+        yAxis: { name: "RS-Momentum 动量", nameGap: 14, min: minY, max: maxY, splitLine: { lineStyle: { color: "#e2e8f0", type: "dotted" } } },
         series,
       },
       true
