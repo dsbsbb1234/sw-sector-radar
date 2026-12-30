@@ -178,6 +178,9 @@
       renderAll();
       if (window.location.hash === "#setup-token") {
         $("btn-open-settings").click();
+        try {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (_) {}
         setTimeout(() => {
           const inp = $("set-gh-token");
           if (inp) {
@@ -640,6 +643,8 @@
     }
 
     const dir = state.sortDir === "asc" ? 1 : -1;
+    const toneRank = (t) => (t === "bull" ? 4 : t === "safe" ? 3 : t === "neutral" ? 2 : t === "warn" ? 1 : 0);
+    const quadRank = (q) => (q === "领先" ? 4 : q === "改善" ? 3 : q === "走弱" ? 2 : 1);
     const getVal = (r, key) => {
       if (key === "name") return r.name;
       if (key === "rps20") return r.rps20 ?? -999;
@@ -647,6 +652,16 @@
       if (key === "vol_ratio") return r.matrix?.vol_ratio?.val ?? -999;
       if (key === "rsi") return r.matrix?.rsi?.val ?? -999;
       if (key === "bbw_pctile") return r.matrix?.bbw_pctile?.val ?? 999;
+      if (key === "w_trend") return r.w_bull ? 1 : 0;
+      if (key === "ema_align") return toneRank(r.matrix?.ema_align?.tone);
+      if (key === "macd") return toneRank(r.matrix?.macd?.tone);
+      if (key === "rrg_quad") return quadRank((r.rrg_zzqz || r.rrg)?.quadrant);
+      if (key === "obv") return toneRank(r.matrix?.obv?.tone);
+      if (key === "kdj") {
+        const raw = String(r.matrix?.kdj?.val || "");
+        const first = Number(raw.split("/")[0]);
+        return Number.isNaN(first) ? -999 : first;
+      }
       return r[key] ?? -999999;
     };
     rows.sort((a, b) => {
@@ -740,22 +755,25 @@
             </tr>`;
         })
         .join("");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="11" class="table-empty-cell">当前筛选条件下暂无匹配行业 <button class="btn btn-outline btn-xs" id="btn-reset-filters" style="margin-left:8px">重置全部筛选</button></td></tr>`;
+      }
     } else {
       thead.innerHTML = `
         <tr>
           <th data-sort="name">申万一级行业${arrow("name")}</th>
           <th data-sort="pct_chg">当日${arrow("pct_chg")}</th>
-          <th>周线趋势</th>
-          <th>日EMA排列</th>
+          <th data-sort="w_trend">周线趋势${arrow("w_trend")}</th>
+          <th data-sort="ema_align">日EMA排列${arrow("ema_align")}</th>
           <th data-sort="adx">ADX强度${arrow("adx")}</th>
-          <th>MACD状态</th>
+          <th data-sort="macd">MACD状态${arrow("macd")}</th>
           <th data-sort="rps20">20日RPS${arrow("rps20")}</th>
-          <th>RRG(全指)</th>
+          <th data-sort="rrg_quad">RRG(全指)${arrow("rrg_quad")}</th>
           <th data-sort="vol_ratio">量比${arrow("vol_ratio")}</th>
           <th data-sort="crowding_pctile_5y">拥挤度${arrow("crowding_pctile_5y")}</th>
-          <th>OBV状态</th>
+          <th data-sort="obv">OBV状态${arrow("obv")}</th>
           <th data-sort="rsi">RSI(14)${arrow("rsi")}</th>
-          <th>KDJ(K/D)</th>
+          <th data-sort="kdj">KDJ(K/D)${arrow("kdj")}</th>
           <th data-sort="bbw_pctile">BBW分位${arrow("bbw_pctile")}</th>
           <th data-sort="stop_loss_pct">止损幅度${arrow("stop_loss_pct")}</th>
         </tr>`;
@@ -765,11 +783,17 @@
 
       tbody.innerHTML = rows
         .map((r) => {
+          const isStar = state.stars.has(r.code);
           const m = r.matrix || {};
           const rq = (r.rrg_zzqz || r.rrg).quadrant;
           return `
             <tr data-code="${r.code}">
-              <td><span class="sector-name">${esc(r.name)}</span> <span class="sector-code">${r.code}</span></td>
+              <td>
+                <div class="sector-cell">
+                  <button class="star-btn ${isStar ? "starred" : ""}" data-star="${r.code}" title="关注/持仓星标">${isStar ? "★" : "☆"}</button>
+                  <span><span class="sector-name">${esc(r.name)}</span> <span class="sector-code">${r.code}</span></span>
+                </div>
+              </td>
               <td class="${pctClass(r.pct_chg)}" style="font-weight:700">${fmtPct(r.pct_chg)}</td>
               <td><span class="tag-mini ${toneCls(m.w_trend?.tone)}">${esc(m.w_trend?.text)}</span></td>
               <td><span class="tag-mini ${toneCls(m.ema_align?.tone)}">${esc(m.ema_align?.text)}</span></td>
@@ -787,6 +811,9 @@
             </tr>`;
         })
         .join("");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="15" class="table-empty-cell">当前筛选条件下暂无匹配行业 <button class="btn btn-outline btn-xs" id="btn-reset-filters" style="margin-left:8px">重置全部筛选</button></td></tr>`;
+      }
     }
 
     thead.querySelectorAll("th[data-sort]").forEach((th) => {
@@ -813,6 +840,17 @@
     tbody.querySelectorAll("tr[data-code]").forEach((tr) => {
       tr.addEventListener("click", () => openDetail(tr.dataset.code));
     });
+    const resetBtn = $("btn-reset-filters");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        state.styleFilter = "all";
+        $("filter-regime").value = "all";
+        $("filter-special").value = "all";
+        $("search-sector").value = "";
+        renderStyleStrip();
+        renderTable();
+      });
+    }
   }
 
   // ---------------- 区域 5：单行业深度下钻抽屉（支持连翻 + ETF K线切换 + 条件胜率） ----------------
@@ -835,9 +873,22 @@
         state.klinePeriod = "daily";
         $("kline-period-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.period === "daily"));
       }
+      syncKlineControlStates();
       renderDetail(detail);
     } catch (e) {
       showToast("加载行业详情失败：" + e.message);
+    }
+  }
+
+  function syncKlineControlStates() {
+    const mk = $("chk-markers");
+    if (!mk) return;
+    const isDaily = state.klinePeriod === "daily";
+    mk.disabled = !isDaily;
+    const lbl = mk.closest("label");
+    if (lbl) {
+      lbl.classList.toggle("disabled", !isDaily);
+      lbl.title = isDaily ? "在指数日线上标注近1年历史买点" : "历史买点打点仅在「指数日线」视图可用";
     }
   }
 
@@ -1349,15 +1400,52 @@
   }
 
   // ---------------- 事件绑定 ----------------
+  async function copyTextWithFallback(txt) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(txt);
+        return true;
+      } catch (_) {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function bindStaticEvents() {
+    // 顶栏健康徽章点击查看详细状态
+    $("meta-health").addEventListener("click", () => {
+      const m = state.overview?.meta;
+      if (!m) return;
+      const msg =
+        m.degraded_count > 0
+          ? `交易日 ${m.trade_date}，共 ${m.sector_count} 行业；${m.degraded_count} 项启用本地缓存兜底：${(m.degraded_items || []).slice(0, 3).join("；")}`
+          : `交易日 ${m.trade_date}，全部 ${m.sector_count} 个申万一级行业、49只ETF及全市场广度采集正常（耗时 ${m.elapsed_sec}s）。`;
+      showToast(msg, 5000);
+    });
+
     // 一键复制3句话盘后简报
     $("btn-copy-brief").addEventListener("click", async () => {
       const txt = state.overview?.daily_brief?.copy_text || "";
       if (!txt) return;
-      try {
-        await navigator.clipboard.writeText(txt);
+      const ok = await copyTextWithFallback(txt);
+      if (ok) {
         showToast("已复制今日3句话盘后简报，可直接粘贴到笔记或群聊");
-      } catch (_) {
+      } else {
         showToast("复制失败，请手动选中复制");
       }
     });
@@ -1392,6 +1480,13 @@
       $("view-mode-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.viewMode = btn.dataset.view;
+      const decisionCols = new Set(["name", "regime", "total_score", "checklist_pass", "pct_chg", "crowding_pctile_5y", "up_ratio_pct", "rr_ratio", "primary_val_pctile"]);
+      const matrixCols = new Set(["name", "pct_chg", "w_trend", "ema_align", "adx", "macd", "rps20", "rrg_quad", "vol_ratio", "crowding_pctile_5y", "obv", "rsi", "kdj", "bbw_pctile", "stop_loss_pct"]);
+      const allowed = state.viewMode === "decision" ? decisionCols : matrixCols;
+      if (!allowed.has(state.sortKey)) {
+        state.sortKey = state.viewMode === "decision" ? "total_score" : "pct_chg";
+        state.sortDir = "desc";
+      }
       renderTable();
     });
     $("filter-regime").addEventListener("change", renderTable);
@@ -1430,6 +1525,7 @@
       $("kline-period-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.klinePeriod = btn.dataset.period;
+      syncKlineControlStates();
       renderKlineChart();
     });
     $("subchart-group").addEventListener("click", (e) => {
@@ -1462,6 +1558,15 @@
     });
     ["calc-capital", "calc-risk-pct", "calc-sector-cap", "calc-stop-pct"].forEach((id) => {
       $(id).addEventListener("input", recalcPosition);
+      $(id).addEventListener("blur", () => {
+        const el = $(id);
+        const v = Number(el.value);
+        if (id === "calc-capital" && (!v || v < 1000)) el.value = state.riskCfg.total_capital;
+        if (id === "calc-risk-pct" && (!v || v < 0.1 || v > 10)) el.value = state.riskCfg.max_risk_per_trade_pct;
+        if (id === "calc-sector-cap" && (!v || v < 1 || v > 100)) el.value = state.riskCfg.max_single_sector_pct;
+        if (id === "calc-stop-pct" && (!v || v < 0.5 || v > 30)) el.value = state.currentDetail?.risk_panel?.stop_loss_pct || 4.0;
+        recalcPosition();
+      });
     });
 
     // 账户风控与云端Token设置
@@ -1475,6 +1580,9 @@
       $("settings-overlay").classList.remove("hidden");
     });
     $("btn-close-settings").addEventListener("click", () => $("settings-overlay").classList.add("hidden"));
+    $("settings-overlay").addEventListener("click", (e) => {
+      if (e.target === $("settings-overlay")) $("settings-overlay").classList.add("hidden");
+    });
     $("btn-clear-token").addEventListener("click", () => {
       $("set-gh-token").value = "";
       try { localStorage.removeItem(GH_TOKEN_KEY); } catch (_) {}
@@ -1537,6 +1645,8 @@
           body: JSON.stringify({ ref: "main" }),
         });
         if (disp.status === 401 || disp.status === 403) {
+          $("btn-open-settings").click();
+          setTimeout(() => $("set-gh-token")?.focus(), 100);
           throw new Error("GitHub 令牌无效或缺少 Actions: Read and write 权限，请在设置中重新检查。");
         }
         if (!disp.ok) {
@@ -1582,10 +1692,10 @@
           throw new Error("云端更新等待超时（可能仍在后台收尾），请稍后手动刷新浏览器查看。");
         }
 
-        // 等待 GitHub Pages 静态 CDN 同步最新 overview.json（最多重试 5 次）
+        // 等待 GitHub Pages 静态 CDN 同步最新 overview.json（最多重试 10 次 / 30 秒）
         btn.textContent = "同步页面...";
         let latestOv = null;
-        for (let tries = 0; tries < 6; tries++) {
+        for (let tries = 0; tries < 10; tries++) {
           await new Promise((r) => setTimeout(r, 3000));
           const ovResp = await fetch("./data/overview.json?t=" + Date.now(), { cache: "no-store" });
           if (ovResp.ok) {

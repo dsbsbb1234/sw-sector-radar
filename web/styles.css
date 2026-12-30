@@ -81,8 +81,8 @@ html, body {
   border: 1px solid var(--border); border-radius: 999px;
   padding: 3px 10px; font-size: 12px;
 }
-.meta-pill.status-ok { background: var(--pass-bg); color: var(--pass); border-color: var(--pass-border); }
-.meta-pill.status-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.meta-pill.status-ok { background: var(--pass-bg); color: var(--pass); border-color: var(--pass-border); cursor: pointer; }
+.meta-pill.status-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); cursor: pointer; }
 
 .btn {
   border: 1px solid transparent; border-radius: 7px; padding: 6px 12px;
@@ -270,6 +270,8 @@ html, body {
 .select-ctrl.full { width: 100%; }
 .search-ctrl { width: 165px; }
 .chk-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-sub); cursor: pointer; }
+.chk-inline.disabled { opacity: 0.48; cursor: not-allowed; }
+.chk-inline input:disabled { cursor: not-allowed; }
 
 /* 表格 */
 .table-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
@@ -278,9 +280,11 @@ html, body {
 .data-table th {
   background: #f8fafc; color: var(--text-sub); font-weight: 700; font-size: 12px;
   padding: 9px 9px; text-align: left; border-bottom: 1px solid var(--border);
-  white-space: nowrap; cursor: pointer; user-select: none;
+  white-space: nowrap; cursor: default; user-select: none;
 }
-.data-table th:hover { background: #eef2f6; color: var(--navy); }
+.data-table th[data-sort] { cursor: pointer; }
+.data-table th[data-sort]:hover { background: #eef2f6; color: var(--navy); }
+.table-empty-cell { text-align: center; padding: 28px 16px !important; color: var(--text-muted); }
 .data-table td {
   padding: 8px 9px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; white-space: nowrap;
 }
