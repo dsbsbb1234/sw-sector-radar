@@ -5,17 +5,17 @@
     "group": "消费",
     "val_anchor": "PE",
     "date": "2026-12-30",
-    "close": 1531.91,
-    "pct_chg": -0.25,
-    "pct_5d": -3.92,
-    "pct_20d": -4.12,
+    "close": 1532.51,
+    "pct_chg": -0.21,
+    "pct_5d": -3.88,
+    "pct_20d": -4.08,
     "regime": "底部筑底预警",
     "total_score": 30,
     "score_delta_5d": -19,
     "dim_scores": {
       "trend": 0,
       "momentum": 13,
-      "volume": 31,
+      "volume": 32,
       "osc": 68
     },
     "w_bull": false,
@@ -44,13 +44,13 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 6.4,
+    "rr_ratio": 6.38,
     "rr_grade": "优质(≥3:1)",
     "stop_loss_pct": 3.1,
-    "ref_stop": 1484.44,
+    "ref_stop": 1485.04,
     "resistance": 1835.72,
-    "upside_pct": 19.83,
-    "up_ratio_pct": 30.2,
+    "upside_pct": 19.79,
+    "up_ratio_pct": 31.2,
     "big_up_count": 2,
     "limit_up_count": 1,
     "amount_share_pct": 0.76,
@@ -303,7 +303,7 @@
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.61,
+        "val": 0.62,
         "tone": "neutral"
       },
       "crowding": {
@@ -316,11 +316,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 34.0,
+        "val": 34.1,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "12/15",
+        "val": "13/15",
         "tone": "bear"
       },
       "bbw_pctile": {
@@ -360,15 +360,15 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 6.40:1（优质(≥3:1)） · 拥挤度 4.5%",
-      "detail": "量比 0.61，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +19.8%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 6.38:1（优质(≥3:1)） · 拥挤度 4.5%",
+      "detail": "量比 0.62，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +19.8%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1484.44（幅度 -3.1%）",
-      "detail": "结构支撑 1516.16 ｜ 1.5×ATR止损 1484.44；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 1485.04（幅度 -3.1%）",
+      "detail": "结构支撑 1516.16 ｜ 1.5×ATR止损 1485.04；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -391,17 +391,17 @@
     ]
   },
   "risk_panel": {
-    "close": 1531.91,
+    "close": 1532.51,
     "atr": 31.65,
     "atr_pct": 2.07,
-    "atr_stop": 1484.44,
+    "atr_stop": 1485.04,
     "struct_stop": 1516.16,
-    "ref_stop": 1484.44,
+    "ref_stop": 1485.04,
     "stop_loss_pct": 3.1,
     "resistance": 1835.72,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 19.83,
-    "rr_ratio": 6.4,
+    "upside_pct": 19.79,
+    "rr_ratio": 6.38,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -429,13 +429,13 @@
     "valid_non_st": 96,
     "st_count": 3,
     "st_ratio_pct": 3.0,
-    "up_count": 29,
-    "down_count": 63,
-    "up_ratio_pct": 30.2,
+    "up_count": 30,
+    "down_count": 60,
+    "up_ratio_pct": 31.2,
     "big_up_count": 2,
-    "big_down_count": 6,
+    "big_down_count": 5,
     "limit_up_count": 1,
-    "amount_yi": 88.7,
+    "amount_yi": 89.0,
     "amount_share_pct": 0.76,
     "amount_share_ma20_pct": 0.99,
     "amount_share_chg": -0.23,
@@ -454,34 +454,34 @@
       {
         "code": "003010",
         "name": "若羽臣",
-        "price": 28.68,
-        "pct_chg": 5.99,
-        "amount_yi": 3.21,
-        "turnover": 4.98
+        "price": 28.64,
+        "pct_chg": 5.84,
+        "amount_yi": 3.22,
+        "turnover": 5.0
       },
       {
         "code": "600857",
         "name": "宁波中百",
-        "price": 11.14,
-        "pct_chg": 4.11,
-        "amount_yi": 0.73,
-        "turnover": 3.0
-      },
-      {
-        "code": "601828",
-        "name": "美凯龙",
-        "price": 1.6,
-        "pct_chg": 3.9,
-        "amount_yi": 0.9,
-        "turnover": 1.56
+        "price": 11.16,
+        "pct_chg": 4.3,
+        "amount_yi": 0.74,
+        "turnover": 3.01
       },
       {
         "code": "600710",
         "name": "苏美达",
         "price": 12.73,
         "pct_chg": 3.75,
-        "amount_yi": 1.13,
-        "turnover": 0.69
+        "amount_yi": 1.15,
+        "turnover": 0.7
+      },
+      {
+        "code": "000501",
+        "name": "武商集团",
+        "price": 6.59,
+        "pct_chg": 3.62,
+        "amount_yi": 0.56,
+        "turnover": 1.15
       }
     ]
   },
@@ -535,10 +535,10 @@
         "price": 0.735,
         "pct_chg": 1.52,
         "ret_20d": 5.76,
-        "tracking_diff_20d": 9.87,
+        "tracking_diff_20d": 9.83,
         "corr_60d": 0.3,
-        "today_amount_wan": 37033.0,
-        "ma20_amount_wan": 53660.3,
+        "today_amount_wan": 37060.0,
+        "ma20_amount_wan": 53661.7,
         "liquidity_grade": "高",
         "d_bull": true,
         "w_bull": true,
@@ -6856,21 +6856,21 @@
       "o": 1526.81,
       "h": 1540.54,
       "l": 1511.02,
-      "c": 1531.91,
-      "v": 88.67,
-      "p": -0.25,
-      "e20": 1598.04,
-      "e60": 1661.67,
-      "bu": 1694.24,
-      "bl": 1525.96,
-      "dif": -29.514,
-      "dea": -21.457,
-      "hist": -16.113,
-      "rsi": 34.0,
-      "k": 12.5,
-      "dv": 15.4,
-      "j": 6.7,
-      "obv": 11335.9
+      "c": 1532.51,
+      "v": 88.97,
+      "p": -0.21,
+      "e20": 1598.1,
+      "e60": 1661.69,
+      "bu": 1694.16,
+      "bl": 1526.1,
+      "dif": -29.466,
+      "dea": -21.448,
+      "hist": -16.036,
+      "rsi": 34.1,
+      "k": 12.6,
+      "dv": 15.5,
+      "j": 7.0,
+      "obv": 11335.6
     }
   ],
   "weekly_kline": [
@@ -7355,7 +7355,7 @@
       "k": 28.7,
       "dv": 33.8,
       "j": 18.6,
-      "obv": 7413.7
+      "obv": 7413.6
     },
     {
       "d": "2025-02-21",
@@ -8258,7 +8258,7 @@
       "k": 38.6,
       "dv": 42.5,
       "j": 30.9,
-      "obv": 13636.9
+      "obv": 13636.8
     },
     {
       "d": "2025-12-19",
@@ -9308,7 +9308,7 @@
       "k": 28.6,
       "dv": 26.3,
       "j": 33.2,
-      "obv": -445.1
+      "obv": -445.2
     },
     {
       "d": "2026-12-11",
@@ -9378,21 +9378,21 @@
       "o": 1542.29,
       "h": 1549.81,
       "l": 1511.02,
-      "c": 1531.91,
-      "v": 262.98,
-      "p": -1.16,
-      "e20": 1682.95,
-      "e60": 1872.85,
-      "bu": 1891.13,
-      "bl": 1501.99,
-      "dif": -89.2,
-      "dea": -87.392,
-      "hist": -3.615,
-      "rsi": 34.8,
+      "c": 1532.51,
+      "v": 263.28,
+      "p": -1.12,
+      "e20": 1683.01,
+      "e60": 1872.87,
+      "bu": 1891.06,
+      "bl": 1502.13,
+      "dif": -89.152,
+      "dea": -87.383,
+      "hist": -3.539,
+      "rsi": 34.9,
       "k": 24.4,
-      "dv": 30.3,
-      "j": 12.4,
-      "obv": -1331.9
+      "dv": 30.4,
+      "j": 12.6,
+      "obv": -1332.2
     }
   ],
   "primary_etf_kline": [
@@ -12531,7 +12531,7 @@
       "h": 0.735,
       "l": 0.722,
       "c": 0.735,
-      "v": 37033.0,
+      "v": 37060.0,
       "p": 1.52,
       "e20": 0.725,
       "e60": 0.707,
@@ -12544,7 +12544,7 @@
       "k": 55.3,
       "dv": 40.4,
       "j": 85.1,
-      "obv": -702220.6
+      "obv": -702193.6
     }
   ]
 }

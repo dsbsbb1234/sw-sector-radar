@@ -5,17 +5,17 @@
     "group": "周期",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 1664.96,
-    "pct_chg": 0.89,
-    "pct_5d": -0.78,
-    "pct_20d": -2.84,
+    "close": 1666.03,
+    "pct_chg": 0.96,
+    "pct_5d": -0.71,
+    "pct_20d": -2.78,
     "regime": "弱势下跌",
     "total_score": 26,
     "score_delta_5d": -6,
     "dim_scores": {
       "trend": 5,
       "momentum": 30,
-      "volume": 33,
+      "volume": 34,
       "osc": 50
     },
     "w_bull": false,
@@ -38,13 +38,13 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 7.84,
+    "rr_ratio": 7.81,
     "rr_grade": "优质(≥3:1)",
     "stop_loss_pct": 2.33,
-    "ref_stop": 1626.15,
+    "ref_stop": 1627.22,
     "resistance": 1969.0,
-    "upside_pct": 18.26,
-    "up_ratio_pct": 34.6,
+    "upside_pct": 18.19,
+    "up_ratio_pct": 36.9,
     "big_up_count": 5,
     "limit_up_count": 4,
     "amount_share_pct": 1.09,
@@ -91,7 +91,7 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 98.16,
+      "rs_ratio": 98.17,
       "rs_momentum": 101.51,
       "quadrant": "改善",
       "prev_quadrant": "改善",
@@ -124,7 +124,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 98.16,
+          "rs_ratio": 98.17,
           "rs_momentum": 101.51
         }
       ],
@@ -176,13 +176,13 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 98.16,
+          "rs_ratio": 98.17,
           "rs_momentum": 101.51
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 97.68,
+      "rs_ratio": 97.69,
       "rs_momentum": 101.47,
       "quadrant": "改善",
       "prev_quadrant": "改善",
@@ -215,7 +215,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 97.68,
+          "rs_ratio": 97.69,
           "rs_momentum": 101.47
         }
       ],
@@ -267,7 +267,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 97.68,
+          "rs_ratio": 97.69,
           "rs_momentum": 101.47
         }
       ]
@@ -277,7 +277,7 @@
     "primary_etf": {
       "code": "516970",
       "name": "基建50ETF",
-      "pct_chg": 1.66,
+      "pct_chg": 1.76,
       "liquidity_grade": "低",
       "corr_60d": 0.93,
       "has_pure_etf": true
@@ -305,7 +305,7 @@
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.94,
+        "val": 0.95,
         "tone": "neutral"
       },
       "crowding": {
@@ -318,11 +318,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 41.0,
+        "val": 41.2,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "21/24",
+        "val": "21/25",
         "tone": "bear"
       },
       "bbw_pctile": {
@@ -362,15 +362,15 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 7.84:1（优质(≥3:1)） · 拥挤度 0.7%",
-      "detail": "量比 0.94，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +18.3%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 7.81:1（优质(≥3:1)） · 拥挤度 0.7%",
+      "detail": "量比 0.95，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +18.2%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1626.15（幅度 -2.3%）",
-      "detail": "结构支撑 1642.60 ｜ 1.5×ATR止损 1626.15；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 1627.22（幅度 -2.3%）",
+      "detail": "结构支撑 1642.78 ｜ 1.5×ATR止损 1627.22；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -392,17 +392,17 @@
     ]
   },
   "risk_panel": {
-    "close": 1664.96,
+    "close": 1666.03,
     "atr": 25.87,
     "atr_pct": 1.55,
-    "atr_stop": 1626.15,
-    "struct_stop": 1642.6,
-    "ref_stop": 1626.15,
+    "atr_stop": 1627.22,
+    "struct_stop": 1642.78,
+    "ref_stop": 1627.22,
     "stop_loss_pct": 2.33,
     "resistance": 1969.0,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 18.26,
-    "rr_ratio": 7.84,
+    "upside_pct": 18.19,
+    "rr_ratio": 7.81,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -424,13 +424,13 @@
     "valid_non_st": 130,
     "st_count": 16,
     "st_ratio_pct": 11.0,
-    "up_count": 45,
-    "down_count": 80,
-    "up_ratio_pct": 34.6,
+    "up_count": 48,
+    "down_count": 79,
+    "up_ratio_pct": 36.9,
     "big_up_count": 5,
     "big_down_count": 7,
     "limit_up_count": 4,
-    "amount_yi": 159.5,
+    "amount_yi": 159.9,
     "amount_share_pct": 1.09,
     "amount_share_ma20_pct": 1.16,
     "amount_share_chg": -0.07,
@@ -473,10 +473,10 @@
       {
         "code": "600512",
         "name": "腾达建设",
-        "price": 1.43,
-        "pct_chg": 7.52,
+        "price": 1.42,
+        "pct_chg": 6.77,
         "amount_yi": 1.21,
-        "turnover": 5.38
+        "turnover": 5.39
       }
     ]
   },
@@ -535,10 +535,10 @@
         "name": "基建ETF广发",
         "alias": "基建50ETF",
         "role": "主力",
-        "price": 0.98,
-        "pct_chg": 1.66,
-        "ret_20d": 0.41,
-        "tracking_diff_20d": 3.25,
+        "price": 0.981,
+        "pct_chg": 1.76,
+        "ret_20d": 0.51,
+        "tracking_diff_20d": 3.29,
         "corr_60d": 0.93,
         "today_amount_wan": 4748.0,
         "ma20_amount_wan": 2288.2,
@@ -547,7 +547,7 @@
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 0.977,
-        "atr_stop": 0.958,
+        "atr_stop": 0.959,
         "atr_stop_pct": 2.24
       },
       {
@@ -556,19 +556,19 @@
         "name": "基建ETF华夏",
         "alias": "基建ETF",
         "role": "备选",
-        "price": 0.931,
-        "pct_chg": 1.42,
-        "ret_20d": 2.31,
-        "tracking_diff_20d": 5.15,
+        "price": 0.932,
+        "pct_chg": 1.53,
+        "ret_20d": 2.42,
+        "tracking_diff_20d": 5.2,
         "corr_60d": 0.82,
-        "today_amount_wan": 1083.0,
+        "today_amount_wan": 1084.0,
         "ma20_amount_wan": 1134.3,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 0.917,
-        "atr_stop": 0.913,
+        "atr_stop": 0.914,
         "atr_stop_pct": 1.93
       }
     ]
@@ -6890,21 +6890,21 @@
       "o": 1652.16,
       "h": 1686.19,
       "l": 1647.97,
-      "c": 1664.96,
-      "v": 159.46,
-      "p": 0.89,
-      "e20": 1691.61,
-      "e60": 1761.43,
-      "bu": 1749.68,
-      "bl": 1642.6,
-      "dif": -21.479,
-      "dea": -19.5,
-      "hist": -3.957,
-      "rsi": 41.0,
-      "k": 20.6,
-      "dv": 24.4,
-      "j": 13.1,
-      "obv": 9440.4
+      "c": 1666.03,
+      "v": 159.91,
+      "p": 0.96,
+      "e20": 1691.71,
+      "e60": 1761.46,
+      "bu": 1749.61,
+      "bl": 1642.78,
+      "dif": -21.393,
+      "dea": -19.483,
+      "hist": -3.82,
+      "rsi": 41.2,
+      "k": 21.1,
+      "dv": 24.5,
+      "j": 14.1,
+      "obv": 9440.9
     }
   ],
   "weekly_kline": [
@@ -9412,21 +9412,21 @@
       "o": 1641.32,
       "h": 1686.19,
       "l": 1640.46,
-      "c": 1664.96,
-      "v": 415.69,
-      "p": 1.02,
-      "e20": 1790.22,
-      "e60": 1937.44,
-      "bu": 2040.25,
-      "bl": 1575.14,
-      "dif": -98.055,
-      "dea": -93.243,
-      "hist": -9.623,
-      "rsi": 32.4,
-      "k": 28.2,
-      "dv": 26.0,
-      "j": 32.5,
-      "obv": -15448.6
+      "c": 1666.03,
+      "v": 416.14,
+      "p": 1.08,
+      "e20": 1790.32,
+      "e60": 1937.47,
+      "bu": 2040.17,
+      "bl": 1575.33,
+      "dif": -97.969,
+      "dea": -93.226,
+      "hist": -9.487,
+      "rsi": 32.5,
+      "k": 28.3,
+      "dv": 26.1,
+      "j": 32.9,
+      "obv": -15448.2
     }
   ],
   "primary_etf_kline": [
@@ -12564,20 +12564,20 @@
       "o": 0.967,
       "h": 0.992,
       "l": 0.965,
-      "c": 0.98,
+      "c": 0.981,
       "v": 4748.0,
-      "p": 1.66,
+      "p": 1.76,
       "e20": 0.977,
       "e60": 1.001,
       "bu": 1.004,
       "bl": 0.951,
-      "dif": -0.0034,
+      "dif": -0.0033,
       "dea": -0.0032,
-      "hist": -0.0004,
-      "rsi": 50.3,
-      "k": 32.5,
-      "dv": 31.1,
-      "j": 35.4,
+      "hist": -0.0002,
+      "rsi": 50.7,
+      "k": 33.5,
+      "dv": 31.4,
+      "j": 37.7,
       "obv": 130530.0
     }
   ]

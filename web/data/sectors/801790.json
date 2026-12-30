@@ -5,8 +5,8 @@
     "group": "金融地产",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 1622.75,
-    "pct_chg": 0.7,
+    "close": 1622.7,
+    "pct_chg": 0.69,
     "pct_5d": 1.3,
     "pct_20d": -2.86,
     "regime": "缩量变盘前夕",
@@ -44,9 +44,9 @@
     "rr_ratio": 4.5,
     "rr_grade": "优质(≥3:1)",
     "stop_loss_pct": 1.73,
-    "ref_stop": 1594.71,
+    "ref_stop": 1594.66,
     "resistance": 1749.05,
-    "upside_pct": 7.78,
+    "upside_pct": 7.79,
     "up_ratio_pct": 63.6,
     "big_up_count": 0,
     "limit_up_count": 0,
@@ -86,7 +86,7 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 98.83,
+      "rs_ratio": 98.82,
       "rs_momentum": 101.51,
       "quadrant": "改善",
       "prev_quadrant": "滞后",
@@ -119,7 +119,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 98.83,
+          "rs_ratio": 98.82,
           "rs_momentum": 101.51
         }
       ],
@@ -171,13 +171,13 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 98.83,
+          "rs_ratio": 98.82,
           "rs_momentum": 101.51
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 99.55,
+      "rs_ratio": 99.54,
       "rs_momentum": 99.93,
       "quadrant": "滞后",
       "prev_quadrant": "滞后",
@@ -210,7 +210,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 99.55,
+          "rs_ratio": 99.54,
           "rs_momentum": 99.93
         }
       ],
@@ -262,7 +262,7 @@
         },
         {
           "date": "2026-12-30",
-          "rs_ratio": 99.55,
+          "rs_ratio": 99.54,
           "rs_momentum": 99.93
         }
       ]
@@ -364,8 +364,8 @@
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1594.71（幅度 -1.7%）",
-      "detail": "结构支撑 1588.59 ｜ 1.5×ATR止损 1594.71；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 1594.66（幅度 -1.7%）",
+      "detail": "结构支撑 1588.59 ｜ 1.5×ATR止损 1594.66；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -388,16 +388,16 @@
     ]
   },
   "risk_panel": {
-    "close": 1622.75,
+    "close": 1622.7,
     "atr": 18.69,
     "atr_pct": 1.15,
-    "atr_stop": 1594.71,
+    "atr_stop": 1594.66,
     "struct_stop": 1588.59,
-    "ref_stop": 1594.71,
+    "ref_stop": 1594.66,
     "stop_loss_pct": 1.73,
     "resistance": 1749.05,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 7.78,
+    "upside_pct": 7.79,
     "rr_ratio": 4.5,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
@@ -421,12 +421,12 @@
     "st_count": 1,
     "st_ratio_pct": 1.3,
     "up_count": 49,
-    "down_count": 24,
+    "down_count": 25,
     "up_ratio_pct": 63.6,
     "big_up_count": 0,
     "big_down_count": 2,
     "limit_up_count": 0,
-    "amount_yi": 218.1,
+    "amount_yi": 219.1,
     "amount_share_pct": 1.83,
     "amount_share_ma20_pct": 1.54,
     "amount_share_chg": 0.29,
@@ -437,9 +437,9 @@
       {
         "code": "601601",
         "name": "中国太保",
-        "price": 32.69,
-        "pct_chg": 2.22,
-        "amount_yi": 7.39,
+        "price": 32.71,
+        "pct_chg": 2.28,
+        "amount_yi": 7.42,
         "turnover": 0.33
       },
       {
@@ -447,15 +447,15 @@
         "name": "中粮资本",
         "price": 9.17,
         "pct_chg": 2.0,
-        "amount_yi": 1.5,
+        "amount_yi": 1.51,
         "turnover": 0.71
       },
       {
         "code": "601318",
         "name": "中国平安",
-        "price": 56.27,
-        "pct_chg": 1.7,
-        "amount_yi": 26.67,
+        "price": 56.24,
+        "pct_chg": 1.64,
+        "amount_yi": 26.82,
         "turnover": 0.45
       },
       {
@@ -471,8 +471,8 @@
         "name": "中国人保",
         "price": 7.66,
         "pct_chg": 1.46,
-        "amount_yi": 3.93,
-        "turnover": 0.14
+        "amount_yi": 3.96,
+        "turnover": 0.15
       }
     ]
   },
@@ -528,8 +528,8 @@
         "ret_20d": -3.89,
         "tracking_diff_20d": -1.03,
         "corr_60d": 0.94,
-        "today_amount_wan": 116284.0,
-        "ma20_amount_wan": 85146.2,
+        "today_amount_wan": 116729.0,
+        "ma20_amount_wan": 85168.4,
         "liquidity_grade": "高",
         "d_bull": false,
         "w_bull": false,
@@ -549,8 +549,8 @@
         "ret_20d": -2.84,
         "tracking_diff_20d": 0.02,
         "corr_60d": 0.98,
-        "today_amount_wan": 27180.0,
-        "ma20_amount_wan": 20204.6,
+        "today_amount_wan": 27293.0,
+        "ma20_amount_wan": 20210.2,
         "liquidity_grade": "高",
         "d_bull": false,
         "w_bull": false,
@@ -6883,21 +6883,21 @@
       "o": 1609.15,
       "h": 1630.72,
       "l": 1609.15,
-      "c": 1622.75,
-      "v": 218.14,
-      "p": 0.7,
+      "c": 1622.7,
+      "v": 219.09,
+      "p": 0.69,
       "e20": 1614.45,
-      "e60": 1645.86,
+      "e60": 1645.85,
       "bu": 1645.92,
       "bl": 1583.24,
-      "dif": -7.915,
-      "dea": -10.593,
-      "hist": 5.357,
+      "dif": -7.919,
+      "dea": -10.594,
+      "hist": 5.351,
       "rsi": 51.4,
       "k": 63.0,
       "dv": 47.2,
-      "j": 94.7,
-      "obv": 7725.3
+      "j": 94.6,
+      "obv": 7726.3
     }
   ],
   "weekly_kline": [
@@ -9405,21 +9405,21 @@
       "o": 1603.47,
       "h": 1630.72,
       "l": 1597.88,
-      "c": 1622.75,
-      "v": 646.14,
+      "c": 1622.7,
+      "v": 647.09,
       "p": 0.95,
-      "e20": 1662.01,
+      "e20": 1662.0,
       "e60": 1745.35,
       "bu": 1789.74,
       "bl": 1548.8,
-      "dif": -43.739,
+      "dif": -43.743,
       "dea": -44.315,
-      "hist": 1.15,
-      "rsi": 41.7,
+      "hist": 1.144,
+      "rsi": 41.6,
       "k": 32.5,
       "dv": 31.2,
       "j": 35.0,
-      "obv": 9568.4
+      "obv": 9569.4
     }
   ],
   "primary_etf_kline": [
@@ -12558,7 +12558,7 @@
       "h": 0.971,
       "l": 0.957,
       "c": 0.963,
-      "v": 116284.0,
+      "v": 116729.0,
       "p": 0.42,
       "e20": 0.964,
       "e60": 0.99,
@@ -12571,7 +12571,7 @@
       "k": 47.4,
       "dv": 36.8,
       "j": 68.6,
-      "obv": 1127682.9
+      "obv": 1128127.9
     }
   ]
 }
