@@ -4,6 +4,7 @@
 
   const STORAGE_KEY = "sw_sector_radar_risk_cfg_v1";
   const STAR_KEY = "sw_sector_radar_stars_v1";
+  const GH_TOKEN_KEY = "sw_sector_radar_gh_token_v1";
 
   const state = {
     overview: null,
@@ -1404,6 +1405,7 @@
       if (e.key === "Escape") {
         closeDetail();
         $("settings-overlay").classList.add("hidden");
+        $("cloud-guide-overlay").classList.add("hidden");
       } else if (!$("detail-overlay").classList.contains("hidden")) {
         if (document.activeElement && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
         if (e.key === "ArrowLeft") stepDetail(-1);
@@ -1452,14 +1454,22 @@
       $(id).addEventListener("input", recalcPosition);
     });
 
-    // 账户风控设置
+    // 账户风控与云端Token设置
     $("btn-open-settings").addEventListener("click", () => {
       $("set-capital").value = state.riskCfg.total_capital;
       $("set-risk-pct").value = state.riskCfg.max_risk_per_trade_pct;
       $("set-sector-cap").value = state.riskCfg.max_single_sector_pct;
+      try {
+        $("set-gh-token").value = localStorage.getItem(GH_TOKEN_KEY) || "";
+      } catch (_) {}
       $("settings-overlay").classList.remove("hidden");
     });
     $("btn-close-settings").addEventListener("click", () => $("settings-overlay").classList.add("hidden"));
+    $("btn-clear-token").addEventListener("click", () => {
+      $("set-gh-token").value = "";
+      try { localStorage.removeItem(GH_TOKEN_KEY); } catch (_) {}
+      showToast("已清除本机保存的 GitHub 令牌");
+    });
     $("btn-reset-settings").addEventListener("click", () => {
       const d = state.overview?.risk_defaults || {};
       $("set-capital").value = d.total_capital ?? 500000;
@@ -1472,30 +1482,150 @@
         max_risk_per_trade_pct: Math.max(0.2, Number($("set-risk-pct").value) || 1.5),
         max_single_sector_pct: Math.max(5, Number($("set-sector-cap").value) || 20),
       });
+      const tk = ($("set-gh-token").value || "").trim();
+      try {
+        if (tk) localStorage.setItem(GH_TOKEN_KEY, tk);
+        else localStorage.removeItem(GH_TOKEN_KEY);
+      } catch (_) {}
       $("settings-overlay").classList.add("hidden");
       if (state.currentDetail) setupPositionCalculator(state.currentDetail);
-      showToast("账户级风控参数已保存（本地生效）");
+      showToast(tk ? "风控参数与云端一键更新令牌已保存到本机" : "账户级风控参数已保存（本地生效）");
     });
 
-    // 刷新数据
+    // 云端更新引导弹窗控制
+    $("btn-close-cloud-guide").addEventListener("click", () => $("cloud-guide-overlay").classList.add("hidden"));
+    $("cloud-guide-overlay").addEventListener("click", (e) => {
+      if (e.target === $("cloud-guide-overlay")) $("cloud-guide-overlay").classList.add("hidden");
+    });
+    $("btn-guide-open-token").addEventListener("click", () => {
+      $("cloud-guide-overlay").classList.add("hidden");
+      $("btn-open-settings").click();
+      setTimeout(() => $("set-gh-token").focus(), 100);
+    });
+
+    // 本地/云端双模式实时刷新数据
+    async function triggerCloudRefresh(btn, token) {
+      const repo = state.overview?.meta?.github_repo || "dsbsbb1234/sw-sector-radar";
+      const wf = state.overview?.meta?.github_workflow || "daily_update.yml";
+      const oldGenAt = state.overview?.meta?.generated_at || "";
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      };
+
+      const startTs = Date.now();
+      btn.disabled = true;
+      btn.textContent = "触发云端...";
+      try {
+        const disp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${wf}/dispatches`, {
+          method: "POST",
+          headers: { ...headers, "Content-Type": "application/json" },
+          body: JSON.stringify({ ref: "main" }),
+        });
+        if (disp.status === 401 || disp.status === 403) {
+          throw new Error("GitHub 令牌无效或缺少 Actions: Read and write 权限，请在设置中重新检查。");
+        }
+        if (!disp.ok) {
+          throw new Error(`触发云端更新失败 (HTTP ${disp.status})`);
+        }
+
+        showToast("已触发 GitHub 云端免费实时采集，预计约 50~70 秒自动刷新页面...", 8000);
+
+        // 轮询最新的 workflow run（最长等待 180 秒）
+        let runId = null;
+        let completedOk = false;
+        for (let step = 0; step < 36; step++) {
+          await new Promise((r) => setTimeout(r, 5000));
+          const sec = Math.round((Date.now() - startTs) / 1000);
+          const listResp = await fetch(
+            `https://api.github.com/repos/${repo}/actions/workflows/${wf}/runs?event=workflow_dispatch&per_page=3&_=${Date.now()}`,
+            { headers }
+          );
+          if (!listResp.ok) continue;
+          const listData = await listResp.json();
+          const runs = listData.workflow_runs || [];
+          const matched = runs.find((r) => new Date(r.created_at).getTime() >= startTs - 20000) || runs[0];
+          if (matched) {
+            runId = matched.id;
+            if (matched.status === "queued" || matched.status === "waiting") {
+              btn.textContent = `排队中(${sec}s)`;
+            } else if (matched.status === "in_progress") {
+              btn.textContent = `采集中(${sec}s)`;
+            } else if (matched.status === "completed") {
+              if (matched.conclusion === "success") {
+                completedOk = true;
+                break;
+              } else {
+                throw new Error(`云端任务运行结束但状态为 ${matched.conclusion}，请到仓库 Actions 查看日志。`);
+              }
+            }
+          } else {
+            btn.textContent = `启动中(${sec}s)`;
+          }
+        }
+
+        if (!completedOk) {
+          throw new Error("云端更新等待超时（可能仍在后台收尾），请稍后手动刷新浏览器查看。");
+        }
+
+        // 等待 GitHub Pages 静态 CDN 同步最新 overview.json（最多重试 5 次）
+        btn.textContent = "同步页面...";
+        let latestOv = null;
+        for (let tries = 0; tries < 6; tries++) {
+          await new Promise((r) => setTimeout(r, 3000));
+          const ovResp = await fetch("./data/overview.json?t=" + Date.now(), { cache: "no-store" });
+          if (ovResp.ok) {
+            const j = await ovResp.json();
+            latestOv = j;
+            if (j?.meta?.generated_at && j.meta.generated_at !== oldGenAt) break;
+          }
+        }
+
+        if (latestOv) {
+          state.sectorCache = {};
+          state.overview = latestOv;
+          renderAll();
+          if (state.currentDetail) openDetail(state.currentDetail.summary.code);
+          const totalSec = Math.round((Date.now() - startTs) / 1000);
+          showToast(`云端实时更新完成（耗时 ${totalSec}s）！快照时间：${latestOv.meta.generated_at}`, 6000);
+        }
+      } catch (err) {
+        showToast(err.message, 6500);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "↻ 立即更新";
+      }
+    }
+
     $("btn-refresh-data").addEventListener("click", async () => {
+      const btn = $("btn-refresh-data");
       const host = window.location.hostname || "";
       const isLocal = host === "127.0.0.1" || host === "localhost" || host === "";
       if (!isLocal) {
-        showToast("当前为云端静态网页：每个交易日盘后（16:30 / 18:30）由 GitHub Actions 自动更新，也可在仓库 Actions 页面点击 Run workflow 手动刷新。", 6000);
+        let tk = "";
+        try { tk = (localStorage.getItem(GH_TOKEN_KEY) || "").trim(); } catch (_) {}
+        if (tk) {
+          await triggerCloudRefresh(btn, tk);
+        } else {
+          const repo = state.overview?.meta?.github_repo || "dsbsbb1234/sw-sector-radar";
+          const wf = state.overview?.meta?.github_workflow || "daily_update.yml";
+          $("link-gh-actions").href = `https://github.com/${repo}/actions/workflows/${wf}`;
+          $("cloud-guide-overlay").classList.remove("hidden");
+        }
         return;
       }
-      const btn = $("btn-refresh-data");
+
       btn.disabled = true;
       btn.textContent = "更新中(约25秒)...";
-      showToast("正在后台拉取最新申万行业、ETF与全市场快照...", 12000);
+      showToast("正在本地拉取最新申万行业、ETF与全市场快照...", 12000);
       try {
         const res = await fetch("/api/refresh", { method: "POST" });
-        if (!res.ok) throw new Error("静态托管模式不支持在线触发，请在本地运行「立即更新数据.bat」");
+        if (!res.ok) throw new Error("本地更新接口不可用，请双击运行「立即更新数据.bat」");
         const j = await res.json();
         if (!j.ok) throw new Error(j.error || "更新失败");
         state.sectorCache = {};
-        const ovResp = await fetch("./data/overview.json?t=" + Date.now());
+        const ovResp = await fetch("./data/overview.json?t=" + Date.now(), { cache: "no-store" });
         state.overview = await ovResp.json();
         renderAll();
         showToast(`更新成功！交易日 ${state.overview.meta.trade_date}（耗时 ${j.elapsed_sec}s）`, 4500);

@@ -22,6 +22,7 @@ SECTORS_DIR = os.path.join(WEB_DATA_DIR, "sectors")
 
 
 def merge_sw_current_if_newer(recs, cur_item, bench_latest_date, sector_amt_yi=None):
+    """盘中/盘后实时融合申万最新行情：支持追加新交易日或盘中覆盖刷新当日最新一根K线"""
     if not recs or not cur_item:
         return recs
     last_hist = recs[-1]
@@ -29,21 +30,53 @@ def merge_sw_current_if_newer(recs, cur_item, bench_latest_date, sector_amt_yi=N
     prev_new = cur_item.get("prev_close")
     if not c_new or not prev_new or not bench_latest_date:
         return recs
-    if bench_latest_date > last_hist["date"] and abs(prev_new - last_hist["close"]) / max(last_hist["close"], 1.0) < 0.005:
-        pct = round((c_new / prev_new - 1.0) * 100.0, 2)
-        l5_yi = (cur_item.get("volume_raw") or 0.0) / 100.0
-        amt = sector_amt_yi if (sector_amt_yi and sector_amt_yi > 0) else (l5_yi if l5_yi > 0 else last_hist.get("amount", 0.0))
-        new_bar = {
-            "date": bench_latest_date,
-            "open": cur_item.get("open") or c_new,
-            "high": cur_item.get("high") or c_new,
-            "low": cur_item.get("low") or c_new,
-            "close": c_new,
-            "volume": last_hist.get("volume", 0.0),
-            "amount": round(float(amt), 2),
-            "pct_chg": pct,
-        }
+
+    l5_yi = (cur_item.get("volume_raw") or 0.0) / 100.0
+    amt = sector_amt_yi if (sector_amt_yi and sector_amt_yi > 0) else (l5_yi if l5_yi > 0 else last_hist.get("amount", 0.0))
+    pct = round((c_new / prev_new - 1.0) * 100.0, 2)
+    new_bar = {
+        "date": bench_latest_date,
+        "open": cur_item.get("open") or c_new,
+        "high": cur_item.get("high") or c_new,
+        "low": cur_item.get("low") or c_new,
+        "close": c_new,
+        "volume": last_hist.get("volume", 0.0),
+        "amount": round(float(amt), 2),
+        "pct_chg": pct,
+    }
+
+    if bench_latest_date > last_hist["date"] and abs(prev_new - last_hist["close"]) / max(last_hist["close"], 1.0) < 0.006:
         return recs + [new_bar]
+    if bench_latest_date == last_hist["date"] and len(recs) >= 2:
+        prev_bar_close = recs[-2]["close"]
+        if abs(prev_new - prev_bar_close) / max(prev_bar_close, 1.0) < 0.006:
+            return recs[:-1] + [new_bar]
+    return recs
+
+
+def merge_qq_quote_if_newer(recs, quote, is_etf=False):
+    """用腾讯最新实时快照补齐/刷新当日基准指数或ETF的最新一根K线（确保盘中点击立即更新实时生效）"""
+    if not recs or not quote or not quote.get("price") or quote["price"] <= 0:
+        return recs
+    q_date = quote.get("date", "")
+    if not q_date:
+        return recs
+    last = recs[-1]
+    c = float(quote["price"])
+    bar = {
+        "date": q_date,
+        "open": float(quote.get("open") or c),
+        "high": float(quote.get("high") or c),
+        "low": float(quote.get("low") or c),
+        "close": c,
+        "volume": last.get("volume", 0.0),
+        "amount_wan": float(quote.get("amount_wan") or 0.0) if is_etf else 0.0,
+        "pct_chg": float(quote.get("pct_chg") or 0.0),
+    }
+    if q_date > last["date"]:
+        return recs + [bar]
+    if q_date == last["date"]:
+        return recs[:-1] + [bar]
     return recs
 
 
@@ -148,11 +181,17 @@ def build_all(force_constituents=False):
     bt_params = params.get("backtest_params", {})
 
     print("[计算 1/3] 计算大盘基准与 31 个申万一级行业周/日线全套技术指标...", flush=True)
+    quotes = raw["quotes"]
     bench_dfs = {}
     for sym in ("sh000300", "sh000985", "sh000001"):
-        d = compute_core_indicators(records_to_df(raw["benchmarks"].get(sym, [])), ind_params)
+        b_recs = merge_qq_quote_if_newer(raw["benchmarks"].get(sym, []), quotes.get(sym), is_etf=False)
+        d = compute_core_indicators(records_to_df(b_recs), ind_params)
         w = compute_core_indicators(resample_weekly(d), ind_params) if not d.empty else d
         bench_dfs[sym] = {"d": d, "w": w}
+
+    # 同步刷新所有代表ETF最新盘中/收盘K线
+    for sym, e_recs in list(raw["etf_klines"].items()):
+        raw["etf_klines"][sym] = merge_qq_quote_if_newer(e_recs, quotes.get(sym), is_etf=True)
 
     bench_latest_date = (
         bench_dfs["sh000300"]["d"]["date"].iloc[-1].strftime("%Y-%m-%d")
@@ -161,7 +200,6 @@ def build_all(force_constituents=False):
     )
 
     sector_today_amt = {}
-    quotes = raw["quotes"]
     for ind in raw["industries"]:
         code = ind["code"]
         s_amt = 0.0
@@ -253,13 +291,15 @@ def build_all(force_constituents=False):
     overview = {
         "meta": {
             "title": "A股申万一级行业技术分析与ETF择时看板",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "trade_date": latest_trade_date,
             "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_sec": total_elapsed,
             "sector_count": len(summaries),
             "degraded_count": len(raw["health"]["degraded_items"]),
             "degraded_items": raw["health"]["degraded_items"][:8],
+            "github_repo": os.environ.get("GITHUB_REPOSITORY", "dsbsbb1234/sw-sector-radar"),
+            "github_workflow": "daily_update.yml",
         },
         "risk_defaults": params.get("risk_defaults", {}),
         "daily_brief": daily_brief,

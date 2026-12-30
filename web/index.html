@@ -409,9 +409,44 @@
           <label>单一行业最大仓位上限（推荐 15% ~ 20%，防单一行业黑天鹅）</label>
           <input type="number" id="set-sector-cap" step="1" min="5" max="50" />
         </div>
+        <div class="settings-divider"></div>
+        <div class="form-row">
+          <label>云端 0 元一键更新令牌（可选 · GitHub Fine-grained Token）</label>
+          <input type="password" id="set-gh-token" placeholder="粘贴 github_pat_... 仅保存在本机浏览器" autocomplete="off" />
+          <div class="muted-text" style="margin-top:5px;line-height:1.55">
+            配置后，在手机/电脑网页点「立即更新」即可原地触发 GitHub 云端现抓并自动刷新（约 50~70 秒，<strong>完全免费</strong>）。<br />
+            30 秒免费创建：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" class="text-info">点此前往 GitHub 新建 Token ↗</a> → Repository access 选 <code>Only select repositories (sw-sector-radar)</code> → Repository permissions 仅给 <strong>Actions: Read and write</strong> → 生成后粘贴到上方即可。
+          </div>
+        </div>
         <div class="settings-actions">
+          <button class="btn btn-outline" id="btn-clear-token" title="清除本机保存的GitHub令牌">清除令牌</button>
           <button class="btn btn-outline" id="btn-reset-settings">恢复稳健默认</button>
           <button class="btn btn-primary" id="btn-save-settings">保存配置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 云端未配置Token时的0元更新引导弹窗 -->
+  <div id="cloud-guide-overlay" class="modal-overlay hidden">
+    <div class="settings-modal">
+      <div class="drawer-header">
+        <h3>云端 0 元实时更新方式</h3>
+        <button class="btn-close" id="btn-close-cloud-guide">✕</button>
+      </div>
+      <div class="settings-body">
+        <p style="margin:0;color:var(--text-sub);line-height:1.6">
+          当前为 GitHub Pages 免费托管网页（每个交易日 16:30 / 18:30 已自动更新）。如需<strong>现在立刻触发一次最新盘中/盘后刷新</strong>，两种方式均 <strong>0 元免费</strong>：
+        </p>
+        <div class="guide-option">
+          <strong>方式 1（推荐·一次配置永久一键刷新）：</strong>
+          <p class="muted-text" style="margin:4px 0 8px">在设置中填入仅限本仓库 Actions 权限的免费 GitHub Token（仅存本机浏览器），以后点「立即更新」将在本页自动跑完并无缝刷新。</p>
+          <button class="btn btn-primary" id="btn-guide-open-token">⚙ 去填入免费 Token（含30秒指引）</button>
+        </div>
+        <div class="guide-option">
+          <strong>方式 2（免配置·直接点一下）：</strong>
+          <p class="muted-text" style="margin:4px 0 8px">不填 Token 也可直接跳转到仓库 Actions 页面，点右上角「Run workflow」按钮免费触发云端刷新（约 1 分钟后刷新本页即可）。</p>
+          <a id="link-gh-actions" href="https://github.com/dsbsbb1234/sw-sector-radar/actions/workflows/daily_update.yml" target="_blank" rel="noopener" class="btn btn-outline" style="display:inline-block;text-decoration:none">前往 GitHub Actions 手动点更新 ↗</a>
         </div>
       </div>
     </div>
