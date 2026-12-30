@@ -176,6 +176,16 @@
       state.overview = data;
       state.riskCfg = loadRiskCfg(data.risk_defaults);
       renderAll();
+      if (window.location.hash === "#setup-token") {
+        $("btn-open-settings").click();
+        setTimeout(() => {
+          const inp = $("set-gh-token");
+          if (inp) {
+            inp.focus();
+            inp.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 120);
+      }
     } catch (err) {
       showToast("数据加载失败：" + err.message, 6000);
       $("mkt-advice").textContent = "加载失败：" + err.message;
@@ -1475,6 +1485,9 @@
       $("set-capital").value = d.total_capital ?? 500000;
       $("set-risk-pct").value = d.max_risk_per_trade_pct ?? 1.5;
       $("set-sector-cap").value = d.max_single_sector_pct ?? 20.0;
+    });
+    $("set-gh-token").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("btn-save-settings").click();
     });
     $("btn-save-settings").addEventListener("click", () => {
       saveRiskCfg({
