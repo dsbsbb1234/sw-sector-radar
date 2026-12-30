@@ -5,17 +5,17 @@
     "group": "周期",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 1867.5,
-    "pct_chg": 1.42,
-    "pct_5d": 0.52,
-    "pct_20d": -1.12,
+    "close": 1859.56,
+    "pct_chg": 0.99,
+    "pct_5d": 0.09,
+    "pct_20d": -1.54,
     "regime": "底部筑底预警",
-    "total_score": 53,
+    "total_score": 52,
     "score_delta_5d": 8,
     "dim_scores": {
       "trend": 0,
-      "momentum": 64,
-      "volume": 55,
+      "momentum": 65,
+      "volume": 50,
       "osc": 68
     },
     "w_bull": false,
@@ -46,13 +46,13 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 10.27,
+    "rr_ratio": 7.05,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 1.62,
-    "ref_stop": 1837.25,
+    "stop_loss_pct": 2.43,
+    "ref_stop": 1814.28,
     "resistance": 2178.07,
-    "upside_pct": 16.63,
-    "up_ratio_pct": 83.7,
+    "upside_pct": 17.13,
+    "up_ratio_pct": 72.1,
     "big_up_count": 1,
     "limit_up_count": 1,
     "amount_share_pct": 0.37,
@@ -68,8 +68,8 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 98.34,
-      "rs_momentum": 102.31,
+      "rs_ratio": 98.19,
+      "rs_momentum": 102.26,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -101,14 +101,14 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 98.34,
-          "rs_momentum": 102.31
+          "rs_ratio": 98.19,
+          "rs_momentum": 102.26
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 98.37,
-      "rs_momentum": 102.32,
+      "rs_ratio": 98.28,
+      "rs_momentum": 102.28,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -140,17 +140,17 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 98.37,
-          "rs_momentum": 102.32
+          "rs_ratio": 98.28,
+          "rs_momentum": 102.28
         }
       ]
     },
     "rps20": 64.5,
-    "rps60": 51.6,
+    "rps60": 54.8,
     "primary_etf": {
       "code": "515210",
       "name": "钢铁ETF",
-      "pct_chg": 1.32,
+      "pct_chg": 0.71,
       "liquidity_grade": "低",
       "corr_60d": 0.97,
       "has_pure_etf": true
@@ -165,7 +165,7 @@
         "tone": "bear"
       },
       "adx": {
-        "val": 38.0,
+        "val": 37.9,
         "text": "38(强空)",
         "tone": "bear"
       },
@@ -178,7 +178,7 @@
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.22,
+        "val": 0.29,
         "tone": "neutral"
       },
       "crowding": {
@@ -191,11 +191,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 42.5,
+        "val": 40.5,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "32/29",
+        "val": "29/28",
         "tone": "bull"
       },
       "bbw_pctile": {
@@ -204,7 +204,7 @@
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 1.62,
+        "val": 2.43,
         "tone": "neutral"
       }
     }
@@ -228,22 +228,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "warn",
-      "summary": "底部筑底预警（四维分 53 · 5日Δ +8）",
+      "summary": "底部筑底预警（四维分 52 · 5日Δ +8）",
       "detail": "启用：MACD/RSI底背离、OBV率先抬升、冷门出清拥挤度 ｜ 屏蔽：滞后中长均线空头排列、单次背离即重仓(需等右侧站稳)"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 10.27:1（优质(≥3:1)） · 拥挤度 7.9%",
-      "detail": "量比 0.22，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +16.6%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 7.05:1（优质(≥3:1)） · 拥挤度 7.9%",
+      "detail": "量比 0.29，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +17.1%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 1837.25（幅度 -1.6%）",
-      "detail": "结构支撑 1837.25 ｜ 1.5×ATR止损 1822.30；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 1814.28（幅度 -2.4%）",
+      "detail": "结构支撑 1836.12 ｜ 1.5×ATR止损 1814.28；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -266,17 +266,17 @@
     ]
   },
   "risk_panel": {
-    "close": 1867.5,
-    "atr": 30.13,
-    "atr_pct": 1.61,
-    "atr_stop": 1822.3,
-    "struct_stop": 1837.25,
-    "ref_stop": 1837.25,
-    "stop_loss_pct": 1.62,
+    "close": 1859.56,
+    "atr": 30.18,
+    "atr_pct": 1.62,
+    "atr_stop": 1814.28,
+    "struct_stop": 1836.12,
+    "ref_stop": 1814.28,
+    "stop_loss_pct": 2.43,
     "resistance": 2178.07,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 16.63,
-    "rr_ratio": 10.27,
+    "upside_pct": 17.13,
+    "rr_ratio": 7.05,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -304,13 +304,13 @@
     "valid_non_st": 43,
     "st_count": 1,
     "st_ratio_pct": 2.3,
-    "up_count": 36,
-    "down_count": 6,
-    "up_ratio_pct": 83.7,
+    "up_count": 31,
+    "down_count": 8,
+    "up_ratio_pct": 72.1,
     "big_up_count": 1,
     "big_down_count": 0,
     "limit_up_count": 1,
-    "amount_yi": 10.8,
+    "amount_yi": 14.1,
     "amount_share_pct": 0.37,
     "amount_share_ma20_pct": 0.35,
     "amount_share_chg": 0.02,
@@ -323,40 +323,40 @@
         "name": "中南股份",
         "price": 1.87,
         "pct_chg": 10.0,
-        "amount_yi": 0.36,
-        "turnover": 0.81
+        "amount_yi": 0.45,
+        "turnover": 1.02
       },
       {
         "code": "601005",
         "name": "重庆钢铁",
         "price": 1.07,
         "pct_chg": 3.88,
-        "amount_yi": 1.21,
-        "turnover": 1.36
+        "amount_yi": 1.3,
+        "turnover": 1.47
       },
       {
         "code": "600019",
         "name": "宝钢股份",
         "price": 6.09,
         "pct_chg": 2.7,
-        "amount_yi": 1.49,
-        "turnover": 0.12
+        "amount_yi": 2.41,
+        "turnover": 0.19
       },
       {
-        "code": "001203",
-        "name": "大中矿业",
-        "price": 15.47,
-        "pct_chg": 2.38,
-        "amount_yi": 0.8,
-        "turnover": 0.39
+        "code": "000778",
+        "name": "新兴铸管",
+        "price": 3.43,
+        "pct_chg": 1.78,
+        "amount_yi": 0.48,
+        "turnover": 0.36
       },
       {
-        "code": "000932",
-        "name": "华菱钢铁",
-        "price": 3.53,
-        "pct_chg": 2.02,
-        "amount_yi": 0.53,
-        "turnover": 0.22
+        "code": "000825",
+        "name": "太钢不锈",
+        "price": 3.01,
+        "pct_chg": 1.69,
+        "amount_yi": 0.35,
+        "turnover": 0.2
       }
     ]
   },
@@ -407,20 +407,20 @@
         "name": "钢铁ETF国泰",
         "alias": "钢铁ETF",
         "role": "主力",
-        "price": 0.999,
-        "pct_chg": 1.32,
-        "ret_20d": -0.6,
-        "tracking_diff_20d": 0.52,
+        "price": 0.993,
+        "pct_chg": 0.71,
+        "ret_20d": -1.19,
+        "tracking_diff_20d": 0.34,
         "corr_60d": 0.97,
-        "today_amount_wan": 735.0,
-        "ma20_amount_wan": 4550.0,
+        "today_amount_wan": 1217.0,
+        "ma20_amount_wan": 4574.1,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
-        "ema20": 1.004,
-        "atr_stop": 0.973,
-        "atr_stop_pct": 2.6
+        "ema20": 1.003,
+        "atr_stop": 0.967,
+        "atr_stop_pct": 2.62
       }
     ]
   },
@@ -6729,23 +6729,23 @@
     {
       "d": "2026-12-30",
       "o": 1836.33,
-      "h": 1869.05,
+      "h": 1869.77,
       "l": 1836.33,
-      "c": 1867.5,
-      "v": 10.78,
-      "p": 1.42,
-      "e20": 1885.49,
-      "e60": 1973.15,
-      "bu": 1936.25,
-      "bl": 1837.25,
-      "dif": -26.862,
-      "dea": -28.143,
-      "hist": 2.562,
-      "rsi": 42.5,
-      "k": 32.4,
-      "dv": 29.0,
-      "j": 39.3,
-      "obv": 993.7
+      "c": 1859.56,
+      "v": 14.14,
+      "p": 0.99,
+      "e20": 1884.73,
+      "e60": 1972.89,
+      "bu": 1936.59,
+      "bl": 1836.12,
+      "dif": -27.495,
+      "dea": -28.269,
+      "hist": 1.548,
+      "rsi": 40.5,
+      "k": 29.0,
+      "dv": 27.9,
+      "j": 31.2,
+      "obv": 997.1
     }
   ],
   "weekly_kline": [
@@ -9251,23 +9251,23 @@
     {
       "d": "2026-12-30",
       "o": 1832.54,
-      "h": 1869.05,
+      "h": 1869.77,
       "l": 1830.3,
-      "c": 1867.5,
-      "v": 104.09,
-      "p": 1.62,
-      "e20": 2012.93,
-      "e60": 2223.28,
-      "bu": 2288.52,
-      "bl": 1766.39,
-      "dif": -124.799,
-      "dea": -123.442,
-      "hist": -2.715,
-      "rsi": 30.9,
-      "k": 17.5,
-      "dv": 17.8,
-      "j": 17.0,
-      "obv": -2475.6
+      "c": 1859.56,
+      "v": 107.45,
+      "p": 1.19,
+      "e20": 2012.18,
+      "e60": 2223.02,
+      "bu": 2289.11,
+      "bl": 1765.0,
+      "dif": -125.432,
+      "dea": -123.568,
+      "hist": -3.728,
+      "rsi": 30.0,
+      "k": 16.3,
+      "dv": 17.4,
+      "j": 14.1,
+      "obv": -2472.3
     }
   ],
   "primary_etf_kline": [
@@ -12405,21 +12405,21 @@
       "o": 0.986,
       "h": 0.999,
       "l": 0.983,
-      "c": 0.999,
-      "v": 735.0,
-      "p": 1.32,
-      "e20": 1.004,
+      "c": 0.993,
+      "v": 1217.0,
+      "p": 0.71,
+      "e20": 1.003,
       "e60": 1.041,
       "bu": 1.031,
       "bl": 0.977,
-      "dif": -0.0095,
-      "dea": -0.0096,
-      "hist": 0.0001,
-      "rsi": 45.9,
-      "k": 34.1,
-      "dv": 31.9,
-      "j": 38.4,
-      "obv": -65305.9
+      "dif": -0.01,
+      "dea": -0.0097,
+      "hist": -0.0007,
+      "rsi": 43.3,
+      "k": 29.5,
+      "dv": 30.4,
+      "j": 27.8,
+      "obv": -64823.9
     }
   ]
 }

@@ -5,17 +5,17 @@
     "group": "消费",
     "val_anchor": "PE",
     "date": "2026-12-30",
-    "close": 8879.74,
-    "pct_chg": -0.72,
-    "pct_5d": -1.23,
-    "pct_20d": 1.03,
+    "close": 8876.82,
+    "pct_chg": -0.76,
+    "pct_5d": -1.26,
+    "pct_20d": 1.0,
     "regime": "缩量变盘前夕",
-    "total_score": 62,
+    "total_score": 61,
     "score_delta_5d": -4,
     "dim_scores": {
       "trend": 84,
       "momentum": 66,
-      "volume": 35,
+      "volume": 31,
       "osc": 72
     },
     "w_bull": true,
@@ -42,14 +42,14 @@
       }
     ],
     "checklist_pass": 2,
-    "rr_ratio": 2.11,
+    "rr_ratio": 2.13,
     "rr_grade": "达标(≥2:1)",
     "stop_loss_pct": 1.72,
-    "ref_stop": 8726.73,
+    "ref_stop": 8723.81,
     "resistance": 9201.92,
-    "upside_pct": 3.63,
-    "up_ratio_pct": 25.3,
-    "big_up_count": 4,
+    "upside_pct": 3.66,
+    "up_ratio_pct": 16.5,
+    "big_up_count": 2,
     "limit_up_count": 1,
     "amount_share_pct": 1.78,
     "crowding_pctile_5y": 63.6,
@@ -64,8 +64,8 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 100.15,
-      "rs_momentum": 97.99,
+      "rs_ratio": 100.1,
+      "rs_momentum": 97.98,
       "quadrant": "走弱",
       "prev_quadrant": "走弱",
       "quad_shift": "",
@@ -97,14 +97,14 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 100.15,
-          "rs_momentum": 97.99
+          "rs_ratio": 100.1,
+          "rs_momentum": 97.98
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 100.14,
-      "rs_momentum": 98.24,
+      "rs_ratio": 100.15,
+      "rs_momentum": 98.25,
       "quadrant": "走弱",
       "prev_quadrant": "走弱",
       "quad_shift": "",
@@ -136,8 +136,8 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 100.14,
-          "rs_momentum": 98.24
+          "rs_ratio": 100.15,
+          "rs_momentum": 98.25
         }
       ]
     },
@@ -146,9 +146,9 @@
     "primary_etf": {
       "code": "159996",
       "name": "家电ETF",
-      "pct_chg": -1.01,
+      "pct_chg": -1.08,
       "liquidity_grade": "低",
-      "corr_60d": 0.83,
+      "corr_60d": 0.84,
       "has_pure_etf": true
     },
     "matrix": {
@@ -174,7 +174,7 @@
         "tone": "bull"
       },
       "vol_ratio": {
-        "val": 0.16,
+        "val": 0.21,
         "tone": "neutral"
       },
       "crowding": {
@@ -187,7 +187,7 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 50.0,
+        "val": 49.8,
         "tone": "bull"
       },
       "kdj": {
@@ -224,22 +224,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "pass",
-      "summary": "缩量变盘前夕（四维分 62 · 5日Δ -4）",
+      "summary": "缩量变盘前夕（四维分 61 · 5日Δ -4）",
       "detail": "启用：布林带带宽(BBW压缩)、关键前高/上轨枢纽、成交量比(待放量确认) ｜ 屏蔽：均线滞后金叉(盘整易缠绕)、短线KDJ高频噪音"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 2.11:1（达标(≥2:1)） · 拥挤度 63.6%",
-      "detail": "量比 0.16，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +3.6%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 2.13:1（达标(≥2:1)） · 拥挤度 63.6%",
+      "detail": "量比 0.21，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +3.7%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 8726.73（幅度 -1.7%）",
-      "detail": "结构支撑 8805.72 ｜ 1.5×ATR止损 8726.73；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 8723.81（幅度 -1.7%）",
+      "detail": "结构支撑 8805.26 ｜ 1.5×ATR止损 8723.81；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -262,17 +262,17 @@
     ]
   },
   "risk_panel": {
-    "close": 8879.74,
+    "close": 8876.82,
     "atr": 102.01,
     "atr_pct": 1.15,
-    "atr_stop": 8726.73,
-    "struct_stop": 8805.72,
-    "ref_stop": 8726.73,
+    "atr_stop": 8723.81,
+    "struct_stop": 8805.26,
+    "ref_stop": 8723.81,
     "stop_loss_pct": 1.72,
     "resistance": 9201.92,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 3.63,
-    "rr_ratio": 2.11,
+    "upside_pct": 3.66,
+    "rr_ratio": 2.13,
     "rr_grade": "达标(≥2:1)",
     "warnings": [
       {
@@ -294,13 +294,13 @@
     "valid_non_st": 91,
     "st_count": 1,
     "st_ratio_pct": 1.1,
-    "up_count": 23,
-    "down_count": 63,
-    "up_ratio_pct": 25.3,
-    "big_up_count": 4,
-    "big_down_count": 2,
+    "up_count": 15,
+    "down_count": 74,
+    "up_ratio_pct": 16.5,
+    "big_up_count": 2,
+    "big_down_count": 4,
     "limit_up_count": 1,
-    "amount_yi": 45.9,
+    "amount_yi": 62.9,
     "amount_share_pct": 1.78,
     "amount_share_ma20_pct": 2.13,
     "amount_share_chg": -0.35,
@@ -313,40 +313,40 @@
         "name": "万和电气",
         "price": 6.57,
         "pct_chg": 10.05,
-        "amount_yi": 0.52,
-        "turnover": 1.19
+        "amount_yi": 0.75,
+        "turnover": 1.73
       },
       {
-        "code": "603112",
-        "name": "华翔股份",
-        "price": 30.02,
-        "pct_chg": 5.59,
-        "amount_yi": 4.46,
-        "turnover": 2.81
+        "code": "001259",
+        "name": "利仁科技",
+        "price": 35.63,
+        "pct_chg": 6.71,
+        "amount_yi": 0.37,
+        "turnover": 2.28
       },
       {
         "code": "002035",
         "name": "华帝股份",
-        "price": 4.14,
-        "pct_chg": 5.08,
-        "amount_yi": 1.35,
-        "turnover": 4.07
+        "price": 4.12,
+        "pct_chg": 4.57,
+        "amount_yi": 1.51,
+        "turnover": 4.55
       },
       {
         "code": "603486",
         "name": "科沃斯",
-        "price": 55.43,
-        "pct_chg": 3.74,
-        "amount_yi": 2.26,
-        "turnover": 0.7
+        "price": 55.42,
+        "pct_chg": 3.72,
+        "amount_yi": 2.89,
+        "turnover": 0.9
       },
       {
-        "code": "688169",
-        "name": "石头科技",
-        "price": 163.91,
-        "pct_chg": 2.44,
-        "amount_yi": 3.35,
-        "turnover": 0.79
+        "code": "603112",
+        "name": "华翔股份",
+        "price": 29.19,
+        "pct_chg": 2.67,
+        "amount_yi": 5.64,
+        "turnover": 3.56
       }
     ]
   },
@@ -397,19 +397,19 @@
         "name": "家电ETF国泰",
         "alias": "家电ETF",
         "role": "主力",
-        "price": 1.376,
-        "pct_chg": -1.01,
-        "ret_20d": -0.65,
-        "tracking_diff_20d": -1.68,
-        "corr_60d": 0.83,
-        "today_amount_wan": 680.0,
-        "ma20_amount_wan": 4820.3,
+        "price": 1.375,
+        "pct_chg": -1.08,
+        "ret_20d": -0.72,
+        "tracking_diff_20d": -1.72,
+        "corr_60d": 0.84,
+        "today_amount_wan": 1100.0,
+        "ma20_amount_wan": 4841.3,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 1.403,
-        "atr_stop": 1.344,
+        "atr_stop": 1.343,
         "atr_stop_pct": 2.33
       }
     ]
@@ -6726,21 +6726,21 @@
       "o": 8918.23,
       "h": 8918.23,
       "l": 8817.84,
-      "c": 8879.74,
-      "v": 45.88,
-      "p": -0.72,
-      "e20": 8917.38,
-      "e60": 8757.48,
-      "bu": 9120.36,
-      "bl": 8805.72,
-      "dif": 61.286,
-      "dea": 90.015,
-      "hist": -57.459,
-      "rsi": 50.0,
-      "k": 29.0,
-      "dv": 30.8,
-      "j": 25.5,
-      "obv": 15743.7
+      "c": 8876.82,
+      "v": 62.89,
+      "p": -0.76,
+      "e20": 8917.11,
+      "e60": 8757.39,
+      "bu": 9120.53,
+      "bl": 8805.26,
+      "dif": 61.053,
+      "dea": 89.969,
+      "hist": -57.832,
+      "rsi": 49.8,
+      "k": 28.5,
+      "dv": 30.6,
+      "j": 24.4,
+      "obv": 15726.7
     }
   ],
   "weekly_kline": [
@@ -9248,21 +9248,21 @@
       "o": 8950.89,
       "h": 8950.89,
       "l": 8817.84,
-      "c": 8879.74,
-      "v": 456.74,
-      "p": -1.14,
-      "e20": 8728.6,
-      "e60": 8703.23,
-      "bu": 9083.53,
-      "bl": 8196.83,
-      "dif": 67.694,
-      "dea": 4.848,
-      "hist": 125.692,
-      "rsi": 56.2,
-      "k": 74.8,
+      "c": 8876.82,
+      "v": 473.75,
+      "p": -1.18,
+      "e20": 8728.32,
+      "e60": 8703.13,
+      "bu": 9083.07,
+      "bl": 8196.99,
+      "dif": 67.461,
+      "dea": 4.802,
+      "hist": 125.319,
+      "rsi": 56.1,
+      "k": 74.6,
       "dv": 76.0,
-      "j": 72.2,
-      "obv": 14383.9
+      "j": 71.9,
+      "obv": 14366.9
     }
   ],
   "primary_etf_kline": [
@@ -12400,21 +12400,21 @@
       "o": 1.385,
       "h": 1.385,
       "l": 1.373,
-      "c": 1.376,
-      "v": 680.0,
-      "p": -1.01,
+      "c": 1.375,
+      "v": 1100.0,
+      "p": -1.08,
       "e20": 1.403,
       "e60": 1.397,
       "bu": 1.453,
-      "bl": 1.376,
-      "dif": -0.0002,
+      "bl": 1.375,
+      "dif": -0.0003,
       "dea": 0.0071,
-      "hist": -0.0147,
-      "rsi": 41.8,
-      "k": 13.5,
-      "dv": 21.7,
-      "j": -3.1,
-      "obv": 41744.7
+      "hist": -0.0148,
+      "rsi": 41.6,
+      "k": 12.9,
+      "dv": 21.5,
+      "j": -4.3,
+      "obv": 41324.7
     }
   ]
 }

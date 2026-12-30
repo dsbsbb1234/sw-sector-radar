@@ -1,8 +1,8 @@
 {
-  "started_at": "2026-12-30 09:39:58",
+  "started_at": "2026-12-30 09:47:41",
   "modules": {
     "sw_current": "ok(31)",
-    "sw_constituents": "cached_fresh",
+    "sw_constituents": "ok",
     "em_forecast": "ok",
     "em_high_pledge": "ok",
     "em_macro": {
@@ -15,12 +15,12 @@
     "sw_klines": "ok(31/31)",
     "sw_valuations": "ok(31/31)",
     "etf_klines": "ok(49/49)",
-    "qq_quotes": "ok(5273/5273)"
+    "qq_quotes": "ok(5272/5272)"
   },
   "degraded_items": [],
-  "elapsed_sec": 36.76,
-  "finished_at": "2026-12-30 09:40:35",
-  "total_elapsed_sec": 41.4,
+  "elapsed_sec": 35.9,
+  "finished_at": "2026-12-30 09:48:17",
+  "total_elapsed_sec": 39.79,
   "latest_trade_date": "2026-12-30",
   "sectors_built": 31
 }

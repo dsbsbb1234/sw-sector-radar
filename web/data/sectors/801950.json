@@ -5,17 +5,17 @@
     "group": "红利防御",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 3247.56,
-    "pct_chg": 0.64,
-    "pct_5d": -1.91,
-    "pct_20d": 2.34,
+    "close": 3250.06,
+    "pct_chg": 0.72,
+    "pct_5d": -1.84,
+    "pct_20d": 2.42,
     "regime": "缩量变盘前夕",
     "total_score": 59,
     "score_delta_5d": -12,
     "dim_scores": {
       "trend": 0,
       "momentum": 88,
-      "volume": 67,
+      "volume": 68,
       "osc": 85
     },
     "w_bull": false,
@@ -34,13 +34,13 @@
       }
     ],
     "checklist_pass": 3,
-    "rr_ratio": 2.79,
+    "rr_ratio": 2.74,
     "rr_grade": "达标(≥2:1)",
-    "stop_loss_pct": 2.56,
-    "ref_stop": 3164.44,
+    "stop_loss_pct": 2.57,
+    "ref_stop": 3166.61,
     "resistance": 3479.19,
-    "upside_pct": 7.13,
-    "up_ratio_pct": 69.7,
+    "upside_pct": 7.05,
+    "up_ratio_pct": 72.7,
     "big_up_count": 0,
     "limit_up_count": 0,
     "amount_share_pct": 0.57,
@@ -56,7 +56,7 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 99.01,
+      "rs_ratio": 98.98,
       "rs_momentum": 102.94,
       "quadrant": "改善",
       "prev_quadrant": "改善",
@@ -89,14 +89,14 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 99.01,
+          "rs_ratio": 98.98,
           "rs_momentum": 102.94
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 99.03,
-      "rs_momentum": 102.83,
+      "rs_ratio": 99.07,
+      "rs_momentum": 102.84,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -128,8 +128,8 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 99.03,
-          "rs_momentum": 102.83
+          "rs_ratio": 99.07,
+          "rs_momentum": 102.84
         }
       ]
     },
@@ -138,9 +138,9 @@
     "primary_etf": {
       "code": "515220",
       "name": "煤炭ETF",
-      "pct_chg": 0.51,
+      "pct_chg": 0.25,
       "liquidity_grade": "高",
-      "corr_60d": 0.93,
+      "corr_60d": 0.92,
       "has_pure_etf": true
     },
     "matrix": {
@@ -166,7 +166,7 @@
         "tone": "bull"
       },
       "vol_ratio": {
-        "val": 0.1,
+        "val": 0.15,
         "tone": "neutral"
       },
       "crowding": {
@@ -179,7 +179,7 @@
         "tone": "bull"
       },
       "rsi": {
-        "val": 49.6,
+        "val": 49.9,
         "tone": "bull"
       },
       "kdj": {
@@ -192,7 +192,7 @@
         "tone": "bull"
       },
       "atr_stop_pct": {
-        "val": 2.56,
+        "val": 2.57,
         "tone": "neutral"
       }
     }
@@ -223,15 +223,15 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "pass",
-      "summary": "盈亏比 2.79:1（达标(≥2:1)） · 拥挤度 19.0%",
-      "detail": "量比 0.10，OBV站上20日均线，交易拥挤度属“常态”；上方空间 +7.1%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 2.74:1（达标(≥2:1)） · 拥挤度 19.0%",
+      "detail": "量比 0.15，OBV站上20日均线，交易拥挤度属“常态”；上方空间 +7.0%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 3164.44（幅度 -2.6%）",
-      "detail": "结构支撑 3147.57 ｜ 1.5×ATR止损 3164.44；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 3166.61（幅度 -2.6%）",
+      "detail": "结构支撑 3147.65 ｜ 1.5×ATR止损 3166.61；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -254,17 +254,17 @@
     ]
   },
   "risk_panel": {
-    "close": 3247.56,
-    "atr": 55.41,
+    "close": 3250.06,
+    "atr": 55.63,
     "atr_pct": 1.71,
-    "atr_stop": 3164.44,
-    "struct_stop": 3147.57,
-    "ref_stop": 3164.44,
-    "stop_loss_pct": 2.56,
+    "atr_stop": 3166.61,
+    "struct_stop": 3147.65,
+    "ref_stop": 3166.61,
+    "stop_loss_pct": 2.57,
     "resistance": 3479.19,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 7.13,
-    "rr_ratio": 2.79,
+    "upside_pct": 7.05,
+    "rr_ratio": 2.74,
     "rr_grade": "达标(≥2:1)",
     "warnings": [
       {
@@ -280,13 +280,13 @@
     "valid_non_st": 33,
     "st_count": 0,
     "st_ratio_pct": 0.0,
-    "up_count": 23,
-    "down_count": 7,
-    "up_ratio_pct": 69.7,
+    "up_count": 24,
+    "down_count": 9,
+    "up_ratio_pct": 72.7,
     "big_up_count": 0,
-    "big_down_count": 0,
+    "big_down_count": 1,
     "limit_up_count": 0,
-    "amount_yi": 8.5,
+    "amount_yi": 12.6,
     "amount_share_pct": 0.57,
     "amount_share_ma20_pct": 0.59,
     "amount_share_chg": -0.02,
@@ -295,44 +295,44 @@
     "turnover_pct": 2.17,
     "top_gainers": [
       {
-        "code": "000983",
-        "name": "山西焦煤",
-        "price": 6.33,
-        "pct_chg": 2.26,
-        "amount_yi": 0.92,
-        "turnover": 0.26
-      },
-      {
-        "code": "601666",
-        "name": "平煤股份",
-        "price": 7.5,
-        "pct_chg": 1.63,
-        "amount_yi": 0.33,
-        "turnover": 0.18
+        "code": "000937",
+        "name": "冀中能源",
+        "price": 3.77,
+        "pct_chg": 1.89,
+        "amount_yi": 0.3,
+        "turnover": 0.21
       },
       {
         "code": "601225",
         "name": "陕西煤业",
-        "price": 29.15,
-        "pct_chg": 1.15,
-        "amount_yi": 1.22,
-        "turnover": 0.04
+        "price": 29.3,
+        "pct_chg": 1.67,
+        "amount_yi": 2.04,
+        "turnover": 0.07
       },
       {
-        "code": "601699",
-        "name": "潞安环能",
-        "price": 12.48,
-        "pct_chg": 0.89,
+        "code": "601666",
+        "name": "平煤股份",
+        "price": 7.49,
+        "pct_chg": 1.49,
+        "amount_yi": 0.41,
+        "turnover": 0.22
+      },
+      {
+        "code": "000983",
+        "name": "山西焦煤",
+        "price": 6.28,
+        "pct_chg": 1.45,
+        "amount_yi": 1.05,
+        "turnover": 0.29
+      },
+      {
+        "code": "601001",
+        "name": "晋控煤业",
+        "price": 16.94,
+        "pct_chg": 1.07,
         "amount_yi": 0.36,
-        "turnover": 0.1
-      },
-      {
-        "code": "600188",
-        "name": "兖矿能源",
-        "price": 17.74,
-        "pct_chg": 0.57,
-        "amount_yi": 0.3,
-        "turnover": 0.03
+        "turnover": 0.13
       }
     ]
   },
@@ -383,19 +383,19 @@
         "name": "煤炭ETF国泰",
         "alias": "煤炭ETF",
         "role": "主力",
-        "price": 1.192,
-        "pct_chg": 0.51,
-        "ret_20d": 3.92,
-        "tracking_diff_20d": 1.59,
-        "corr_60d": 0.93,
-        "today_amount_wan": 3164.0,
-        "ma20_amount_wan": 38932.6,
+        "price": 1.189,
+        "pct_chg": 0.25,
+        "ret_20d": 3.66,
+        "tracking_diff_20d": 1.25,
+        "corr_60d": 0.92,
+        "today_amount_wan": 4223.0,
+        "ma20_amount_wan": 38985.6,
         "liquidity_grade": "高",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
-        "ema20": 1.193,
-        "atr_stop": 1.157,
+        "ema20": 1.192,
+        "atr_stop": 1.154,
         "atr_stop_pct": 2.94
       }
     ]
@@ -6750,23 +6750,23 @@
     {
       "d": "2026-12-30",
       "o": 3228.74,
-      "h": 3247.56,
+      "h": 3250.58,
       "l": 3226.57,
-      "c": 3247.56,
-      "v": 8.5,
-      "p": 0.64,
-      "e20": 3250.03,
-      "e60": 3261.23,
-      "bu": 3332.11,
-      "bl": 3147.57,
-      "dif": 3.214,
-      "dea": 2.607,
-      "hist": 1.214,
-      "rsi": 49.6,
-      "k": 28.7,
-      "dv": 40.7,
-      "j": 4.8,
-      "obv": 2530.8
+      "c": 3250.06,
+      "v": 12.57,
+      "p": 0.72,
+      "e20": 3250.26,
+      "e60": 3261.31,
+      "bu": 3332.28,
+      "bl": 3147.65,
+      "dif": 3.413,
+      "dea": 2.647,
+      "hist": 1.533,
+      "rsi": 49.9,
+      "k": 29.4,
+      "dv": 40.9,
+      "j": 6.4,
+      "obv": 2534.9
     }
   ],
   "weekly_kline": [
@@ -9274,21 +9274,21 @@
       "o": 3252.27,
       "h": 3299.47,
       "l": 3213.6,
-      "c": 3247.56,
-      "v": 138.01,
-      "p": -0.05,
-      "e20": 3251.29,
-      "e60": 3146.61,
-      "bu": 3488.64,
-      "bl": 3113.46,
-      "dif": 9.329,
-      "dea": 22.417,
-      "hist": -26.176,
-      "rsi": 50.4,
-      "k": 43.8,
-      "dv": 36.4,
-      "j": 58.7,
-      "obv": -928.9
+      "c": 3250.06,
+      "v": 142.08,
+      "p": 0.03,
+      "e20": 3251.53,
+      "e60": 3146.69,
+      "bu": 3488.62,
+      "bl": 3113.73,
+      "dif": 9.528,
+      "dea": 22.457,
+      "hist": -25.857,
+      "rsi": 50.5,
+      "k": 44.1,
+      "dv": 36.5,
+      "j": 59.4,
+      "obv": -648.8
     }
   ],
   "primary_etf_kline": [
@@ -12426,21 +12426,21 @@
       "o": 1.188,
       "h": 1.193,
       "l": 1.181,
-      "c": 1.192,
-      "v": 3164.0,
-      "p": 0.51,
-      "e20": 1.193,
+      "c": 1.189,
+      "v": 4223.0,
+      "p": 0.25,
+      "e20": 1.192,
       "e60": 1.2,
       "bu": 1.244,
       "bl": 1.133,
-      "dif": 0.0054,
+      "dif": 0.0051,
       "dea": 0.0056,
-      "hist": -0.0005,
-      "rsi": 50.2,
-      "k": 29.3,
-      "dv": 42.3,
-      "j": 3.4,
-      "obv": 345982.5
+      "hist": -0.0009,
+      "rsi": 49.2,
+      "k": 27.7,
+      "dv": 41.8,
+      "j": -0.4,
+      "obv": 347041.5
     }
   ]
 }
