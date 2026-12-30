@@ -346,7 +346,7 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v3.0.2`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v3.0.3`;
     }
   }
 
@@ -953,6 +953,36 @@
     if (mList) {
       if (!rows.length) {
         mList.innerHTML = `<div class="table-empty-cell">暂无匹配行业 <button class="btn btn-outline btn-xs" id="btn-reset-filters-m" style="margin-left:8px">重置筛选</button></div>`;
+      } else if (state.viewMode === "matrix") {
+        const toneCls = (t) => (t === "bull" ? "tag-bull" : t === "bear" ? "tag-bear" : t === "warn" ? "tag-warn" : t === "safe" ? "tag-pass" : "tag-neutral");
+        mList.innerHTML = rows
+          .map((r) => {
+            const isStar = state.stars.has(r.code);
+            const m = r.matrix || {};
+            const rq = (r.rrg_zzqz || r.rrg).quadrant;
+            return `
+              <div class="m-quote-row" style="grid-template-columns:minmax(0,1fr) auto" data-code="${r.code}">
+                <div class="m-row-left" style="align-items:flex-start">
+                  <button class="star-btn ${isStar ? "starred" : ""}" data-star="${r.code}">${isStar ? "★" : "☆"}</button>
+                  <div style="min-width:0;flex:1">
+                    <div class="m-row-title">${esc(r.name)} <span class="muted-text">${r.code}</span> <span class="tag-mini" style="background:#fff;border:1px solid ${quadColor(rq)};color:${quadColor(rq)}">RRG:${esc(rq)}</span></div>
+                    <div class="m-matrix-tags">
+                      <span class="tag-mini ${toneCls(m.w_trend?.tone)}">${esc(m.w_trend?.text)}</span>
+                      <span class="tag-mini ${toneCls(m.ema_align?.tone)}">${esc(m.ema_align?.text)}</span>
+                      <span class="tag-mini ${toneCls(m.macd?.tone)}">${esc(m.macd?.text)}</span>
+                      <span class="tag-mini ${toneCls(m.rsi?.tone)}">RSI:${fmtNum(m.rsi?.val, 0)}</span>
+                      <span class="tag-mini ${toneCls(m.obv?.tone)}">OBV:${esc(m.obv?.text)}</span>
+                      <span class="tag-mini ${toneCls(m.vol_ratio?.tone)}">量:${fmtNum(m.vol_ratio?.val, 1)}x</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="text-align:right">
+                  ${chgPillHtml(r.pct_chg)}
+                  <div class="m-row-mid-sub" style="margin-top:4px">止损 -${fmtNum(r.stop_loss_pct, 1)}%</div>
+                </div>
+              </div>`;
+          })
+          .join("");
       } else {
         mList.innerHTML = rows
           .map((r) => {
@@ -1060,7 +1090,7 @@
 
     state.fundScatterChart.setOption(
       {
-        grid: { left: 50, right: 24, top: 32, bottom: 42 },
+        grid: { left: 46, right: 34, top: 38, bottom: 42 },
         tooltip: {
           trigger: "item",
           confine: true,
@@ -1073,8 +1103,8 @@
               <div>交易拥挤度：<b>${s.crowding_pctile_5y}%</b> ｜ 股息率 ${fmtNum(s.dividend_yield_pct, 2)}%</div>`;
           },
         },
-        xAxis: { name: "主估值锚近5年分位（%）← 越低越便宜", nameLocation: "middle", nameGap: 25, min: 0, max: 100, splitLine: { lineStyle: { color: "#edf1f7", type: "dotted" } } },
-        yAxis: { name: "交易拥挤度5年分位(%)", nameGap: 14, nameTextStyle: { align: "left", padding: [0, 0, 0, -24] }, min: 0, max: 100, splitLine: { lineStyle: { color: "#edf1f7", type: "dotted" } } },
+        xAxis: { name: "主估值锚近5年分位（%）← 越低越便宜", nameLocation: "middle", nameGap: 25, min: 0, max: 105, splitLine: { lineStyle: { color: "#edf1f7", type: "dotted" } } },
+        yAxis: { name: "交易拥挤度5年分位(%)", nameGap: 14, nameTextStyle: { align: "left", padding: [0, 0, 0, -24] }, min: 0, max: 105, splitLine: { lineStyle: { color: "#edf1f7", type: "dotted" } } },
         series: [
           {
             type: "scatter",
@@ -1084,6 +1114,7 @@
               name: s.name,
               sector: s,
               symbolSize: state.styleFilter === "all" || state.styleFilter === s.group ? 13 : 8,
+              label: { position: s.primary_val_pctile >= 76 ? "left" : "right" },
               itemStyle: { color: ptColor(s), opacity: state.styleFilter === "all" || state.styleFilter === s.group ? 0.92 : 0.22, borderColor: "#fff", borderWidth: 1.5 },
             })),
             label: { show: true, formatter: (p) => p.data.name, position: "right", distance: 4, fontSize: 11, color: "#151922" },
