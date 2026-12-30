@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-30 09:38:41",
+  "started_at": "2026-12-30 09:55:52",
   "modules": {
     "sw_current": "ok(31)",
     "sw_constituents": "cached_fresh",
@@ -14,27 +14,13 @@
     "bench_sh000001": "ok(601)",
     "sw_klines": "ok(31/31)",
     "sw_valuations": "ok(31/31)",
-    "etf_klines": "ok(36/49)",
+    "etf_klines": "ok(49/49)",
     "qq_quotes": "ok(5273/5273)"
   },
-  "degraded_items": [
-    "etf_sz159870:cached:HTTP Error 501: Not Implemented",
-    "etf_sz159825:cached:HTTP Error 501: Not Implemented",
-    "etf_sh512400:cached:HTTP Error 501: Not Implemented",
-    "etf_sz159611:cached:HTTP Error 501: Not Implemented",
-    "etf_sh516750:cached:HTTP Error 501: Not Implemented",
-    "etf_sh516970:cached:HTTP Error 501: Not Implemented",
-    "etf_sh512670:cached:HTTP Error 501: Not Implemented",
-    "etf_sh512720:cached:HTTP Error 501: Not Implemented",
-    "etf_sh512800:cached:HTTP Error 501: Not Implemented",
-    "etf_sh512880:cached:HTTP Error 501: Not Implemented",
-    "etf_sh516110:cached:HTTP Error 501: Not Implemented",
-    "etf_sz159697:cached:HTTP Error 501: Not Implemented",
-    "etf_sh512580:cached:HTTP Error 501: Not Implemented"
-  ],
-  "elapsed_sec": 27.58,
-  "finished_at": "2026-12-30 09:39:09",
-  "total_elapsed_sec": 40.05,
+  "degraded_items": [],
+  "elapsed_sec": 32.12,
+  "finished_at": "2026-12-30 09:56:24",
+  "total_elapsed_sec": 37.33,
   "latest_trade_date": "2026-12-30",
   "sectors_built": 31
 }

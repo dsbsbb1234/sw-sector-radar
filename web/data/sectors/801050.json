@@ -5,17 +5,17 @@
     "group": "周期",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 5926.62,
-    "pct_chg": 0.43,
-    "pct_5d": -1.58,
-    "pct_20d": -1.12,
+    "close": 5891.43,
+    "pct_chg": -0.16,
+    "pct_5d": -2.16,
+    "pct_20d": -1.7,
     "regime": "弱势下跌",
-    "total_score": 31,
-    "score_delta_5d": 0,
+    "total_score": 27,
+    "score_delta_5d": -1,
     "dim_scores": {
       "trend": 0,
-      "momentum": 42,
-      "volume": 54,
+      "momentum": 41,
+      "volume": 34,
       "osc": 50
     },
     "w_bull": false,
@@ -32,13 +32,13 @@
       }
     ],
     "checklist_pass": 2,
-    "rr_ratio": 9.71,
+    "rr_ratio": 9.85,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 3.79,
-    "ref_stop": 5701.9,
+    "stop_loss_pct": 3.82,
+    "ref_stop": 5666.67,
     "resistance": 8107.25,
-    "upside_pct": 36.79,
-    "up_ratio_pct": 68.6,
+    "upside_pct": 37.61,
+    "up_ratio_pct": 22.9,
     "big_up_count": 1,
     "limit_up_count": 0,
     "amount_share_pct": 4.39,
@@ -54,8 +54,8 @@
     "fund_status": "pass",
     "fund_label": "安全垫较厚",
     "rrg": {
-      "rs_ratio": 101.42,
-      "rs_momentum": 103.65,
+      "rs_ratio": 101.29,
+      "rs_momentum": 103.6,
       "quadrant": "领先",
       "prev_quadrant": "领先",
       "quad_shift": "",
@@ -87,14 +87,14 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 101.42,
-          "rs_momentum": 103.65
+          "rs_ratio": 101.29,
+          "rs_momentum": 103.6
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 102.69,
-      "rs_momentum": 104.83,
+      "rs_ratio": 102.62,
+      "rs_momentum": 104.81,
       "quadrant": "领先",
       "prev_quadrant": "领先",
       "quad_shift": "",
@@ -126,17 +126,17 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 102.69,
-          "rs_momentum": 104.83
+          "rs_ratio": 102.62,
+          "rs_momentum": 104.81
         }
       ]
     },
-    "rps20": 67.7,
-    "rps60": 16.1,
+    "rps20": 64.5,
+    "rps60": 19.4,
     "primary_etf": {
       "code": "512400",
       "name": "有色金属ETF",
-      "pct_chg": 0.31,
+      "pct_chg": -0.08,
       "liquidity_grade": "高",
       "corr_60d": 0.99,
       "has_pure_etf": true
@@ -160,11 +160,11 @@
         "tone": "neutral"
       },
       "rps20": {
-        "val": 68.0,
+        "val": 64.0,
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.17,
+        "val": 0.29,
         "tone": "neutral"
       },
       "crowding": {
@@ -177,11 +177,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 37.5,
+        "val": 35.3,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "25/31",
+        "val": "23/30",
         "tone": "bear"
       },
       "bbw_pctile": {
@@ -190,7 +190,7 @@
         "tone": "bull"
       },
       "atr_stop_pct": {
-        "val": 3.79,
+        "val": 3.82,
         "tone": "neutral"
       }
     }
@@ -214,22 +214,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "fail",
-      "summary": "弱势下跌（四维分 31 · 5日Δ +0）",
+      "summary": "弱势下跌（四维分 27 · 5日Δ -1）",
       "detail": "启用：周/日EMA空头压制监控、极端负乖离(BIAS20)、低拥挤度出清观察 ｜ 屏蔽：KDJ/RSI普通超卖金叉(防下跌钝化接飞刀)、短周期反弹信号"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 9.71:1（优质(≥3:1)） · 拥挤度 39.8%",
-      "detail": "量比 0.17，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +36.8%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 9.85:1（优质(≥3:1)） · 拥挤度 39.8%",
+      "detail": "量比 0.29，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +37.6%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 5701.90（幅度 -3.8%）",
-      "detail": "结构支撑 5573.86 ｜ 1.5×ATR止损 5701.90；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 5666.67（幅度 -3.8%）",
+      "detail": "结构支撑 5573.86 ｜ 1.5×ATR止损 5666.67；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -251,17 +251,17 @@
     ]
   },
   "risk_panel": {
-    "close": 5926.62,
-    "atr": 149.81,
-    "atr_pct": 2.53,
-    "atr_stop": 5701.9,
+    "close": 5891.43,
+    "atr": 149.84,
+    "atr_pct": 2.54,
+    "atr_stop": 5666.67,
     "struct_stop": 5573.86,
-    "ref_stop": 5701.9,
-    "stop_loss_pct": 3.79,
+    "ref_stop": 5666.67,
+    "stop_loss_pct": 3.82,
     "resistance": 8107.25,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 36.79,
-    "rr_ratio": 9.71,
+    "upside_pct": 37.61,
+    "rr_ratio": 9.85,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -277,13 +277,13 @@
     "valid_non_st": 140,
     "st_count": 1,
     "st_ratio_pct": 0.7,
-    "up_count": 96,
-    "down_count": 44,
-    "up_ratio_pct": 68.6,
+    "up_count": 32,
+    "down_count": 104,
+    "up_ratio_pct": 22.9,
     "big_up_count": 1,
     "big_down_count": 0,
     "limit_up_count": 0,
-    "amount_yi": 94.7,
+    "amount_yi": 163.6,
     "amount_share_pct": 4.39,
     "amount_share_ma20_pct": 4.01,
     "amount_share_chg": 0.38,
@@ -294,42 +294,42 @@
       {
         "code": "603876",
         "name": "鼎胜新材",
-        "price": 11.93,
-        "pct_chg": 7.0,
-        "amount_yi": 2.17,
-        "turnover": 1.95
+        "price": 11.92,
+        "pct_chg": 6.91,
+        "amount_yi": 3.2,
+        "turnover": 2.88
       },
       {
-        "code": "000795",
-        "name": "英洛华",
-        "price": 12.11,
-        "pct_chg": 3.59,
-        "amount_yi": 9.31,
-        "turnover": 7.01
+        "code": "600392",
+        "name": "盛和资源",
+        "price": 16.91,
+        "pct_chg": 2.61,
+        "amount_yi": 10.61,
+        "turnover": 3.61
       },
       {
-        "code": "002182",
-        "name": "宝武镁业",
-        "price": 10.45,
-        "pct_chg": 3.57,
-        "amount_yi": 0.31,
-        "turnover": 0.34
+        "code": "601958",
+        "name": "金钼股份",
+        "price": 17.67,
+        "pct_chg": 1.84,
+        "amount_yi": 1.81,
+        "turnover": 0.32
+      },
+      {
+        "code": "601677",
+        "name": "明泰铝业",
+        "price": 13.64,
+        "pct_chg": 1.79,
+        "amount_yi": 0.53,
+        "turnover": 0.32
       },
       {
         "code": "001257",
         "name": "盛龙股份",
-        "price": 17.82,
-        "pct_chg": 3.54,
-        "amount_yi": 0.57,
-        "turnover": 2.13
-      },
-      {
-        "code": "600259",
-        "name": "中稀有色",
-        "price": 58.5,
-        "pct_chg": 2.79,
-        "amount_yi": 2.3,
-        "turnover": 1.18
+        "price": 17.48,
+        "pct_chg": 1.57,
+        "amount_yi": 0.85,
+        "turnover": 3.19
       }
     ]
   },
@@ -376,20 +376,20 @@
         "name": "有色金属ETF南方",
         "alias": "有色金属ETF",
         "role": "主力",
-        "price": 1.283,
-        "pct_chg": 0.31,
-        "ret_20d": -2.06,
-        "tracking_diff_20d": -0.95,
+        "price": 1.278,
+        "pct_chg": -0.08,
+        "ret_20d": -2.44,
+        "tracking_diff_20d": -0.74,
         "corr_60d": 0.99,
-        "today_amount_wan": 2750.0,
-        "ma20_amount_wan": 28391.6,
+        "today_amount_wan": 6574.0,
+        "ma20_amount_wan": 28582.8,
         "liquidity_grade": "高",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 1.311,
-        "atr_stop": 1.23,
-        "atr_stop_pct": 4.13
+        "atr_stop": 1.225,
+        "atr_stop_pct": 4.15
       },
       {
         "code": "159876",
@@ -397,20 +397,20 @@
         "name": "有色ETF华宝",
         "alias": "有色龙头ETF",
         "role": "备选",
-        "price": 0.705,
-        "pct_chg": 0.43,
-        "ret_20d": -1.26,
-        "tracking_diff_20d": -0.15,
+        "price": 0.701,
+        "pct_chg": -0.14,
+        "ret_20d": -1.82,
+        "tracking_diff_20d": -0.12,
         "corr_60d": 0.99,
-        "today_amount_wan": 641.0,
-        "ma20_amount_wan": 3598.6,
+        "today_amount_wan": 915.0,
+        "ma20_amount_wan": 3612.3,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 0.718,
-        "atr_stop": 0.677,
-        "atr_stop_pct": 3.97
+        "atr_stop": 0.673,
+        "atr_stop_pct": 3.99
       }
     ]
   },
@@ -6759,23 +6759,23 @@
     {
       "d": "2026-12-30",
       "o": 5841.31,
-      "h": 5931.35,
+      "h": 5931.72,
       "l": 5840.52,
-      "c": 5926.62,
-      "v": 94.69,
-      "p": 0.43,
-      "e20": 6063.63,
-      "e60": 6576.56,
-      "bu": 6243.91,
-      "bl": 5898.35,
-      "dif": -120.523,
-      "dea": -132.092,
-      "hist": 23.138,
-      "rsi": 37.5,
-      "k": 25.5,
-      "dv": 30.8,
-      "j": 14.7,
-      "obv": 62470.7
+      "c": 5891.43,
+      "v": 163.58,
+      "p": -0.16,
+      "e20": 6060.28,
+      "e60": 6575.41,
+      "bu": 6248.6,
+      "bl": 5890.14,
+      "dif": -123.33,
+      "dea": -132.653,
+      "hist": 18.646,
+      "rsi": 35.3,
+      "k": 22.7,
+      "dv": 29.9,
+      "j": 8.4,
+      "obv": 62212.5
     }
   ],
   "weekly_kline": [
@@ -7470,7 +7470,7 @@
       "k": 55.1,
       "dv": 59.3,
       "j": 46.7,
-      "obv": -7445.3
+      "obv": -7445.4
     },
     {
       "d": "2025-04-30",
@@ -7512,7 +7512,7 @@
       "k": 56.7,
       "dv": 57.3,
       "j": 55.6,
-      "obv": -6554.4
+      "obv": -6554.5
     },
     {
       "d": "2025-05-16",
@@ -9283,21 +9283,21 @@
       "o": 5923.53,
       "h": 5967.5,
       "l": 5797.86,
-      "c": 5926.62,
-      "v": 1142.91,
-      "p": -0.49,
-      "e20": 6785.08,
-      "e60": 7344.39,
-      "bu": 8928.1,
-      "bl": 5054.26,
-      "dif": -633.512,
-      "dea": -570.301,
-      "hist": -126.422,
-      "rsi": 34.2,
-      "k": 27.0,
-      "dv": 24.1,
-      "j": 32.8,
-      "obv": 87778.8
+      "c": 5891.43,
+      "v": 1211.8,
+      "p": -1.08,
+      "e20": 6781.73,
+      "e60": 7343.23,
+      "bu": 8930.27,
+      "bl": 5048.57,
+      "dif": -636.319,
+      "dea": -570.863,
+      "hist": -130.914,
+      "rsi": 33.9,
+      "k": 26.2,
+      "dv": 23.8,
+      "j": 30.9,
+      "obv": 87709.9
     }
   ],
   "primary_etf_kline": [
@@ -12433,23 +12433,23 @@
     {
       "d": "2026-12-30",
       "o": 1.267,
-      "h": 1.285,
+      "h": 1.286,
       "l": 1.265,
-      "c": 1.283,
-      "v": 2750.0,
-      "p": 0.31,
+      "c": 1.278,
+      "v": 6574.0,
+      "p": -0.08,
       "e20": 1.311,
       "e60": 1.402,
-      "bu": 1.357,
-      "bl": 1.271,
-      "dif": -0.0188,
-      "dea": -0.0183,
-      "hist": -0.0011,
-      "rsi": 39.4,
-      "k": 23.3,
-      "dv": 27.7,
-      "j": 14.5,
-      "obv": 1749758.0
+      "bu": 1.358,
+      "bl": 1.27,
+      "dif": -0.0192,
+      "dea": -0.0184,
+      "hist": -0.0017,
+      "rsi": 38.0,
+      "k": 21.6,
+      "dv": 27.1,
+      "j": 10.5,
+      "obv": 1740434.0
     }
   ]
 }
