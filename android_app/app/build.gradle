@@ -10,8 +10,8 @@ android {
         applicationId "com.swradar.sectorapp"
         minSdk 24
         targetSdk 34
-        versionCode 220
-        versionName "2.2.0"
+        versionCode 230
+        versionName "2.3.0"
         buildConfigField "String", "DASHBOARD_URL", "\"https://appassets.androidplatform.net/assets/web/index.html\""
     }
 

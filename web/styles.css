@@ -71,8 +71,51 @@ html, body {
   color: #fff; font-weight: 800; font-size: 13px; letter-spacing: 0.5px;
   padding: 8px 10px; border-radius: 8px;
 }
-.brand h1 { margin: 0; font-size: 17px; color: var(--navy); letter-spacing: -0.2px; }
-.subtitle { margin: 1px 0 0; font-size: 12px; color: var(--text-muted); }
+.brand h1 { margin: 0; font-size: 16.5px; color: var(--navy); letter-spacing: -0.2px; }
+.subtitle { margin: 1px 0 0; font-size: 11.8px; color: var(--text-muted); }
+
+/* 顶部三页独立导航 */
+.page-nav {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--neutral-bg); border: 1px solid var(--border);
+  border-radius: 9px; padding: 3px;
+}
+.page-nav-link {
+  text-decoration: none; color: var(--text-sub); font-size: 12.8px; font-weight: 700;
+  padding: 5px 12px; border-radius: 7px; transition: all 0.15s; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.page-nav-link:hover { color: var(--navy); background: rgba(255, 255, 255, 0.7); }
+.page-nav-link.active {
+  background: var(--navy); color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 41, 66, 0.2);
+}
+.page-nav-sub { font-size: 10.5px; font-weight: 500; opacity: 0.78; }
+
+/* 页面频率横幅说明条 */
+.freq-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+  border-radius: 9px; padding: 10px 14px; font-size: 12.5px; color: var(--text-sub);
+  box-shadow: var(--shadow);
+}
+.freq-banner.tone-live { border-left-color: #d93025; }
+.freq-banner.tone-review { border-left-color: #1d4ed8; }
+.freq-banner.tone-fund { border-left-color: #0e9f6e; }
+.freq-banner strong { color: var(--navy); }
+
+/* 基本面排雷页 KPI 与二维象限图 */
+.kpi-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.kpi-card {
+  background: var(--card-soft); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px;
+}
+.kpi-card.tone-pass { background: var(--pass-bg); border-color: var(--pass-border); }
+.kpi-card.tone-warn { background: var(--warn-bg); border-color: var(--warn-border); }
+.kpi-card.tone-fail { background: var(--fail-bg); border-color: var(--fail-border); }
+.kpi-num { font-size: 22px; font-weight: 800; color: var(--navy); margin: 3px 0 2px; line-height: 1.15; }
+.kpi-sub { font-size: 11.5px; color: var(--text-sub); }
+.fund-scatter-chart { width: 100%; height: 390px; border: 1px solid var(--border); border-radius: 8px; }
+.live-summary-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
 
 .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -475,6 +518,8 @@ html, body {
 }
 @media (max-width: 1180px) {
   .market-grid { grid-template-columns: 1fr; }
+  .live-summary-grid { grid-template-columns: 1fr; }
+  .kpi-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .radar-grid { grid-template-columns: repeat(2, 1fr); }
   .rrg-layout { grid-template-columns: 1fr; }
   .checklist-grid { grid-template-columns: repeat(2, 1fr); }
@@ -483,6 +528,11 @@ html, body {
 @media (max-width: 680px) {
   .topbar-inner { padding: 8px 12px; gap: 8px; }
   .brand h1 { font-size: 15px; }
+  .page-nav { width: 100%; justify-content: space-between; }
+  .page-nav-link { flex: 1; justify-content: center; padding: 6px 6px; font-size: 12px; }
+  .page-nav-sub { display: none; }
+  .kpi-grid-5 { grid-template-columns: 1fr 1fr; }
+  .fund-scatter-chart { height: 320px; }
   .container { padding: 0 10px; gap: 12px; }
   .card { padding: 12px; }
   .bench-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

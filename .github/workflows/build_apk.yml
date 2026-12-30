@@ -48,22 +48,22 @@ jobs:
       - name: 6. 校验并整理成品 APK
         run: |
           mkdir -p dist
-          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-cn-v2.2.0.apk
-          ls -lh dist/sw-sector-radar-cn-v2.2.0.apk
+          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-cn-v2.3.0.apk
+          ls -lh dist/sw-sector-radar-cn-v2.3.0.apk
 
       - name: 7. 上传构建产物 Artifact
         uses: actions/upload-artifact@v4
         with:
           name: sw-sector-radar-cn-apk
-          path: dist/sw-sector-radar-cn-v2.2.0.apk
+          path: dist/sw-sector-radar-cn-v2.3.0.apk
 
       - name: 8. 发布到 GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="apk-v2.2.0"
+          TAG="apk-v2.3.0"
           gh release delete "$TAG" --yes 2>/dev/null || true
           git push origin ":refs/tags/$TAG" 2>/dev/null || true
-          gh release create "$TAG" dist/sw-sector-radar-cn-v2.2.0.apk \
-            --title "申万行业看板 Android 国内免翻墙极速版 (v2.2.0)" \
-            --notes "内置全部前端界面与离线基底（0.1秒瞬开、无需翻墙、无需服务器与域名备案）；打开时通过国内可直连 CDN 自动热同步每日盘后 500 日回测与估值排雷基底；点击「↻ 立即更新」或下拉刷新 0.4 秒直连腾讯财经实时刷新 31 行业、49 只 ETF 与 768 只权重股，完全免 Token、永久免费！"
+          gh release create "$TAG" dist/sw-sector-radar-cn-v2.3.0.apk \
+            --title "申万行业看板 Android 国内免翻墙三页分治版 (v2.3.0)" \
+            --notes "三页独立架构：⚡盘中实时盯盘（0.4秒直连刷新） / 🌙盘后深度复盘（策略简报+雷达+双基准RRG+条件胜率） / 📅基本面排雷与估值（KPI+估值×拥挤度象限图+31行业排雷表），内嵌资产 0.1 秒瞬开、免翻墙免 Token 永久免费！"
