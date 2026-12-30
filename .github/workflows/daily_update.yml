@@ -32,7 +32,7 @@ permissions:
 
 concurrency:
   group: 'sw-sector-radar-pages'
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:

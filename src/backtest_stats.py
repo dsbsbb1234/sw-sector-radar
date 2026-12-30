@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 近2年历史信号轻量胜率速查引擎（严格无未来函数，NumPy 向量化加速版）：
-扫描各行业在过去 ~500 个交易日内触发标准化买入/预警信号的日期，
-按冷却期去重后，统计未来 5 / 10 / 20 个交易日的胜率、平均收益、中位收益与最大回撤中位数。
+- 支持全样本、仅大盘顺风（中证全指 > EMA20）、仅大盘逆风（中证全指 <= EMA20）三档条件胜率拆解；
+- 除胜率、平均收益、中位收益与最大回撤中位数外，补充盈亏比（平均盈利 / 平均亏损）。
 """
 import numpy as np
 import pandas as pd
@@ -36,7 +36,6 @@ def _bull_div_arr(lows, difs, rsis, idx, lookback=35):
 
 
 def evaluate_signals_at_day(df_d, i, weekly_bull_at_date=True):
-    """兼容单日调用接口（用于最新交易日判定）"""
     if i < 65 or i >= len(df_d):
         return []
     cols = _extract_arrays(df_d)
@@ -130,7 +129,7 @@ def _eval_at_arrays(a, i, weekly_bull):
     return sigs
 
 
-def compute_backtest_for_sector(df_d, df_w, lookback_days=500, cooldown_days=10, horizons=(5, 10, 20)):
+def compute_backtest_for_sector(df_d, df_w, market_df_d=None, lookback_days=500, cooldown_days=10, horizons=(5, 10, 20)):
     if df_d.empty or len(df_d) < 100:
         return {}, []
 
@@ -140,6 +139,14 @@ def compute_backtest_for_sector(df_d, df_w, lookback_days=500, cooldown_days=10,
         w_bull_arr = w_aligned.to_numpy(dtype=bool)
     else:
         w_bull_arr = np.ones(len(df_d), dtype=bool)
+
+    # 对齐大盘（中证全指）当日是否顺风（收盘 > EMA20）
+    if market_df_d is not None and not market_df_d.empty and "ema20" in market_df_d.columns:
+        m_series = (market_df_d["close"] > market_df_d["ema20"]).astype(bool)
+        m_aligned = pd.Series(m_series.values, index=market_df_d["date"]).reindex(df_d["date"], method="ffill").fillna(True)
+        mkt_bull_arr = m_aligned.to_numpy(dtype=bool)
+    else:
+        mkt_bull_arr = np.ones(len(df_d), dtype=bool)
 
     arrs = _extract_arrays(df_d)
     closes = arrs["c"]
@@ -162,7 +169,11 @@ def compute_backtest_for_sector(df_d, df_w, lookback_days=500, cooldown_days=10,
                 recent_markers.append({"date": str(dates[i]), "signal": sig, "price": round(float(closes[i]), 2)})
             if i + max_h < len(df_d):
                 entry = closes[i]
-                ev = {"signal": sig, "date": str(dates[i])}
+                ev = {
+                    "signal": sig,
+                    "date": str(dates[i]),
+                    "mkt_bull": bool(mkt_bull_arr[i]),
+                }
                 for h in horizons:
                     ret = (closes[i + h] / entry - 1.0) * 100.0
                     min_low = float(np.nanmin(lows[i + 1 : i + h + 1]))
@@ -171,7 +182,15 @@ def compute_backtest_for_sector(df_d, df_w, lookback_days=500, cooldown_days=10,
                     ev[f"mdd_{h}"] = float(mdd)
                 raw_events.append(ev)
 
-    return {"by_signal": _summarize_events(raw_events, horizons), "markers": recent_markers}, raw_events
+    return {
+        "by_signal": _summarize_events(raw_events, horizons),
+        "by_regime": {
+            "all": _summarize_events(raw_events, horizons),
+            "tailwind": _summarize_events([e for e in raw_events if e["mkt_bull"]], horizons),
+            "headwind": _summarize_events([e for e in raw_events if not e["mkt_bull"]], horizons),
+        },
+        "markers": recent_markers,
+    }, raw_events
 
 
 def _summarize_events(events, horizons=(5, 10, 20)):
@@ -187,19 +206,34 @@ def _summarize_events(events, horizons=(5, 10, 20)):
                     "avg_ret": None,
                     "median_ret": None,
                     "median_mdd": None,
+                    "pl_ratio": None,
                 }
             else:
                 rets = np.array([e[f"ret_{h}"] for e in sub], dtype=float)
                 mdds = np.array([e[f"mdd_{h}"] for e in sub], dtype=float)
+                wins = rets[rets > 0]
+                losses = rets[rets < 0]
+                pl_ratio = None
+                if len(wins) > 0 and len(losses) > 0:
+                    avg_w = float(np.mean(wins))
+                    avg_l = abs(float(np.mean(losses)))
+                    if avg_l > 1e-6:
+                        pl_ratio = round(avg_w / avg_l, 2)
                 item["horizons"][str(h)] = {
                     "win_rate": round(float(np.mean(rets > 0) * 100.0), 1),
                     "avg_ret": round(float(np.mean(rets)), 2),
                     "median_ret": round(float(np.median(rets)), 2),
                     "median_mdd": round(float(np.median(mdds)), 2),
+                    "pl_ratio": pl_ratio,
                 }
         out[sig] = item
     return out
 
 
 def summarize_market_backtest(all_events, horizons=(5, 10, 20)):
-    return _summarize_events(all_events, horizons)
+    """汇总全部 31 行业近 2 年同信号在 全部 / 顺风 / 逆风 下的大样本统计基准"""
+    return {
+        "all": _summarize_events(all_events, horizons),
+        "tailwind": _summarize_events([e for e in all_events if e.get("mkt_bull")], horizons),
+        "headwind": _summarize_events([e for e in all_events if not e.get("mkt_bull")], horizons),
+    }

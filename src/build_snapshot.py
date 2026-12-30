@@ -1,10 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-主构建脚本：串联 数据拉取 -> 指标计算 -> 近2年历史胜率统计 -> 五步风控信号引擎 -> 输出静态JSON
-生成：
-- web/data/overview.json        （首页轻量数据，秒开）
-- web/data/sectors/{code}.json  （31个单行业深度详情按需加载）
-- data/fetch_log.json           （采集健康检查日志）
+主构建脚本（v2.0）：串联 数据拉取 -> 指标计算 -> 条件胜率回测 -> 五步风控信号 -> 6大风格主线与3句话盘后简报
 """
 import datetime
 import os
@@ -26,7 +22,6 @@ SECTORS_DIR = os.path.join(WEB_DATA_DIR, "sectors")
 
 
 def merge_sw_current_if_newer(recs, cur_item, bench_latest_date, sector_amt_yi=None):
-    """若申万官网 history 尚未归档当日收盘，但 current 已有更新且与大盘最新日对齐，则补齐最新一根K线"""
     if not recs or not cur_item:
         return recs
     last_hist = recs[-1]
@@ -34,10 +29,8 @@ def merge_sw_current_if_newer(recs, cur_item, bench_latest_date, sector_amt_yi=N
     prev_new = cur_item.get("prev_close")
     if not c_new or not prev_new or not bench_latest_date:
         return recs
-    # 判断 current 是否比 history 多出一天：current 的昨收接近 history 最后一天收盘，且大盘最新日期晚于 history
     if bench_latest_date > last_hist["date"] and abs(prev_new - last_hist["close"]) / max(last_hist["close"], 1.0) < 0.005:
         pct = round((c_new / prev_new - 1.0) * 100.0, 2)
-        # 优先采用当日全成分股快照精准聚合的行业成交额(亿元)；其次用申万current的l5(百万元)/100
         l5_yi = (cur_item.get("volume_raw") or 0.0) / 100.0
         amt = sector_amt_yi if (sector_amt_yi and sector_amt_yi > 0) else (l5_yi if l5_yi > 0 else last_hist.get("amount", 0.0))
         new_bar = {
@@ -55,14 +48,16 @@ def merge_sw_current_if_newer(recs, cur_item, bench_latest_date, sector_amt_yi=N
 
 
 def compute_cross_sector_rps(sw_dfs):
-    """横向计算 31 个申万一级行业的 20 日 / 60 日 RPS 百分位排名（0~100）"""
-    ret20, ret60 = {}, {}
+    """横向计算 31 个申万一级行业的 20日/60日 及 5日前20日 RPS 排名"""
+    ret20, ret60, ret20_prev5 = {}, {}, {}
     for code, pair in sw_dfs.items():
         d = pair["d"]
         if len(d) >= 21:
             ret20[code] = float(d["close"].iloc[-1] / d["close"].iloc[-21] - 1.0)
         if len(d) >= 61:
             ret60[code] = float(d["close"].iloc[-1] / d["close"].iloc[-61] - 1.0)
+        if len(d) >= 26:
+            ret20_prev5[code] = float(d["close"].iloc[-6] / d["close"].iloc[-26] - 1.0)
 
     def _to_rps(d_map):
         if not d_map:
@@ -72,7 +67,76 @@ def compute_cross_sector_rps(sw_dfs):
 
     r20 = _to_rps(ret20)
     r60 = _to_rps(ret60)
-    return {code: {"rps20": r20.get(code, 50.0), "rps60": r60.get(code, 50.0)} for code in sw_dfs}
+    r20_p5 = _to_rps(ret20_prev5)
+    return {
+        code: {
+            "rps20": r20.get(code, 50.0),
+            "rps60": r60.get(code, 50.0),
+            "rps20_prev5": r20_p5.get(code, 50.0),
+        }
+        for code in sw_dfs
+    }
+
+
+def build_style_groups(summaries):
+    """将 31 个申万一级行业聚合为 6 大买方风格主线（消费含医药或独立列示，按核心风格展示）"""
+    order = ["科技成长", "红利防御", "周期", "消费", "金融地产", "制造", "医药"]
+    groups = []
+    for g in order:
+        sub = [s for s in summaries if s.get("group") == g]
+        if not sub:
+            continue
+        avg_pct = round(float(np.mean([x["pct_chg"] for x in sub if x["pct_chg"] is not None])), 2)
+        avg_score = round(float(np.mean([x["total_score"] for x in sub])), 1)
+        avg_delta = round(float(np.mean([x["score_delta_5d"] for x in sub])), 1)
+        crowd_vals = [x["crowding_pctile_5y"] for x in sub if x.get("crowding_pctile_5y") is not None]
+        avg_crowd = round(float(np.mean(crowd_vals)), 0) if crowd_vals else None
+        amt_share = round(float(sum(x["amount_share_pct"] or 0 for x in sub)), 1)
+        leader = max(sub, key=lambda x: (x["total_score"], x["pct_chg"] or -99))
+        groups.append({
+            "group": g,
+            "count": len(sub),
+            "avg_pct": avg_pct,
+            "avg_score": avg_score,
+            "avg_delta_5d": avg_delta,
+            "avg_crowding_pctile": avg_crowd,
+            "amount_share_pct": amt_share,
+            "leader_name": leader["name"],
+            "leader_code": leader["code"],
+            "leader_score": leader["total_score"],
+        })
+    groups.sort(key=lambda x: x["avg_score"], reverse=True)
+    return groups
+
+
+def build_daily_brief(trade_date, market_env, style_groups, summaries, radar):
+    """生成可直接一键复制的 3 句话专业盘后策略简报"""
+    b = market_env["breadth"]
+    pos_pct = int(round(market_env["position_factor"] * 100))
+    line1 = (
+        f"【环境与仓位】{trade_date} 大盘处于「{market_env['regime']}」（温度 {market_env['temperature_score']} 分），"
+        f"全市场剔除 ST 后上涨占比 {b['up_ratio_pct']}%，两市成交 {int(b['total_amount_yi'])} 亿（较20日均额 {b['amount_vs_ma20']}x）；"
+        f"建议单行业仓位系数控制在 {pos_pct}% 以内。"
+    )
+
+    top_styles = "、".join(f"{g['group']}(均分{g['avg_score']})" for g in style_groups[:2])
+    rising_delta = sorted(summaries, key=lambda x: x["score_delta_5d"], reverse=True)[:3]
+    delta_txt = "、".join(f"{x['name']}({x['score_delta_5d']:+d})" for x in rising_delta if x["score_delta_5d"] > 0) or "暂无显著跃升板块"
+    line2 = f"【主线与边际】当前占优风格：{top_styles}；近5日技术面边际改善最快：{delta_txt}。"
+
+    buys = radar["buy_signals"]
+    buy_txt = "、".join(f"{x['name']}({x['primary_etf']['name']})" for x in buys[:3]) if buys else "暂无达标右侧买点，保持耐心观望"
+    hot_crowd = [x["name"] for x in summaries if (x.get("crowding_pctile_5y") or 0) >= 90]
+    risk_txt = f"交易拥挤过热警示：{'、'.join(hot_crowd[:4])}" if hot_crowd else (
+        f"排雷/高位警示：{'、'.join(x['name'] for x in radar['risk_alerts'][:3])}" if radar["risk_alerts"] else "暂无极端拥挤或集中雷区"
+    )
+    line3 = f"【行动与避坑】今日右侧信号：{buy_txt}；缩量蓄势 {len(radar['squeeze_watch'])} 个，底部观察 {len(radar['bottom_watch'])} 个；{risk_txt}。"
+
+    return {
+        "trade_date": trade_date,
+        "lines": [line1, line2, line3],
+        "copy_text": f"【申万行业盘后复盘简报 · {trade_date}】\n1. {line1}\n2. {line2}\n3. {line3}\n（注：基于量化技术面与排雷规则自动生成，仅供投研参考）",
+    }
 
 
 def build_all(force_constituents=False):
@@ -83,7 +147,7 @@ def build_all(force_constituents=False):
     ind_params = params.get("indicator_params", {})
     bt_params = params.get("backtest_params", {})
 
-    print("[计算 1/3] 计算大盘基准与 31 个申万一级行业周/日线全套技术指标...")
+    print("[计算 1/3] 计算大盘基准与 31 个申万一级行业周/日线全套技术指标...", flush=True)
     bench_dfs = {}
     for sym in ("sh000300", "sh000985", "sh000001"):
         d = compute_core_indicators(records_to_df(raw["benchmarks"].get(sym, [])), ind_params)
@@ -96,7 +160,6 @@ def build_all(force_constituents=False):
         else datetime.date.today().strftime("%Y-%m-%d")
     )
 
-    # 预先由全市场快照汇总各行业当日真实成交额（亿元），用于校准最新一根K线成交额口径
     sector_today_amt = {}
     quotes = raw["quotes"]
     for ind in raw["industries"]:
@@ -126,21 +189,22 @@ def build_all(force_constituents=False):
     rps_map = compute_cross_sector_rps(sw_dfs)
     market_env = analyze_market_environment(raw, bench_dfs, sw_dfs, params)
 
-    print("[计算 2/3] 执行近 2 年（500交易日）31 行业标准化信号轻量胜率统计...")
+    print("[计算 2/3] 执行近 2 年（500交易日）大盘顺/逆风条件胜率统计...", flush=True)
     bt_by_sector = {}
     all_bt_events = []
     lb = bt_params.get("lookback_days", 500)
     cd = bt_params.get("cooldown_days", 10)
     horizons = tuple(bt_params.get("horizons", [5, 10, 20]))
+    zzqz_d = bench_dfs["sh000985"]["d"]
     for ind in raw["industries"]:
         code = ind["code"]
         pair = sw_dfs[code]
-        bt_res, evs = compute_backtest_for_sector(pair["d"], pair["w"], lb, cd, horizons)
+        bt_res, evs = compute_backtest_for_sector(pair["d"], pair["w"], zzqz_d, lb, cd, horizons)
         bt_by_sector[code] = bt_res
         all_bt_events.extend(evs)
     market_bt = summarize_market_backtest(all_bt_events, horizons)
 
-    print("[计算 3/3] 生成五步风控体检、RRG轮动轨迹、信号雷达与前端快照JSON...")
+    print("[计算 3/3] 生成五步风控体检、双基准RRG、6大风格主线与3句话盘后简报...", flush=True)
     summaries = []
     for ind in raw["industries"]:
         code = ind["code"]
@@ -151,7 +215,8 @@ def build_all(force_constituents=False):
             ind=ind,
             df_d=pair["d"],
             df_w=pair["w"],
-            bench_df_d=bench_dfs["sh000300"]["d"],
+            hs300_df_d=bench_dfs["sh000300"]["d"],
+            zzqz_df_d=zzqz_d,
             rps_map=rps_map,
             market_env=market_env,
             raw=raw,
@@ -162,19 +227,24 @@ def build_all(force_constituents=False):
         summaries.append(summary)
         save_json(os.path.join(SECTORS_DIR, f"{code}.json"), detail)
 
-    # 按综合评分降序排列
     summaries.sort(key=lambda x: (x["total_score"], x["pct_chg"] or -99), reverse=True)
 
-    # 构建每日信号雷达分组
     radar = {
         "buy_signals": [s for s in summaries if any(sig in s["signals"] for sig in ("主升回踩买点", "放量突破买点", "缩量变盘突破"))],
         "squeeze_watch": [s for s in summaries if "缩量变盘蓄势" in s["signals"]],
         "bottom_watch": [s for s in summaries if any(sig in s["signals"] for sig in ("底部背离预警", "超跌均值回归"))],
-        "risk_alerts": [s for s in summaries if "高位钝化/背离警示" in s["signals"] or s["fund_status"] == "fail"],
+        "risk_alerts": [
+            s for s in summaries
+            if "高位钝化/背离警示" in s["signals"]
+            or s["fund_status"] == "fail"
+            or (s.get("crowding_pctile_5y") or 0) >= 90.0
+        ],
     }
 
-    # 若今日某买点分组为空，附带近2日刚触发信号或高分共振候选提示
+    style_groups = build_style_groups(summaries)
     latest_trade_date = max((s["date"] for s in summaries), default=bench_latest_date)
+    daily_brief = build_daily_brief(latest_trade_date, market_env, style_groups, summaries, radar)
+
     total_elapsed = round(time.time() - t_start, 2)
     raw["health"]["total_elapsed_sec"] = total_elapsed
     raw["health"]["latest_trade_date"] = latest_trade_date
@@ -183,7 +253,7 @@ def build_all(force_constituents=False):
     overview = {
         "meta": {
             "title": "A股申万一级行业技术分析与ETF择时看板",
-            "version": params.get("version", "1.0.0"),
+            "version": "2.0.0",
             "trade_date": latest_trade_date,
             "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_sec": total_elapsed,
@@ -192,7 +262,9 @@ def build_all(force_constituents=False):
             "degraded_items": raw["health"]["degraded_items"][:8],
         },
         "risk_defaults": params.get("risk_defaults", {}),
+        "daily_brief": daily_brief,
         "market_env": market_env,
+        "style_groups": style_groups,
         "market_backtest": market_bt,
         "radar": {
             k: [
@@ -201,11 +273,13 @@ def build_all(force_constituents=False):
                     "name": x["name"],
                     "regime": x["regime"],
                     "total_score": x["total_score"],
+                    "score_delta_5d": x["score_delta_5d"],
                     "pct_chg": x["pct_chg"],
                     "signals": x["signals"],
                     "warnings": x["warnings"],
                     "rr_ratio": x["rr_ratio"],
                     "stop_loss_pct": x["stop_loss_pct"],
+                    "crowding_pctile_5y": x["crowding_pctile_5y"],
                     "checklist_pass": x["checklist_pass"],
                     "primary_etf": x["primary_etf"],
                 }
@@ -219,8 +293,9 @@ def build_all(force_constituents=False):
     save_json(os.path.join(WEB_DATA_DIR, "overview.json"), overview)
     save_json(os.path.join(DATA_DIR, "fetch_log.json"), raw["health"])
     print(
-        f"全部构建成功！交易日 {latest_trade_date}，共输出 {len(summaries)} 个申万一级行业，"
-        f"全流程耗时 {total_elapsed} 秒。"
+        f"全部构建成功（v2.0）！交易日 {latest_trade_date}，共输出 {len(summaries)} 个申万一级行业，"
+        f"全流程耗时 {total_elapsed} 秒。",
+        flush=True,
     )
     return overview
 

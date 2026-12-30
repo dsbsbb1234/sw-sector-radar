@@ -297,18 +297,24 @@ def compute_rrg_series(sector_df, bench_df, tail_weeks=6):
     latest_r = tail[-1]["rs_ratio"] if tail else 100.0
     latest_m = tail[-1]["rs_momentum"] if tail else 100.0
 
-    if latest_r >= 100.0 and latest_m >= 100.0:
-        quad = "领先"
-    elif latest_r >= 100.0 and latest_m < 100.0:
-        quad = "走弱"
-    elif latest_r < 100.0 and latest_m >= 100.0:
-        quad = "改善"
-    else:
-        quad = "滞后"
+    def _to_quad(r_val, m_val):
+        if r_val >= 100.0 and m_val >= 100.0:
+            return "领先"
+        if r_val >= 100.0 and m_val < 100.0:
+            return "走弱"
+        if r_val < 100.0 and m_val >= 100.0:
+            return "改善"
+        return "滞后"
+
+    quad = _to_quad(latest_r, latest_m)
+    prev_quad = _to_quad(tail[-2]["rs_ratio"], tail[-2]["rs_momentum"]) if len(tail) >= 2 else quad
+    quad_shift = f"{prev_quad}→{quad}" if prev_quad != quad else ""
 
     return {
         "rs_ratio": latest_r,
         "rs_momentum": latest_m,
         "quadrant": quad,
+        "prev_quadrant": prev_quad,
+        "quad_shift": quad_shift,
         "tail": tail,
     }
