@@ -1743,8 +1743,190 @@
       }
     }
 
+    // 2~4 秒极速边缘实时快照融合（支持腾讯云 EdgeOne Pages / Cloudflare Pages / 本地 server.py，免 Token 免翻墙）
+    function applyLiveSnapshot(live) {
+      const ov = state.overview;
+      if (!ov || !live || !live.ok) return;
+
+      if (live.trade_date) ov.meta.trade_date = live.trade_date;
+      ov.meta.generated_at = live.updated_at || ov.meta.generated_at;
+      ov.meta.elapsed_sec = Number(((live.elapsed_ms || 0) / 1000).toFixed(2));
+      ov.meta.is_live_mode = true;
+
+      // 1. 刷新大盘三大基准指数
+      const idxMap = { "000300": "sh000300", "000985": "sh000985", "000001": "sh000001" };
+      (ov.market_env?.indices || []).forEach((idx) => {
+        const q = live.indices?.[idxMap[idx.code]];
+        if (q && q.price > 0) {
+          idx.close = Number(q.price.toFixed(2));
+          idx.pct_chg = Number((q.pct_chg ?? idx.pct_chg).toFixed(2));
+          if (q.date) idx.date = q.date;
+        }
+      });
+
+      // 2. 刷新全市场实时广度（核心权重口径）与实时成交额
+      const mb = live.market_breadth_core;
+      if (mb && mb.sample_size > 100 && ov.market_env?.breadth) {
+        const b = ov.market_env.breadth;
+        b.up_ratio_pct = mb.up_ratio_pct;
+        b.up_count = Math.round((b.valid_stocks || mb.sample_size) * (mb.up_ratio_pct / 100));
+        b.down_count = Math.max(0, (b.valid_stocks || mb.sample_size) - b.up_count);
+        if (mb.sw_total_amount_yi && mb.sw_total_amount_yi > 500) {
+          b.total_amount_yi = mb.sw_total_amount_yi;
+        }
+      }
+
+      // 3. 刷新 31 行业实时行情、涨跌、盈亏比、代表 ETF 现价及权重广度
+      const swCur = live.sw_current || {};
+      const sbMap = live.sector_breadth || {};
+      const etfQuotes = live.etfs || {};
+
+      (ov.sectors || []).forEach((s) => {
+        // 首次记录原始前收盘基线，方便边缘权重合成模式精确反推实时点位
+        if (!s._base_prev_close && s.close > 0) {
+          s._base_prev_close = s.pct_chg !== null && s.pct_chg !== undefined ? s.close / (1 + s.pct_chg / 100) : s.close;
+        }
+        const cur = swCur[s.code];
+        if (cur && (cur.close > 0 || cur.pct_chg !== null)) {
+          if (cur.close > 0) {
+            s.close = Number(cur.close.toFixed(2));
+            if (cur.pct_chg !== null && cur.pct_chg !== undefined) s.pct_chg = cur.pct_chg;
+          } else if (cur.pct_chg !== null && s._base_prev_close) {
+            s.pct_chg = cur.pct_chg;
+            s.close = Number((s._base_prev_close * (1 + cur.pct_chg / 100)).toFixed(2));
+          }
+          if (live.trade_date) s.date = live.trade_date;
+          if (s.ref_stop && s.ref_stop < s.close) {
+            s.stop_loss_pct = Number(((1 - s.ref_stop / s.close) * 100).toFixed(2));
+          }
+          if (s.resistance && s.resistance > s.close && s.stop_loss_pct > 0) {
+            s.upside_pct = Number(((s.resistance / s.close - 1) * 100).toFixed(2));
+            s.rr_ratio = Number((s.upside_pct / s.stop_loss_pct).toFixed(2));
+            s.rr_grade = s.rr_ratio >= 3 ? "优质(≥3:1)" : s.rr_ratio >= 2 ? "达标(≥2:1)" : "不足(<2:1)";
+          }
+        }
+        const sb = sbMap[s.code];
+        if (sb && sb.up_ratio_pct !== null && sb.up_ratio_pct !== undefined) {
+          s.up_ratio_pct = sb.up_ratio_pct;
+          s.big_up_count = sb.big_up_count;
+          s.limit_up_count = sb.limit_up_count;
+        }
+        if (s.primary_etf?.code) {
+          const sym = (s.primary_etf.code.startsWith("5") ? "sh" : "sz") + s.primary_etf.code;
+          const eq = etfQuotes[sym];
+          if (eq && eq.price > 0) {
+            s.primary_etf.pct_chg = Number((eq.pct_chg ?? 0).toFixed(2));
+          }
+        }
+      });
+
+      // 4. 刷新 7 大风格主线实时均值涨幅
+      (ov.style_groups || []).forEach((g) => {
+        const sub = (ov.sectors || []).filter((s) => s.group === g.group && s.pct_chg !== null);
+        if (sub.length) {
+          g.avg_pct = Number((sub.reduce((acc, x) => acc + x.pct_chg, 0) / sub.length).toFixed(2));
+        }
+      });
+
+      // 5. 同步刷新信号雷达中的当日涨跌幅
+      const byCode = Object.fromEntries((ov.sectors || []).map((s) => [s.code, s]));
+      Object.values(ov.radar || {}).forEach((arr) => {
+        (arr || []).forEach((item) => {
+          const fresh = byCode[item.code];
+          if (fresh) {
+            item.pct_chg = fresh.pct_chg;
+            item.rr_ratio = fresh.rr_ratio;
+            item.stop_loss_pct = fresh.stop_loss_pct;
+          }
+        });
+      });
+
+      // 6. 同步刷新已缓存/已打开的行业详情（含最新K线柱、ETF现价与领涨股Top5）
+      Object.entries(state.sectorCache).forEach(([code, det]) => {
+        const fresh = byCode[code];
+        const cur = swCur[code];
+        const sb = sbMap[code];
+        if (fresh) Object.assign(det.summary, fresh);
+        if (cur && cur.close > 0 && det.daily_kline?.length) {
+          det.risk_panel.close = fresh.close;
+          det.risk_panel.stop_loss_pct = fresh.stop_loss_pct;
+          det.risk_panel.upside_pct = fresh.upside_pct;
+          det.risk_panel.rr_ratio = fresh.rr_ratio;
+          det.risk_panel.rr_grade = fresh.rr_grade;
+          const lastBar = det.daily_kline[det.daily_kline.length - 1];
+          const dt = live.trade_date || lastBar.d;
+          if (dt === lastBar.d) {
+            lastBar.o = cur.open || lastBar.o;
+            lastBar.h = cur.high || Math.max(lastBar.h, cur.close);
+            lastBar.l = cur.low || Math.min(lastBar.l, cur.close);
+            lastBar.c = cur.close;
+            lastBar.p = cur.pct_chg ?? lastBar.p;
+            if (cur.amount_yi) lastBar.v = cur.amount_yi;
+          } else if (dt > lastBar.d) {
+            det.daily_kline.push({
+              ...lastBar,
+              d: dt,
+              o: cur.open || cur.close,
+              h: cur.high || cur.close,
+              l: cur.low || cur.close,
+              c: cur.close,
+              p: cur.pct_chg ?? 0,
+              v: cur.amount_yi || lastBar.v,
+            });
+          }
+        }
+        if (sb && det.breadth) {
+          det.breadth.up_ratio_pct = sb.up_ratio_pct;
+          det.breadth.big_up_count = sb.big_up_count;
+          det.breadth.limit_up_count = sb.limit_up_count;
+          if (sb.top_gainers?.length) det.breadth.top_gainers = sb.top_gainers;
+        }
+        (det.etfs?.items || []).forEach((e) => {
+          const eq = etfQuotes[e.symbol];
+          if (eq && eq.price > 0) {
+            e.price = Number(eq.price.toFixed(3));
+            e.pct_chg = Number((eq.pct_chg ?? e.pct_chg).toFixed(2));
+            if (eq.amount_wan > 0) e.today_amount_wan = Number(eq.amount_wan.toFixed(1));
+          }
+        });
+      });
+
+      renderAll();
+      if (state.currentDetail && !$("detail-overlay").classList.contains("hidden")) {
+        renderDetail(state.currentDetail);
+      }
+      const h = $("meta-health");
+      h.textContent = `⚡实时 · ${ov.meta.elapsed_sec}s`;
+      h.className = "meta-pill status-ok";
+    }
+
     $("btn-refresh-data").addEventListener("click", async () => {
       const btn = $("btn-refresh-data");
+      btn.disabled = true;
+      btn.textContent = "秒刷中...";
+
+      // 优先尝试同域 2~4 秒极速边缘/本地实时接口 /api/live（国内直连、免翻墙、免 Token！）
+      try {
+        const liveResp = await fetch("./api/live?t=" + Date.now(), { cache: "no-store" });
+        const ctype = liveResp.headers.get("content-type") || "";
+        if (liveResp.ok && ctype.includes("application/json")) {
+          const live = await liveResp.json();
+          if (live && live.ok) {
+            applyLiveSnapshot(live);
+            const sec = ((live.elapsed_ms || 0) / 1000).toFixed(1);
+            showToast(`⚡ 实时行情已刷新（耗时 ${sec}s）· ${live.updated_at}（31行业/49ETF/核心权重广度）`, 4500);
+            btn.disabled = false;
+            btn.textContent = "↻ 立即更新";
+            return;
+          }
+        }
+      } catch (_) {
+        // 非 EdgeOne/本地环境（如纯静态 GitHub Pages）时优雅回退至原有云端 Actions 模式
+      }
+
+      btn.disabled = false;
+      btn.textContent = "↻ 立即更新";
+
       const host = window.location.hostname || "";
       const isLocal = host === "127.0.0.1" || host === "localhost" || host === "";
       if (!isLocal) {
@@ -1762,8 +1944,8 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "更新中(约25秒)...";
-      showToast("正在本地拉取最新申万行业、ETF与全市场快照...", 12000);
+      btn.textContent = "全量更新中...";
+      showToast("正在本地拉取完整申万行业、ETF与全市场快照...", 12000);
       try {
         const res = await fetch("/api/refresh", { method: "POST" });
         if (!res.ok) throw new Error("本地更新接口不可用，请双击运行「立即更新数据.bat」");
