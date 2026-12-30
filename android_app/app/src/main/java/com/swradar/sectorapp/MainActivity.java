@@ -13,8 +13,8 @@ import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
-import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -22,16 +22,18 @@ import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends AppCompatActivity {
 
     private WebView webView;
     private SwipeRefreshLayout swipeRefresh;
     private ProgressBar progressBar;
+    private WebViewAssetLoader assetLoader;
     private long lastBackPressTs = 0L;
-    private boolean loadErrorShown = false;
 
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
     @Override
@@ -43,17 +45,19 @@ public class MainActivity extends AppCompatActivity {
         swipeRefresh = findViewById(R.id.swipe_refresh);
         progressBar = findViewById(R.id.progress_bar);
 
+        // 将本地打包进 APK 的 assets/ 映射为标准 HTTPS 源，0.1 秒瞬开、永不 401、完全免翻墙
+        assetLoader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
+
         swipeRefresh.setColorSchemeColors(0xFF1D4ED8, 0xFF0F2942);
+        // 下拉直接触发 0.4 秒国内直连实时行情刷新
         swipeRefresh.setOnRefreshListener(() -> {
-            loadErrorShown = false;
-            String current = webView.getUrl();
-            if (current == null || current.startsWith("data:") || current.startsWith("about:")) {
-                webView.loadUrl(BuildConfig.DASHBOARD_URL);
-            } else {
-                webView.reload();
-            }
+            webView.evaluateJavascript(
+                    "(function(){var b=document.getElementById('btn-refresh-data');if(b&&!b.disabled){b.click();return true;}return false;})()",
+                    v -> webView.postDelayed(() -> swipeRefresh.setRefreshing(false), 900)
+            );
         });
-        // 仅在网页滚动至最顶部时启用下拉刷新，避免与抽屉或表格滚动冲突
         swipeRefresh.setOnChildScrollUpCallback((parent, child) -> webView.getScrollY() > 0);
 
         WebSettings settings = webView.getSettings();
@@ -73,10 +77,19 @@ public class MainActivity extends AppCompatActivity {
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
 
-        // 暴露原生剪贴板桥与重连方法给前端网页
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
 
         webView.setWebViewClient(new WebViewClient() {
+            @Nullable
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                if (uri != null && "appassets.androidplatform.net".equals(uri.getHost())) {
+                    return assetLoader.shouldInterceptRequest(uri);
+                }
+                return super.shouldInterceptRequest(view, request);
+            }
+
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
@@ -94,24 +107,11 @@ public class MainActivity extends AppCompatActivity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (uri == null) return false;
-                String url = uri.toString();
-                // 看板本站页面在 App 内加载；GitHub 设置/Actions 等外链自动拉起系统浏览器
-                if (url.startsWith(BuildConfig.DASHBOARD_URL)) {
+                if ("appassets.androidplatform.net".equals(uri.getHost())) {
                     return false;
                 }
-                openExternal(url);
+                openExternal(uri.toString());
                 return true;
-            }
-
-            @Override
-            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                super.onReceivedError(view, request, error);
-                if (request.isForMainFrame() && !loadErrorShown) {
-                    loadErrorShown = true;
-                    swipeRefresh.setRefreshing(false);
-                    progressBar.setVisibility(View.GONE);
-                    showOfflinePage();
-                }
             }
         });
 
@@ -149,7 +149,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 安卓返回键：优先通知前端关闭抽屉/弹窗 -> 再网页后退 -> 最后双击退出
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -187,19 +186,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void showOfflinePage() {
-        String html = "<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'>"
-                + "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-                + "<style>body{font-family:-apple-system,sans-serif;background:#f3f6fa;color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:92vh;margin:0;padding:24px;box-sizing:border-box}"
-                + ".box{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:28px 22px;max-width:360px;text-align:center;box-shadow:0 4px 16px rgba(15,23,42,.06)}"
-                + "h2{margin:0 0 8px;color:#0f2942;font-size:18px}p{margin:0 0 18px;color:#64748b;font-size:13.5px;line-height:1.6}"
-                + "button{background:#0f2942;color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:14px;font-weight:700}</style></head>"
-                + "<body><div class='box'><h2>暂时无法连接看板服务</h2>"
-                + "<p>请检查手机网络连接（或确认可正常访问 GitHub Pages），也可以下拉刷新重试。</p>"
-                + "<button onclick='window.AndroidBridge.reloadDashboard()'>重新连接</button></div></body></html>";
-        webView.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null);
-    }
-
     public class AndroidBridge {
         @JavascriptInterface
         public boolean copyText(String text) {
@@ -213,14 +199,6 @@ public class MainActivity extends AppCompatActivity {
             } catch (Exception ignored) {
             }
             return false;
-        }
-
-        @JavascriptInterface
-        public void reloadDashboard() {
-            runOnUiThread(() -> {
-                loadErrorShown = false;
-                webView.loadUrl(BuildConfig.DASHBOARD_URL);
-            });
         }
     }
 }

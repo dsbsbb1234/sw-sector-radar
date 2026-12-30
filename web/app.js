@@ -5,6 +5,7 @@
   const STORAGE_KEY = "sw_sector_radar_risk_cfg_v1";
   const STAR_KEY = "sw_sector_radar_stars_v1";
   const GH_TOKEN_KEY = "sw_sector_radar_gh_token_v1";
+  const CACHED_OV_KEY = "sw_sector_radar_cached_overview_v1";
   const REMOTE_DATA_MIRRORS = [
     "https://gcore.jsdelivr.net/gh/dsbsbb1234/sw-sector-radar@main/web/data",
     "https://fastly.jsdelivr.net/gh/dsbsbb1234/sw-sector-radar@main/web/data",
@@ -178,11 +179,18 @@
     try {
       const resp = await fetch("./data/overview.json?t=" + Date.now());
       if (!resp.ok) throw new Error("无法加载 overview.json，请先运行盘后数据更新脚本");
-      const data = await resp.json();
+      let data = await resp.json();
+      // 若手机 App 本地缓存了更新日期的盘后基底，优先展示缓存版（秒开最新）
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHED_OV_KEY) || "null");
+        if (cached?.meta?.generated_at && cached.meta.generated_at > (data?.meta?.generated_at || "")) {
+          data = cached;
+        }
+      } catch (_) {}
       state.overview = data;
       state.riskCfg = loadRiskCfg(data.risk_defaults);
       renderAll();
-      // 后台静默检查国内免翻墙镜像是否有更新的每日盘后基底（适合EdgeOne直接上传静态部署）
+      // 后台静默检查国内免翻墙镜像是否有更新的每日盘后基底
       syncNewerDailySnapshotInBackground();
       if (window.location.hash === "#setup-token") {
         $("btn-open-settings").click();
@@ -219,6 +227,7 @@
           state.activeDataBase = base;
           state.sectorCache = {};
           state.overview = fresh;
+          try { localStorage.setItem(CACHED_OV_KEY, JSON.stringify(fresh)); } catch (_) {}
           renderAll();
           showToast(`已自动同步最新盘后基底：${fresh.meta.trade_date}`, 3000);
         }

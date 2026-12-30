@@ -7,12 +7,6 @@ on:
       - 'android_app/**'
       - '.github/workflows/build_apk.yml'
   workflow_dispatch:
-    inputs:
-      dashboard_url:
-        description: '可选：自定义看板访问网址（留空默认使用 GitHub Pages 地址）'
-        required: false
-        default: 'https://dsbsbb1234.github.io/sw-sector-radar/'
-        type: string
 
 permissions:
   contents: write
@@ -35,11 +29,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 4. 如有自定义URL则写入配置并生成签名证书
+      - name: 4. 打包最新 web/ 静态资源进入 APK 并生成签名证书
         run: |
-          if [ -n "${{ inputs.dashboard_url }}" ]; then
-            sed -i "s|https://dsbsbb1234.github.io/sw-sector-radar/|${{ inputs.dashboard_url }}|g" android_app/app/build.gradle
-          fi
+          rm -rf android_app/app/src/main/assets/web
+          mkdir -p android_app/app/src/main/assets/web
+          cp -r web/* android_app/app/src/main/assets/web/
           keytool -genkey -v \
             -keystore android_app/app/release.keystore \
             -alias swradar \
@@ -47,29 +41,29 @@ jobs:
             -storepass swradar2026 -keypass swradar2026 \
             -dname "CN=SW Sector Radar, OU=Research, O=Personal, L=Shanghai, ST=Shanghai, C=CN"
 
-      - name: 5. 编译并签名 Release APK
+      - name: 5. 编译并签名 Release APK（国内免翻墙极速直连版）
         working-directory: android_app
         run: gradle assembleRelease --no-daemon
 
       - name: 6. 校验并整理成品 APK
         run: |
           mkdir -p dist
-          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-v2.1.0.apk
-          ls -lh dist/sw-sector-radar-v2.1.0.apk
+          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-cn-v2.2.0.apk
+          ls -lh dist/sw-sector-radar-cn-v2.2.0.apk
 
       - name: 7. 上传构建产物 Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sw-sector-radar-apk
-          path: dist/sw-sector-radar-v2.1.0.apk
+          name: sw-sector-radar-cn-apk
+          path: dist/sw-sector-radar-cn-v2.2.0.apk
 
-      - name: 8. 发布到 GitHub Releases（手机可直接点链接下载安装）
+      - name: 8. 发布到 GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="apk-v2.1.0"
+          TAG="apk-v2.2.0"
           gh release delete "$TAG" --yes 2>/dev/null || true
           git push origin ":refs/tags/$TAG" 2>/dev/null || true
-          gh release create "$TAG" dist/sw-sector-radar-v2.1.0.apk \
-            --title "申万行业看板 Android App (v2.1.0)" \
-            --notes "安卓手机原生壳安装包（约 2–4 MB），自动连接最新线上数据，保留「↻ 立即更新」0 元云端刷新、本地保存风控参数与自选星标、原生剪贴板复制、下拉刷新及返回键关闭抽屉体验。"
+          gh release create "$TAG" dist/sw-sector-radar-cn-v2.2.0.apk \
+            --title "申万行业看板 Android 国内免翻墙极速版 (v2.2.0)" \
+            --notes "内置全部前端界面与离线基底（0.1秒瞬开、无需翻墙、无需服务器与域名备案）；打开时通过国内可直连 CDN 自动热同步每日盘后 500 日回测与估值排雷基底；点击「↻ 立即更新」或下拉刷新 0.4 秒直连腾讯财经实时刷新 31 行业、49 只 ETF 与 768 只权重股，完全免 Token、永久免费！"

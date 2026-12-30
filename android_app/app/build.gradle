@@ -10,9 +10,9 @@ android {
         applicationId "com.swradar.sectorapp"
         minSdk 24
         targetSdk 34
-        versionCode 210
-        versionName "2.1.0"
-        buildConfigField "String", "DASHBOARD_URL", "\"https://dsbsbb1234.github.io/sw-sector-radar/\""
+        versionCode 220
+        versionName "2.2.0"
+        buildConfigField "String", "DASHBOARD_URL", "\"https://appassets.androidplatform.net/assets/web/index.html\""
     }
 
     buildFeatures {
@@ -52,4 +52,5 @@ dependencies {
     implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
 }
