@@ -122,30 +122,30 @@
       </div>
     </section>
 
-    <!-- 模块 3：每日信号雷达 -->
+    <!-- 模块 3：每日综合操作建议雷达（严格互斥） -->
     <section class="card">
       <div class="section-head">
         <div>
-          <span class="step-chip">DAILY RADAR</span>
-          <h2>盘后信号雷达（按策略意图分组）</h2>
+          <span class="step-chip">ACTION RADAR · 严格互斥</span>
+          <h2>每日综合操作建议雷达（每个行业唯一归类，绝不自相矛盾）</h2>
         </div>
-        <div class="head-hint">点击任意行业卡片展开「五步体检 + 日/周/ETF K线 + 500日条件胜率回测」</div>
+        <div class="head-hint">系统已融合五步体检、拥挤度与排雷红线给出唯一结论；点击卡片查看完整行动指令与仓位上限</div>
       </div>
       <div class="radar-grid">
         <div class="radar-col">
-          <div class="radar-col-head tone-buy"><span>今日右侧买点信号</span><span class="count-pill" id="radar-cnt-buy">0</span></div>
+          <div class="radar-col-head tone-buy"><span>🎯 可配 / 谨慎轻仓</span><span class="count-pill" id="radar-cnt-buy">0</span></div>
           <div class="radar-list" id="radar-list-buy"></div>
         </div>
         <div class="radar-col">
-          <div class="radar-col-head tone-squeeze"><span>缩量变盘蓄势（待突破）</span><span class="count-pill" id="radar-cnt-squeeze">0</span></div>
+          <div class="radar-col-head tone-squeeze"><span>👀 自选盯盘 · 待触发</span><span class="count-pill" id="radar-cnt-squeeze">0</span></div>
           <div class="radar-list" id="radar-list-squeeze"></div>
         </div>
         <div class="radar-col">
-          <div class="radar-col-head tone-bottom"><span>底部背离 / 超跌观察</span><span class="count-pill" id="radar-cnt-bottom">0</span></div>
+          <div class="radar-col-head tone-bottom"><span>🧭 左侧观察 · 严控仓位</span><span class="count-pill" id="radar-cnt-bottom">0</span></div>
           <div class="radar-list" id="radar-list-bottom"></div>
         </div>
         <div class="radar-col">
-          <div class="radar-col-head tone-risk"><span>拥挤过热 / 高位 / 排雷警示</span><span class="count-pill" id="radar-cnt-risk">0</span></div>
+          <div class="radar-col-head tone-risk"><span>🛑 回避 / 防追高止盈</span><span class="count-pill" id="radar-cnt-risk">0</span></div>
           <div class="radar-list" id="radar-list-risk"></div>
         </div>
       </div>
@@ -215,7 +215,9 @@
         <select id="filter-special" class="select-ctrl">
           <option value="all">快捷筛选：全部</option>
           <option value="starred">★ 仅看我的关注/持仓</option>
-          <option value="has_buy">今日有买点/蓄势信号</option>
+          <option value="action_buy">🎯 仅看可配 / 谨慎轻仓建议</option>
+          <option value="watch_only">👀 仅看待触发 / 左侧观察</option>
+          <option value="no_avoid">排除回避 / 防追高止盈</option>
           <option value="rising_delta">近5日边际跃升(Δ≥+8)</option>
           <option value="rr_ok">盈亏比达标(≥2:1)</option>
           <option value="low_crowd">冷门低拥挤(≤25%)</option>
@@ -267,6 +269,7 @@
       </div>
 
       <div class="drawer-body" id="drawer-body">
+        <div id="d-advice-banner" class="advice-banner hidden"></div>
         <div id="d-warnings-row" class="warnings-strip hidden"></div>
         <div class="checklist-section">
           <div class="sub-head">

@@ -925,6 +925,111 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
     checklist = [s1, s2, s3, s4, s5]
     pass_cnt = sum(1 for x in checklist if x["status"] == "pass")
 
+    # 7. 五档互斥综合操作建议决策引擎（统一输出清晰、无自相矛盾的行动指令）
+    primary_etf = etf_info["items"][0] if etf_info["items"] else None
+    etf_label = f"{primary_etf.get('alias', primary_etf['name'])}({primary_etf['code']})" if primary_etf else "行业龙头（无纯正ETF）"
+    has_right_buy = any(sig in active_signals for sig in ("主升回踩买点", "放量突破买点", "缩量变盘突破"))
+    has_squeeze = "缩量变盘蓄势" in active_signals
+    has_bottom_div = "底部背离预警" in active_signals
+    has_oversold = "超跌均值回归" in active_signals
+
+    hard_risks = []
+    if crowding_pctile is not None and crowding_pctile >= 90.0:
+        hard_risks.append(f"交易拥挤过热({crowding_pctile:.0f}%分位)")
+    if high_overbought_warn:
+        hard_risks.append("高位钝化/顶背离")
+    if fundamentals["status"] == "fail":
+        hard_risks.append("基本面排雷警示")
+
+    soft_constraints = []
+    if market_env["regime"] == "逆风预警区":
+        soft_constraints.append(f"大盘逆风(仓位系数×{market_env['position_factor']})")
+    if rr_ratio < min_rr:
+        soft_constraints.append(f"盈亏比不足({rr_ratio:.2f}:1<2:1)")
+    if not w_bull:
+        soft_constraints.append("周线未站稳多头")
+    if fundamentals["status"] == "warn":
+        soft_constraints.append(f"主锚{anchor}或局部需排雷")
+    if etf_info["low_liquidity_warning"] or not etf_info["has_pure_etf"]:
+        soft_constraints.append("对应ETF流动性偏低/缺失")
+
+    ema20_val = round(float(last_d["ema20"]), 2)
+    boll_up_val = round(float(last_d["boll_up"]), 2) if pd.notna(last_d["boll_up"]) else resistance
+
+    if hard_risks:
+        risk_str = "、".join(hard_risks)
+        if fundamentals["status"] == "fail":
+            act_code, act_label, act_tone = "avoid_risk", "排雷回避", "fail"
+            one_liner = f"触发「{risk_str}」，存在明显基本面/估值风险，建议空仓回避；如已持有须核查持仓并收紧止损。"
+            trigger_cond = "待估值回落至合理分位或业绩/质押风险出清后再评估"
+        else:
+            act_code, act_label, act_tone = "avoid_risk", "防追高·止盈", "fail"
+            sig_note = f"（虽有{'/'.join(active_signals[:1])}形态，但风控红线优先）" if has_right_buy else ""
+            one_liner = f"触发「{risk_str}」{sig_note}，短期情绪拥挤易回撤，空仓严禁追高；已有持仓建议以 {ref_stop:.2f} (-{stop_loss_pct:.1f}%) 为移动止盈防守线。"
+            trigger_cond = "等待成交拥挤度回落至 75% 以下且缩量回踩 EMA20 企稳"
+        radar_bucket = "avoid_risk"
+        pos_scale = 0.0
+    elif has_right_buy and not soft_constraints:
+        act_code, act_label, act_tone = "strong_buy", "优先关注·可配", "pass"
+        one_liner = f"触发「{'/'.join([s for s in active_signals if '买点' in s or '突破' in s])}」，五步体检过 {pass_cnt}/5 且盈亏比 {rr_ratio:.2f}:1 达标；可按仓位计算器上限关注 {etf_label}，跌破 {ref_stop:.2f} (-{stop_loss_pct:.1f}%) 严格止损。"
+        trigger_cond = f"右侧买点已触发，当前即可按风控上限分批执行"
+        radar_bucket = "action_buy"
+        pos_scale = 1.0
+    elif has_right_buy:
+        act_code, act_label, act_tone = "cautious_buy", "谨慎轻仓试错", "warn"
+        cons_str = "、".join(soft_constraints[:3])
+        one_liner = f"触发「{'/'.join([s for s in active_signals if '买点' in s or '突破' in s])}」，但受限于【{cons_str}】；建议仅轻仓试错（建议折算上限的 50%）或等待回踩提升盈亏比，跌破 {ref_stop:.2f} (-{stop_loss_pct:.1f}%) 坚决止损。"
+        trigger_cond = f"优先等回踩至 EMA20({ema20_val}) 附近或大盘转强后再加仓"
+        radar_bucket = "action_buy"
+        pos_scale = 0.5
+    elif has_oversold:
+        act_code, act_label, act_tone = "cautious_buy", "左侧超跌试错", "warn"
+        one_liner = f"短期急跌出现「超跌均值回归」拐头信号（逆风市历史均值回归胜率较高），属左侧博弈；仅建议轻仓快进快出，反弹至上方阻力 {resistance:.2f} 附近分批兑现，破前低立即止损。"
+        trigger_cond = "属左侧抢反弹，仓位不超过常规上限 50%，破前低无条件离场"
+        radar_bucket = "left_watch"
+        pos_scale = 0.5
+    elif has_squeeze:
+        act_code, act_label, act_tone = "watch_trigger", "蓄势待突破", "info"
+        one_liner = f"布林带带宽压缩至近半年低位（{bbw_pctile:.0f}%分位），多空蓄势临近变盘；暂不提前重仓，放入自选盯盘，待放量（量比≥1.3）向上突破 {boll_up_val:.2f} 时顺势跟进。"
+        trigger_cond = f"放量阳线站上布林上轨 {boll_up_val:.2f}（且量比 ≥ 1.3）"
+        radar_bucket = "watch_squeeze"
+        pos_scale = 0.0
+    elif has_bottom_div:
+        act_code, act_label, act_tone = "watch_trigger", "底背离待确认", "info"
+        one_liner = f"已出现「底部背离预警」（下跌动能减速），但尚未完成右侧结构反转；切忌盲目接飞刀，放入自选跟踪，待放量阳线站稳 EMA20（{ema20_val:.2f}）后再出手。"
+        trigger_cond = f"收盘放量站上 EMA20（{ema20_val:.2f}）完成右侧确认"
+        radar_bucket = "left_watch"
+        pos_scale = 0.0
+    elif regime == "单边上升" and total_score >= 65:
+        act_code, act_label, act_tone = "watch_trigger", "趋势等回踩", "info"
+        one_liner = f"当前处于上升趋势（四维分 {total_score}），但今日未出理想买点（盈亏比 {rr_ratio:.2f}:1）；忌半路追涨，耐心等待缩量回踩 EMA20（{ema20_val:.2f}）附近企稳后再择机配 {etf_label}。"
+        trigger_cond = f"缩量回踩 EMA20（{ema20_val:.2f}）附近不破并收阳"
+        radar_bucket = "watch_squeeze"
+        pos_scale = 0.0
+    elif regime == "弱势下跌" and total_score <= 40:
+        act_code, act_label, act_tone = "avoid_risk", "空头回避", "fail"
+        one_liner = f"处于弱势下跌空头压制（周/日均线走弱，四维分 {total_score}），下跌趋势不猜底，建议空仓回避，等待筑底背离或重新站上中期均线。"
+        trigger_cond = "至少出现底部背离并重新站上 EMA20 再考虑观察"
+        radar_bucket = "avoid_risk"
+        pos_scale = 0.0
+    else:
+        act_code, act_label, act_tone = "neutral_wait", "中性观望", "neutral"
+        one_liner = f"当前处于「{regime}」（四维分 {total_score}），缺乏明确买点与赔率优势，建议保持观望，避免在无方向震荡中频繁交易。"
+        trigger_cond = f"等待突破前高阻力 {resistance:.2f} 或回落至低估/超卖支撑区"
+        radar_bucket = "none"
+        pos_scale = 0.0
+
+    action_advice = {
+        "code": act_code,
+        "label": act_label,
+        "tone": act_tone,
+        "radar_bucket": radar_bucket,
+        "position_scale": pos_scale,
+        "one_liner": one_liner,
+        "trigger_condition": trigger_cond,
+        "constraints": hard_risks + soft_constraints,
+    }
+
     matrix = {
         "w_trend": {"text": "周多" if w_bull else "周空", "tone": "bull" if w_bull else "bear"},
         "ema_align": {
@@ -950,8 +1055,7 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
         "atr_stop_pct": {"val": stop_loss_pct, "tone": "neutral" if stop_loss_pct <= 6.0 else "warn"},
     }
 
-    primary_etf = etf_info["items"][0] if etf_info["items"] else None
-
+    # primary_etf 已在上方操作建议引擎中解析
     summary = {
         "code": code,
         "name": name,
@@ -963,6 +1067,7 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
         "pct_5d": _r((c / df_d["close"].iloc[-6] - 1.0) * 100.0, 2) if len(df_d) >= 6 else None,
         "pct_20d": _r((c / df_d["close"].iloc[-21] - 1.0) * 100.0, 2) if len(df_d) >= 21 else None,
         "regime": regime,
+        "action": action_advice,
         "total_score": total_score,
         "score_delta_5d": score_delta_5d,
         "dim_scores": {

@@ -166,6 +166,24 @@
     return "tag-bear";
   }
 
+  function actionTagClass(action) {
+    const t = action?.tone || "neutral";
+    if (t === "pass") return "tag-pass";
+    if (t === "warn") return "tag-warn";
+    if (t === "fail") return "tag-fail";
+    if (t === "info") return "tag-info";
+    return "tag-neutral";
+  }
+
+  function actionPriorityRank(action) {
+    const c = action?.code || "neutral_wait";
+    if (c === "strong_buy") return 5;
+    if (c === "cautious_buy") return 4;
+    if (c === "watch_trigger") return 3;
+    if (c === "neutral_wait") return 2;
+    return 1;
+  }
+
   function scoreBarColor(score) {
     if (score >= 70) return "#1d4ed8";
     if (score >= 52) return "#2563eb";
@@ -447,6 +465,7 @@
     const getVal = (r, k) => {
       if (k === "name") return r.name;
       if (k === "etf_pct") return r.primary_etf?.pct_chg ?? -999;
+      if (k === "action_rank") return actionPriorityRank(r.action);
       return r[k] ?? -999999;
     };
     rows.sort((a, b) => {
@@ -460,6 +479,7 @@
     thead.innerHTML = `
       <tr>
         <th data-sort="name">申万一级行业${arrow("name")}</th>
+        <th data-sort="action_rank">综合建议${arrow("action_rank")}</th>
         <th data-sort="close">最新点位${arrow("close")}</th>
         <th data-sort="pct_chg">实时涨跌幅${arrow("pct_chg")}</th>
         <th data-sort="up_ratio_pct">实时上涨占比${arrow("up_ratio_pct")}</th>
@@ -468,7 +488,6 @@
         <th data-sort="upside_pct">距上方阻力${arrow("upside_pct")}</th>
         <th data-sort="rr_ratio">实时盈亏比${arrow("rr_ratio")}</th>
         <th data-sort="etf_pct">主力代表ETF实时表现${arrow("etf_pct")}</th>
-        <th>操作</th>
       </tr>`;
 
     if (!rows.length) {
@@ -479,6 +498,7 @@
           const isStar = state.stars.has(r.code);
           const etf = r.primary_etf || {};
           const rrCls = r.rr_ratio >= 2 ? "text-info" : "muted-text";
+          const act = r.action || { label: "中性观望", tone: "neutral", one_liner: "" };
           return `
             <tr data-code="${r.code}">
               <td>
@@ -490,6 +510,7 @@
                   </div>
                 </div>
               </td>
+              <td><span class="tag-mini ${actionTagClass(act)}" title="${esc(act.one_liner)}">${esc(act.label)}</span></td>
               <td style="font-weight:700">${fmtNum(r.close, 2)}</td>
               <td class="${pctClass(r.pct_chg)}" style="font-weight:800;font-size:14px">${fmtPct(r.pct_chg)}</td>
               <td>${r.up_ratio_pct !== null ? `<strong>${r.up_ratio_pct}%</strong>` : "--"}</td>
@@ -501,7 +522,6 @@
                 <div style="font-weight:600">${esc(etf.name || "无纯正ETF")} ${etf.pct_chg !== null && etf.pct_chg !== undefined ? `<span class="${pctClass(etf.pct_chg)}">${fmtPct(etf.pct_chg)}</span>` : ""}</div>
                 <div class="muted-text">${etf.code ? `${etf.code} · 流动:${etf.liquidity_grade}${etf.corr_60d != null ? ` · ρ=${etf.corr_60d}` : ""}` : "建议关注板块龙头"}</div>
               </td>
-              <td><span class="tag-mini tag-pass">实时K线与仓位 ↗</span></td>
             </tr>`;
         })
         .join("");
@@ -577,10 +597,10 @@
   function renderRadar() {
     const r = state.overview.radar || {};
     const groups = [
-      { key: "buy_signals", listId: "radar-list-buy", cntId: "radar-cnt-buy", empty: "今日暂无触发强右侧买点行业，保持耐心" },
-      { key: "squeeze_watch", listId: "radar-list-squeeze", cntId: "radar-cnt-squeeze", empty: "暂无处于极低波动压缩区间的行业" },
-      { key: "bottom_watch", listId: "radar-list-bottom", cntId: "radar-cnt-bottom", empty: "暂无新触发底部背离或极端超跌行业" },
-      { key: "risk_alerts", listId: "radar-list-risk", cntId: "radar-cnt-risk", empty: "当前无显著拥挤过热、高位钝化或集中雷区" },
+      { key: "action_buy", listId: "radar-list-buy", cntId: "radar-cnt-buy", empty: "今日无达标右侧可配或试错行业，建议耐心管住手" },
+      { key: "watch_squeeze", listId: "radar-list-squeeze", cntId: "radar-cnt-squeeze", empty: "暂无缩量待突破或趋势等回踩的蓄势行业" },
+      { key: "left_watch", listId: "radar-list-bottom", cntId: "radar-cnt-bottom", empty: "暂无新触发底部背离或极端超跌的左侧行业" },
+      { key: "avoid_risk", listId: "radar-list-risk", cntId: "radar-cnt-risk", empty: "当前无显著过热、雷区或强空头回避行业" },
     ];
     groups.forEach((g) => {
       const box = $(g.listId);
@@ -593,17 +613,16 @@
       }
       box.innerHTML = arr
         .map((item) => {
-          const sigs = (item.signals || []).map((s) => `<span class="sig-pill ${signalBadgeClass(s)}">${esc(s)}</span>`).join("");
-          const crowdTag = (item.crowding_pctile_5y || 0) >= 90 ? `<span class="sig-pill sig-danger">拥挤${Math.round(item.crowding_pctile_5y)}%</span>` : "";
+          const act = item.action || { label: "关注", tone: "neutral", trigger_condition: "", one_liner: "" };
           const delta = item.score_delta_5d || 0;
           const etfTxt = item.primary_etf?.code ? `${item.primary_etf.name}` : "无纯正ETF";
           return `
-            <div class="radar-item" data-code="${item.code}">
+            <div class="radar-item" data-code="${item.code}" title="${esc(act.one_liner)}">
               <div class="radar-item-top">
-                <span>${esc(item.name)} <span class="tag-mini ${regimeTagClass(item.regime)}">${esc(item.regime)}</span></span>
+                <span>${esc(item.name)} <span class="tag-mini ${actionTagClass(act)}">${esc(act.label)}</span></span>
                 <span class="${pctClass(item.pct_chg)}">${fmtPct(item.pct_chg)}</span>
               </div>
-              <div class="radar-item-mid">${sigs}${crowdTag}</div>
+              <div class="muted-text" style="margin:4px 0;line-height:1.4;white-space:normal">${esc(act.trigger_condition || act.one_liner.slice(0, 42))}</div>
               <div class="radar-item-bot">
                 <span>分 ${item.total_score}(${delta >= 0 ? "+" : ""}${delta}) · 体检 ${item.checklist_pass}/5</span>
                 <span>盈亏 ${fmtNum(item.rr_ratio, 1)}:1 · ${esc(etfTxt)}</span>
@@ -801,7 +820,9 @@
     if (state.styleFilter !== "all") rows = rows.filter((r) => r.group === state.styleFilter);
     if (regimeF !== "all") rows = rows.filter((r) => r.regime === regimeF);
     if (specialF === "starred") rows = rows.filter((r) => state.stars.has(r.code));
-    else if (specialF === "has_buy") rows = rows.filter((r) => (r.signals || []).some((s) => ["主升回踩买点", "放量突破买点", "缩量变盘突破", "缩量变盘蓄势"].includes(s)));
+    else if (specialF === "action_buy") rows = rows.filter((r) => r.action?.radar_bucket === "action_buy");
+    else if (specialF === "watch_only") rows = rows.filter((r) => r.action?.radar_bucket === "watch_squeeze" || r.action?.radar_bucket === "left_watch");
+    else if (specialF === "no_avoid") rows = rows.filter((r) => r.action?.code !== "avoid_risk");
     else if (specialF === "rising_delta") rows = rows.filter((r) => (r.score_delta_5d || 0) >= 8);
     else if (specialF === "rr_ok") rows = rows.filter((r) => (r.rr_ratio || 0) >= 2.0);
     else if (specialF === "low_crowd") rows = rows.filter((r) => r.crowding_pctile_5y !== null && r.crowding_pctile_5y <= 25.0);
@@ -822,6 +843,7 @@
     const quadRank = (q) => (q === "领先" ? 4 : q === "改善" ? 3 : q === "走弱" ? 2 : 1);
     const getVal = (r, key) => {
       if (key === "name") return r.name;
+      if (key === "action_rank") return actionPriorityRank(r.action);
       if (key === "rps20") return r.rps20 ?? -999;
       if (key === "adx") return r.matrix?.adx?.val ?? -999;
       if (key === "vol_ratio") return r.matrix?.vol_ratio?.val ?? -999;
@@ -849,21 +871,23 @@
       thead.innerHTML = `
         <tr>
           <th data-sort="name">申万一级行业${arrow("name")}</th>
+          <th data-sort="action_rank">综合建议${arrow("action_rank")}</th>
           <th data-sort="regime">行情状态${arrow("regime")}</th>
           <th data-sort="total_score">四维分 / Δ5日${arrow("total_score")}</th>
           <th data-sort="checklist_pass">五步体检${arrow("checklist_pass")}</th>
           <th data-sort="pct_5d">5日 / 20日趋势${arrow("pct_5d")}</th>
           <th data-sort="crowding_pctile_5y">交易拥挤度${arrow("crowding_pctile_5y")}</th>
           <th data-sort="rr_ratio">盈亏比/止损${arrow("rr_ratio")}</th>
-          <th>信号与防误用警示</th>
+          <th>触发依据与防误用警示</th>
           <th>代表ETF(60日相关)</th>
         </tr>`;
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="table-empty-cell">当前筛选条件下暂无匹配行业 <button class="btn btn-outline btn-xs" id="btn-reset-filters" style="margin-left:8px">重置全部筛选</button></td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="table-empty-cell">当前筛选条件下暂无匹配行业 <button class="btn btn-outline btn-xs" id="btn-reset-filters" style="margin-left:8px">重置全部筛选</button></td></tr>`;
       } else {
         tbody.innerHTML = rows
           .map((r) => {
             const isStar = state.stars.has(r.code);
+            const act = r.action || { label: "中性观望", tone: "neutral", one_liner: "" };
             const sigHtml = (r.signals || []).map((s) => `<span class="sig-pill ${signalBadgeClass(s)}">${esc(s)}</span>`).join("");
             const warnHtml = (r.warnings || []).slice(0, 2).map((w) => `<span class="sig-pill ${w.level === "danger" ? "sig-danger" : "sig-warn"}" title="${esc(w.detail)}">⚠${esc(w.label)}</span>`).join("");
             const chkCls = r.checklist_pass >= 4 ? "tag-pass" : r.checklist_pass >= 3 ? "tag-warn" : "tag-fail";
@@ -883,6 +907,7 @@
                     </div>
                   </div>
                 </td>
+                <td><span class="tag-mini ${actionTagClass(act)}" title="${esc(act.one_liner)}">${esc(act.label)}</span></td>
                 <td><span class="tag-mini ${regimeTagClass(r.regime)}">${esc(r.regime)}</span></td>
                 <td>
                   <div class="score-bar-cell">
@@ -1320,6 +1345,50 @@
     const pctEl = $("d-pct");
     pctEl.textContent = `${fmtNum(s.close, 2)} (${fmtPct(s.pct_chg)})`;
     pctEl.className = "pct-big " + pctClass(s.pct_chg);
+
+    // 抽屉顶部：💡 综合决策建议参谋卡
+    const advEl = $("d-advice-banner");
+    const act = s.action;
+    if (advEl && act) {
+      advEl.className = `advice-banner tone-${act.tone || "neutral"}`;
+      const cap = state.riskCfg.total_capital || 500000;
+      const riskPct = state.riskCfg.max_risk_per_trade_pct || 1.5;
+      const secCapPct = state.riskCfg.max_single_sector_pct || 20;
+      const stopPct = Math.max(0.5, detail.risk_panel?.stop_loss_pct || 4.0);
+      const mktFactor = state.overview?.market_env?.position_factor ?? 1.0;
+      const baseLimit = Math.min((cap * (riskPct / 100)) / (stopPct / 100), cap * (secCapPct / 100) * mktFactor);
+      const scale = act.position_scale ?? 0;
+      const recMoney = baseLimit * scale;
+      const recPct = (recMoney / cap) * 100;
+      const posText =
+        scale > 0
+          ? `${fmtMoney(recMoney)} <small style="font-size:12px">(${recPct.toFixed(1)}%仓位)</small>`
+          : `暂不建仓 <small style="font-size:12px">(0%)</small>`;
+      const posSub =
+        scale === 1
+          ? "按五步风控上限正常执行"
+          : scale > 0
+          ? "受限折半试错，严守止损"
+          : act.code === "avoid_risk"
+          ? "触发风险/空头红线，空仓回避"
+          : "待满足触发条件后再建仓";
+
+      advEl.innerHTML = `
+        <div class="advice-main">
+          <div class="advice-top">
+            <span class="advice-rating-pill tone-${act.tone || "neutral"}">💡 综合建议：${esc(act.label)}</span>
+            ${(act.constraints || []).slice(0, 3).map((c) => `<span class="tag-mini tag-warn">约束：${esc(c)}</span>`).join("")}
+          </div>
+          <p class="advice-text">${esc(act.one_liner)}</p>
+          <div class="advice-trigger"><strong>关键触发 / 防守条件：</strong>${esc(act.trigger_condition)}</div>
+        </div>
+        <div class="advice-pos-box">
+          <div class="muted-label">结合你账户资金的建议上限</div>
+          <div class="advice-pos-val">${posText}</div>
+          <div class="muted-text">${posSub}</div>
+        </div>`;
+      advEl.classList.remove("hidden");
+    }
 
     const warnRow = $("d-warnings-row");
     const warns = detail.risk_panel.warnings || [];
@@ -2195,7 +2264,7 @@
       $("view-mode-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.viewMode = btn.dataset.view;
-      const decisionCols = new Set(["name", "regime", "total_score", "checklist_pass", "pct_5d", "crowding_pctile_5y", "rr_ratio"]);
+      const decisionCols = new Set(["name", "action_rank", "regime", "total_score", "checklist_pass", "pct_5d", "crowding_pctile_5y", "rr_ratio"]);
       const matrixCols = new Set(["name", "pct_chg", "w_trend", "ema_align", "adx", "macd", "rps20", "rrg_quad", "vol_ratio", "crowding_pctile_5y", "obv", "rsi", "kdj", "bbw_pctile", "stop_loss_pct"]);
       const allowed = state.viewMode === "decision" ? decisionCols : matrixCols;
       if (!allowed.has(state.sortKey)) {

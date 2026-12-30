@@ -157,13 +157,14 @@ def build_daily_brief(trade_date, market_env, style_groups, summaries, radar):
     delta_txt = "、".join(f"{x['name']}({x['score_delta_5d']:+d})" for x in rising_delta if x["score_delta_5d"] > 0) or "暂无显著跃升板块"
     line2 = f"【主线与边际】当前占优风格：{top_styles}；近5日技术面边际改善最快：{delta_txt}。"
 
-    buys = radar["buy_signals"]
-    buy_txt = "、".join(f"{x['name']}({x['primary_etf']['name']})" for x in buys[:3]) if buys else "暂无达标右侧买点，保持耐心观望"
-    hot_crowd = [x["name"] for x in summaries if (x.get("crowding_pctile_5y") or 0) >= 90]
-    risk_txt = f"交易拥挤过热警示：{'、'.join(hot_crowd[:4])}" if hot_crowd else (
-        f"排雷/高位警示：{'、'.join(x['name'] for x in radar['risk_alerts'][:3])}" if radar["risk_alerts"] else "暂无极端拥挤或集中雷区"
-    )
-    line3 = f"【行动与避坑】今日右侧信号：{buy_txt}；缩量蓄势 {len(radar['squeeze_watch'])} 个，底部观察 {len(radar['bottom_watch'])} 个；{risk_txt}。"
+    buys = radar["action_buy"]
+    buy_txt = "、".join(f"{x['name']}[{x['action']['label']}]" for x in buys[:3]) if buys else "暂无达标右侧可配行业，建议耐心观望"
+    watches = radar["watch_squeeze"]
+    lefts = radar["left_watch"]
+    avoids = radar["avoid_risk"]
+    avoid_names = "、".join(f"{x['name']}({x['action']['label']})" for x in avoids[:4])
+    risk_txt = f"重点回避/防追高：{avoid_names}" if avoids else "暂无显著过热或集中雷区"
+    line3 = f"【综合建议】可配/轻仓试错：{buy_txt}；自选待触发 {len(watches)} 个，左侧观察 {len(lefts)} 个；{risk_txt}。"
 
     return {
         "trade_date": trade_date,
@@ -267,16 +268,12 @@ def build_all(force_constituents=False):
 
     summaries.sort(key=lambda x: (x["total_score"], x["pct_chg"] or -99), reverse=True)
 
+    # 严格互斥的4栏「每日综合操作建议雷达」（每个行业最多归属1栏，杜绝左右互搏！）
     radar = {
-        "buy_signals": [s for s in summaries if any(sig in s["signals"] for sig in ("主升回踩买点", "放量突破买点", "缩量变盘突破"))],
-        "squeeze_watch": [s for s in summaries if "缩量变盘蓄势" in s["signals"]],
-        "bottom_watch": [s for s in summaries if any(sig in s["signals"] for sig in ("底部背离预警", "超跌均值回归"))],
-        "risk_alerts": [
-            s for s in summaries
-            if "高位钝化/背离警示" in s["signals"]
-            or s["fund_status"] == "fail"
-            or (s.get("crowding_pctile_5y") or 0) >= 90.0
-        ],
+        "action_buy": [s for s in summaries if s["action"]["radar_bucket"] == "action_buy"],
+        "watch_squeeze": [s for s in summaries if s["action"]["radar_bucket"] == "watch_squeeze"],
+        "left_watch": [s for s in summaries if s["action"]["radar_bucket"] == "left_watch"],
+        "avoid_risk": [s for s in summaries if s["action"]["radar_bucket"] == "avoid_risk"],
     }
 
     style_groups = build_style_groups(summaries)
@@ -312,6 +309,7 @@ def build_all(force_constituents=False):
                     "code": x["code"],
                     "name": x["name"],
                     "regime": x["regime"],
+                    "action": x["action"],
                     "total_score": x["total_score"],
                     "score_delta_5d": x["score_delta_5d"],
                     "pct_chg": x["pct_chg"],
