@@ -5,17 +5,17 @@
     "group": "红利防御",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 2356.91,
-    "pct_chg": 0.5,
-    "pct_5d": -0.19,
-    "pct_20d": -1.81,
+    "close": 2355.53,
+    "pct_chg": 0.44,
+    "pct_5d": -0.25,
+    "pct_20d": -1.87,
     "regime": "底部筑底预警",
     "total_score": 41,
-    "score_delta_5d": 7,
+    "score_delta_5d": 8,
     "dim_scores": {
       "trend": 0,
-      "momentum": 42,
-      "volume": 39,
+      "momentum": 43,
+      "volume": 38,
       "osc": 68
     },
     "w_bull": false,
@@ -40,14 +40,14 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 4.18,
+    "rr_ratio": 4.22,
     "rr_grade": "优质(≥3:1)",
     "stop_loss_pct": 1.5,
-    "ref_stop": 2321.56,
+    "ref_stop": 2320.2,
     "resistance": 2504.68,
-    "upside_pct": 6.27,
-    "up_ratio_pct": 47.1,
-    "big_up_count": 1,
+    "upside_pct": 6.33,
+    "up_ratio_pct": 46.3,
+    "big_up_count": 0,
     "limit_up_count": 0,
     "amount_share_pct": 1.74,
     "crowding_pctile_5y": 24.2,
@@ -62,8 +62,8 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 96.92,
-      "rs_momentum": 99.57,
+      "rs_ratio": 96.99,
+      "rs_momentum": 99.6,
       "quadrant": "滞后",
       "prev_quadrant": "滞后",
       "quad_shift": "",
@@ -95,14 +95,14 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 96.92,
-          "rs_momentum": 99.57
+          "rs_ratio": 96.99,
+          "rs_momentum": 99.6
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 98.05,
-      "rs_momentum": 98.88,
+      "rs_ratio": 98.14,
+      "rs_momentum": 98.92,
       "quadrant": "滞后",
       "prev_quadrant": "滞后",
       "quad_shift": "",
@@ -134,17 +134,17 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 98.05,
-          "rs_momentum": 98.88
+          "rs_ratio": 98.14,
+          "rs_momentum": 98.92
         }
       ]
     },
-    "rps20": 61.3,
+    "rps20": 64.5,
     "rps60": 80.6,
     "primary_etf": {
       "code": "159611",
       "name": "电力ETF",
-      "pct_chg": 0.5,
+      "pct_chg": 0.4,
       "liquidity_grade": "高",
       "corr_60d": 0.91,
       "has_pure_etf": true
@@ -168,11 +168,11 @@
         "tone": "bear"
       },
       "rps20": {
-        "val": 61.0,
+        "val": 64.0,
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.23,
+        "val": 0.28,
         "tone": "neutral"
       },
       "crowding": {
@@ -185,16 +185,16 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 41.9,
+        "val": 41.4,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "25/23",
+        "val": "24/22",
         "tone": "bull"
       },
       "bbw_pctile": {
-        "val": 40.0,
-        "text": "40%(常态)",
+        "val": 41.0,
+        "text": "41%(常态)",
         "tone": "neutral"
       },
       "atr_stop_pct": {
@@ -222,22 +222,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "warn",
-      "summary": "底部筑底预警（四维分 41 · 5日Δ +7）",
+      "summary": "底部筑底预警（四维分 41 · 5日Δ +8）",
       "detail": "启用：MACD/RSI底背离、OBV率先抬升、冷门出清拥挤度 ｜ 屏蔽：滞后中长均线空头排列、单次背离即重仓(需等右侧站稳)"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 4.18:1（优质(≥3:1)） · 拥挤度 24.2%",
-      "detail": "量比 0.23，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +6.3%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 4.22:1（优质(≥3:1)） · 拥挤度 24.2%",
+      "detail": "量比 0.28，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +6.3%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 2321.56（幅度 -1.5%）",
-      "detail": "结构支撑 2337.01 ｜ 1.5×ATR止损 2321.77；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 2320.20（幅度 -1.5%）",
+      "detail": "结构支撑 2336.46 ｜ 1.5×ATR止损 2320.39；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -260,17 +260,17 @@
     ]
   },
   "risk_panel": {
-    "close": 2356.91,
+    "close": 2355.53,
     "atr": 23.43,
     "atr_pct": 0.99,
-    "atr_stop": 2321.77,
-    "struct_stop": 2337.01,
-    "ref_stop": 2321.56,
+    "atr_stop": 2320.39,
+    "struct_stop": 2336.46,
+    "ref_stop": 2320.2,
     "stop_loss_pct": 1.5,
     "resistance": 2504.68,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 6.27,
-    "rr_ratio": 4.18,
+    "upside_pct": 6.33,
+    "rr_ratio": 4.22,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -292,13 +292,13 @@
     "valid_non_st": 136,
     "st_count": 1,
     "st_ratio_pct": 0.7,
-    "up_count": 64,
+    "up_count": 63,
     "down_count": 68,
-    "up_ratio_pct": 47.1,
-    "big_up_count": 1,
-    "big_down_count": 4,
+    "up_ratio_pct": 46.3,
+    "big_up_count": 0,
+    "big_down_count": 5,
     "limit_up_count": 0,
-    "amount_yi": 63.0,
+    "amount_yi": 76.5,
     "amount_share_pct": 1.74,
     "amount_share_ma20_pct": 1.91,
     "amount_share_chg": -0.17,
@@ -309,42 +309,42 @@
       {
         "code": "300335",
         "name": "迪森股份",
-        "price": 4.41,
-        "pct_chg": 5.76,
-        "amount_yi": 1.2,
-        "turnover": 6.93
+        "price": 4.37,
+        "pct_chg": 4.8,
+        "amount_yi": 1.26,
+        "turnover": 7.28
       },
       {
         "code": "002039",
         "name": "黔源电力",
-        "price": 20.49,
-        "pct_chg": 3.22,
-        "amount_yi": 0.92,
-        "turnover": 1.06
+        "price": 20.52,
+        "pct_chg": 3.38,
+        "amount_yi": 1.02,
+        "turnover": 1.17
       },
       {
         "code": "600236",
         "name": "桂冠电力",
         "price": 9.81,
         "pct_chg": 3.15,
-        "amount_yi": 0.47,
-        "turnover": 0.06
+        "amount_yi": 0.56,
+        "turnover": 0.07
       },
       {
-        "code": "000958",
-        "name": "电投产融",
-        "price": 4.36,
-        "pct_chg": 2.35,
-        "amount_yi": 0.52,
-        "turnover": 0.19
+        "code": "002480",
+        "name": "新筑股份",
+        "price": 5.7,
+        "pct_chg": 2.52,
+        "amount_yi": 0.44,
+        "turnover": 1.02
       },
       {
-        "code": "003816",
-        "name": "中国广核",
-        "price": 4.94,
-        "pct_chg": 2.28,
-        "amount_yi": 1.79,
-        "turnover": 0.09
+        "code": "600795",
+        "name": "国电电力",
+        "price": 5.54,
+        "pct_chg": 2.4,
+        "amount_yi": 2.11,
+        "turnover": 0.21
       }
     ]
   },
@@ -395,19 +395,19 @@
         "name": "电力ETF广发",
         "alias": "电力ETF",
         "role": "主力",
-        "price": 1.004,
-        "pct_chg": 0.5,
-        "ret_20d": -2.81,
-        "tracking_diff_20d": -0.99,
+        "price": 1.003,
+        "pct_chg": 0.4,
+        "ret_20d": -2.9,
+        "tracking_diff_20d": -1.03,
         "corr_60d": 0.91,
-        "today_amount_wan": 10912.0,
-        "ma20_amount_wan": 26944.4,
+        "today_amount_wan": 12296.0,
+        "ma20_amount_wan": 27013.6,
         "liquidity_grade": "高",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 1.014,
-        "atr_stop": 0.987,
+        "atr_stop": 0.986,
         "atr_stop_pct": 1.69
       },
       {
@@ -416,19 +416,19 @@
         "name": "电力ETF华泰柏瑞",
         "alias": "电力ETF华泰",
         "role": "备选",
-        "price": 1.222,
-        "pct_chg": 0.74,
-        "ret_20d": -2.4,
-        "tracking_diff_20d": -0.58,
+        "price": 1.22,
+        "pct_chg": 0.58,
+        "ret_20d": -2.56,
+        "tracking_diff_20d": -0.69,
         "corr_60d": 0.93,
-        "today_amount_wan": 1719.0,
-        "ma20_amount_wan": 4392.9,
+        "today_amount_wan": 1907.0,
+        "ma20_amount_wan": 4402.3,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
-        "ema20": 1.232,
-        "atr_stop": 1.201,
+        "ema20": 1.231,
+        "atr_stop": 1.199,
         "atr_stop_pct": 1.72
       }
     ]
@@ -533,10 +533,10 @@
             },
             "20": {
               "win_rate": 46.7,
-              "avg_ret": 0.11,
+              "avg_ret": 0.1,
               "median_ret": -0.01,
               "median_mdd": -2.25,
-              "pl_ratio": 1.25
+              "pl_ratio": 1.24
             }
           }
         },
@@ -931,7 +931,7 @@
             },
             "20": {
               "win_rate": 58.2,
-              "avg_ret": 0.38,
+              "avg_ret": 0.37,
               "median_ret": 1.01,
               "median_mdd": -3.03,
               "pl_ratio": 0.83
@@ -1195,10 +1195,10 @@
             },
             "20": {
               "win_rate": 56.9,
-              "avg_ret": 0.44,
+              "avg_ret": 0.43,
               "median_ret": 1.13,
               "median_mdd": -2.79,
-              "pl_ratio": 0.94
+              "pl_ratio": 0.93
             }
           }
         },
@@ -6790,21 +6790,21 @@
       "o": 2342.14,
       "h": 2359.92,
       "l": 2341.54,
-      "c": 2356.91,
-      "v": 63.01,
-      "p": 0.5,
-      "e20": 2376.55,
-      "e60": 2410.54,
-      "bu": 2425.0,
-      "bl": 2337.01,
-      "dif": -15.108,
-      "dea": -12.792,
-      "hist": -4.632,
-      "rsi": 41.9,
-      "k": 25.0,
-      "dv": 22.6,
-      "j": 30.0,
-      "obv": 11132.4
+      "c": 2355.53,
+      "v": 76.55,
+      "p": 0.44,
+      "e20": 2376.42,
+      "e60": 2410.49,
+      "bu": 2425.08,
+      "bl": 2336.78,
+      "dif": -15.218,
+      "dea": -12.814,
+      "hist": -4.808,
+      "rsi": 41.4,
+      "k": 24.2,
+      "dv": 22.3,
+      "j": 28.0,
+      "obv": 11145.9
     }
   ],
   "weekly_kline": [
@@ -9312,21 +9312,21 @@
       "o": 2340.4,
       "h": 2368.08,
       "l": 2336.46,
-      "c": 2356.91,
-      "v": 477.16,
-      "p": 0.42,
-      "e20": 2424.92,
-      "e60": 2472.46,
-      "bu": 2501.63,
-      "bl": 2344.51,
-      "dif": -41.155,
-      "dea": -38.148,
-      "hist": -6.013,
-      "rsi": 39.2,
-      "k": 19.1,
-      "dv": 24.0,
-      "j": 9.4,
-      "obv": 8992.3
+      "c": 2355.53,
+      "v": 490.7,
+      "p": 0.36,
+      "e20": 2424.79,
+      "e60": 2472.42,
+      "bu": 2501.8,
+      "bl": 2344.21,
+      "dif": -41.265,
+      "dea": -38.17,
+      "hist": -6.189,
+      "rsi": 39.0,
+      "k": 18.7,
+      "dv": 23.8,
+      "j": 8.4,
+      "obv": 9005.9
     }
   ],
   "primary_etf_kline": [
@@ -12464,21 +12464,21 @@
       "o": 0.996,
       "h": 1.006,
       "l": 0.995,
-      "c": 1.004,
-      "v": 10912.0,
-      "p": 0.5,
+      "c": 1.003,
+      "v": 12296.0,
+      "p": 0.4,
       "e20": 1.014,
       "e60": 1.027,
       "bu": 1.039,
       "bl": 0.993,
-      "dif": -0.0078,
+      "dif": -0.0079,
       "dea": -0.0065,
-      "hist": -0.0027,
-      "rsi": 40.6,
-      "k": 24.9,
-      "dv": 19.4,
-      "j": 35.8,
-      "obv": 170330.7
+      "hist": -0.0028,
+      "rsi": 39.7,
+      "k": 23.5,
+      "dv": 18.9,
+      "j": 32.6,
+      "obv": 171714.7
     }
   ]
 }

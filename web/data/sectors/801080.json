@@ -5,17 +5,17 @@
     "group": "科技成长",
     "val_anchor": "PE",
     "date": "2026-12-30",
-    "close": 5747.09,
-    "pct_chg": -1.05,
-    "pct_5d": -3.9,
-    "pct_20d": -10.55,
+    "close": 5715.9,
+    "pct_chg": -1.58,
+    "pct_5d": -4.42,
+    "pct_20d": -11.03,
     "regime": "弱势下跌",
     "total_score": 14,
     "score_delta_5d": -10,
     "dim_scores": {
       "trend": 0,
       "momentum": 0,
-      "volume": 21,
+      "volume": 20,
       "osc": 50
     },
     "w_bull": false,
@@ -32,13 +32,13 @@
       }
     ],
     "checklist_pass": 2,
-    "rr_ratio": 33.14,
+    "rr_ratio": 9.8,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 1.84,
-    "ref_stop": 5641.4,
+    "stop_loss_pct": 6.31,
+    "ref_stop": 5355.49,
     "resistance": 9251.65,
-    "upside_pct": 60.98,
-    "up_ratio_pct": 8.6,
+    "upside_pct": 61.86,
+    "up_ratio_pct": 5.5,
     "big_up_count": 1,
     "limit_up_count": 0,
     "amount_share_pct": 19.4,
@@ -54,8 +54,8 @@
     "fund_status": "pass",
     "fund_label": "安全垫较厚",
     "rrg": {
-      "rs_ratio": 99.51,
-      "rs_momentum": 98.71,
+      "rs_ratio": 99.48,
+      "rs_momentum": 98.7,
       "quadrant": "滞后",
       "prev_quadrant": "领先",
       "quad_shift": "领先→滞后",
@@ -87,14 +87,14 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 99.51,
-          "rs_momentum": 98.71
+          "rs_ratio": 99.48,
+          "rs_momentum": 98.7
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 99.54,
-      "rs_momentum": 97.96,
+      "rs_ratio": 99.53,
+      "rs_momentum": 97.95,
       "quadrant": "滞后",
       "prev_quadrant": "走弱",
       "quad_shift": "走弱→滞后",
@@ -126,8 +126,8 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 99.54,
-          "rs_momentum": 97.96
+          "rs_ratio": 99.53,
+          "rs_momentum": 97.95
         }
       ]
     },
@@ -136,7 +136,7 @@
     "primary_etf": {
       "code": "512480",
       "name": "半导体ETF",
-      "pct_chg": -0.83,
+      "pct_chg": -1.1,
       "liquidity_grade": "高",
       "corr_60d": 0.96,
       "has_pure_etf": true
@@ -151,7 +151,7 @@
         "tone": "bear"
       },
       "adx": {
-        "val": 21.8,
+        "val": 21.9,
         "text": "22(弱)",
         "tone": "neutral"
       },
@@ -164,7 +164,7 @@
         "tone": "bear"
       },
       "vol_ratio": {
-        "val": 0.15,
+        "val": 0.2,
         "tone": "neutral"
       },
       "crowding": {
@@ -177,21 +177,21 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 36.1,
+        "val": 35.5,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "8/13",
+        "val": "7/13",
         "tone": "bear"
       },
       "bbw_pctile": {
-        "val": 35.0,
-        "text": "35%(常态)",
+        "val": 36.0,
+        "text": "36%(常态)",
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 1.84,
-        "tone": "neutral"
+        "val": 6.31,
+        "tone": "warn"
       }
     }
   },
@@ -221,15 +221,15 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 33.14:1（优质(≥3:1)） · 拥挤度 77.6%",
-      "detail": "量比 0.15，OBV低于20日均线，交易拥挤度属“偏热”；上方空间 +61.0%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 9.80:1（优质(≥3:1)） · 拥挤度 77.6%",
+      "detail": "量比 0.20，OBV低于20日均线，交易拥挤度属“偏热”；上方空间 +61.9%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 5641.40（幅度 -1.8%）",
-      "detail": "结构支撑 5641.40 ｜ 1.5×ATR止损 5389.98；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 5355.49（幅度 -6.3%）",
+      "detail": "结构支撑 5634.48 ｜ 1.5×ATR止损 5355.49；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -251,17 +251,17 @@
     ]
   },
   "risk_panel": {
-    "close": 5747.09,
-    "atr": 238.07,
-    "atr_pct": 4.14,
-    "atr_stop": 5389.98,
-    "struct_stop": 5641.4,
-    "ref_stop": 5641.4,
-    "stop_loss_pct": 1.84,
+    "close": 5715.9,
+    "atr": 240.27,
+    "atr_pct": 4.2,
+    "atr_stop": 5355.49,
+    "struct_stop": 5634.48,
+    "ref_stop": 5355.49,
+    "stop_loss_pct": 6.31,
     "resistance": 9251.65,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 60.98,
-    "rr_ratio": 33.14,
+    "upside_pct": 61.86,
+    "rr_ratio": 9.8,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -277,13 +277,13 @@
     "valid_non_st": 487,
     "st_count": 10,
     "st_ratio_pct": 2.0,
-    "up_count": 42,
-    "down_count": 443,
-    "up_ratio_pct": 8.6,
+    "up_count": 27,
+    "down_count": 458,
+    "up_ratio_pct": 5.5,
     "big_up_count": 1,
-    "big_down_count": 12,
+    "big_down_count": 23,
     "limit_up_count": 0,
-    "amount_yi": 518.1,
+    "amount_yi": 681.5,
     "amount_share_pct": 19.4,
     "amount_share_ma20_pct": 23.82,
     "amount_share_chg": -4.42,
@@ -292,44 +292,44 @@
     "turnover_pct": 3.06,
     "top_gainers": [
       {
-        "code": "688262",
-        "name": "国芯科技",
-        "price": 34.7,
-        "pct_chg": 5.09,
+        "code": "688795",
+        "name": "摩尔线程-U",
+        "price": 339.02,
+        "pct_chg": 5.67,
+        "amount_yi": 20.13,
+        "turnover": 2.52
+      },
+      {
+        "code": "002584",
+        "name": "西陇科学",
+        "price": 8.79,
+        "pct_chg": 4.39,
         "amount_yi": 4.53,
-        "turnover": 4.03
+        "turnover": 10.98
+      },
+      {
+        "code": "300389",
+        "name": "艾比森",
+        "price": 12.38,
+        "pct_chg": 3.95,
+        "amount_yi": 0.42,
+        "turnover": 1.24
       },
       {
         "code": "300843",
         "name": "胜蓝股份",
-        "price": 110.6,
-        "pct_chg": 4.54,
-        "amount_yi": 3.35,
-        "turnover": 1.8
-      },
-      {
-        "code": "688795",
-        "name": "摩尔线程-U",
-        "price": 330.84,
-        "pct_chg": 3.12,
-        "amount_yi": 16.07,
-        "turnover": 2.02
+        "price": 108.86,
+        "pct_chg": 2.89,
+        "amount_yi": 4.03,
+        "turnover": 2.17
       },
       {
         "code": "688702",
         "name": "盛科通信-U",
-        "price": 221.2,
-        "pct_chg": 1.94,
-        "amount_yi": 5.22,
-        "turnover": 1.13
-      },
-      {
-        "code": "300077",
-        "name": "国民技术",
-        "price": 18.33,
-        "pct_chg": 1.72,
-        "amount_yi": 4.02,
-        "turnover": 3.9
+        "price": 223.0,
+        "pct_chg": 2.76,
+        "amount_yi": 6.6,
+        "turnover": 1.43
       }
     ]
   },
@@ -380,20 +380,20 @@
         "name": "半导体ETF国联安",
         "alias": "半导体ETF",
         "role": "主力",
-        "price": 0.719,
-        "pct_chg": -0.83,
-        "ret_20d": -6.14,
-        "tracking_diff_20d": 4.41,
+        "price": 0.717,
+        "pct_chg": -1.1,
+        "ret_20d": -6.4,
+        "tracking_diff_20d": 4.64,
         "corr_60d": 0.96,
-        "today_amount_wan": 13051.0,
-        "ma20_amount_wan": 97516.0,
+        "today_amount_wan": 17098.0,
+        "ma20_amount_wan": 97718.4,
         "liquidity_grade": "高",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
-        "ema20": 0.769,
-        "atr_stop": 0.672,
-        "atr_stop_pct": 6.54
+        "ema20": 0.768,
+        "atr_stop": 0.67,
+        "atr_stop_pct": 6.56
       },
       {
         "code": "159732",
@@ -401,20 +401,20 @@
         "name": "消费电子ETF华夏",
         "alias": "消费电子ETF",
         "role": "备选",
-        "price": 0.887,
-        "pct_chg": -1.66,
-        "ret_20d": -11.39,
-        "tracking_diff_20d": -0.84,
+        "price": 0.88,
+        "pct_chg": -2.44,
+        "ret_20d": -12.09,
+        "tracking_diff_20d": -1.05,
         "corr_60d": 0.97,
-        "today_amount_wan": 1688.0,
-        "ma20_amount_wan": 12673.4,
+        "today_amount_wan": 2297.0,
+        "ma20_amount_wan": 12703.8,
         "liquidity_grade": "中",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
-        "ema20": 0.95,
-        "atr_stop": 0.833,
-        "atr_stop_pct": 6.09
+        "ema20": 0.949,
+        "atr_stop": 0.826,
+        "atr_stop_pct": 6.14
       }
     ]
   },
@@ -916,7 +916,7 @@
             },
             "20": {
               "win_rate": 58.2,
-              "avg_ret": 0.38,
+              "avg_ret": 0.37,
               "median_ret": 1.01,
               "median_mdd": -3.03,
               "pl_ratio": 0.83
@@ -1180,10 +1180,10 @@
             },
             "20": {
               "win_rate": 56.9,
-              "avg_ret": 0.44,
+              "avg_ret": 0.43,
               "median_ret": 1.13,
               "median_mdd": -2.79,
-              "pl_ratio": 0.94
+              "pl_ratio": 0.93
             }
           }
         },
@@ -6739,22 +6739,22 @@
       "d": "2026-12-30",
       "o": 5758.61,
       "h": 5791.98,
-      "l": 5742.29,
-      "c": 5747.09,
-      "v": 518.1,
-      "p": -1.05,
-      "e20": 6162.74,
-      "e60": 6789.2,
-      "bu": 6966.92,
-      "bl": 5641.4,
-      "dif": -209.849,
-      "dea": -162.286,
-      "hist": -95.127,
-      "rsi": 36.1,
-      "k": 7.7,
-      "dv": 13.1,
-      "j": -2.9,
-      "obv": 112130.3
+      "l": 5711.51,
+      "c": 5715.9,
+      "v": 681.51,
+      "p": -1.58,
+      "e20": 6159.77,
+      "e60": 6788.18,
+      "bu": 6970.72,
+      "bl": 5634.48,
+      "dif": -212.337,
+      "dea": -162.784,
+      "hist": -99.108,
+      "rsi": 35.5,
+      "k": 6.8,
+      "dv": 12.7,
+      "j": -5.1,
+      "obv": 111966.9
     }
   ],
   "weekly_kline": [
@@ -9261,22 +9261,22 @@
       "d": "2026-12-30",
       "o": 5766.11,
       "h": 5897.22,
-      "l": 5718.23,
-      "c": 5747.09,
-      "v": 4972.75,
-      "p": -1.11,
-      "e20": 6995.29,
-      "e60": 7240.35,
-      "bu": 9464.09,
-      "bl": 4980.22,
-      "dif": -653.779,
-      "dea": -512.471,
-      "hist": -282.618,
-      "rsi": 35.4,
-      "k": 23.1,
-      "dv": 26.1,
-      "j": 17.1,
-      "obv": 163846.6
+      "l": 5711.51,
+      "c": 5715.9,
+      "v": 5136.16,
+      "p": -1.64,
+      "e20": 6992.32,
+      "e60": 7239.32,
+      "bu": 9466.67,
+      "bl": 4974.51,
+      "dif": -656.268,
+      "dea": -512.968,
+      "hist": -286.599,
+      "rsi": 35.2,
+      "k": 22.3,
+      "dv": 25.8,
+      "j": 15.3,
+      "obv": 163683.1
     }
   ],
   "primary_etf_kline": [
@@ -12414,21 +12414,21 @@
       "o": 0.719,
       "h": 0.724,
       "l": 0.715,
-      "c": 0.719,
-      "v": 13051.0,
-      "p": -0.83,
-      "e20": 0.769,
+      "c": 0.717,
+      "v": 17098.0,
+      "p": -1.1,
+      "e20": 0.768,
       "e60": 0.818,
       "bu": 0.867,
-      "bl": 0.707,
-      "dif": -0.0205,
+      "bl": 0.706,
+      "dif": -0.0207,
       "dea": -0.0112,
-      "hist": -0.0186,
-      "rsi": 35.8,
-      "k": 7.1,
-      "dv": 9.9,
-      "j": 1.4,
-      "obv": 1190523.9
+      "hist": -0.0189,
+      "rsi": 35.5,
+      "k": 6.5,
+      "dv": 9.7,
+      "j": 0.0,
+      "obv": 1186476.9
     }
   ]
 }
