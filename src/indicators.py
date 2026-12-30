@@ -248,28 +248,28 @@ def detect_divergence_at(df, idx, lookback=35):
     return {"bull_div": bull_div, "bear_div": bear_div}
 
 
-def compute_rrg_series(sector_df, bench_df, tail_weeks=6):
+def compute_rrg_series(sector_df, bench_df, tail_weeks=6, tail_days=10):
     """
-    计算单个行业相对基准（沪深300）的 RRG 相对旋转坐标：
-    - RS-Ratio（横轴，>100 跑赢大盘）
+    计算单个行业相对基准的 RRG 相对旋转坐标：
+    - RS-Ratio（横轴，>100 跑赢基准）
     - RS-Momentum（纵轴，>100 相对强度在加速改善）
-    返回最近 tail_weeks 周（按周五采样）的轨迹数组及最新坐标与象限。
+    同时输出：
+    - tail：周频（近 tail_weeks 周，按每周最后交易日采样）
+    - daily_tail：日频（近 tail_days 个交易日逐日采样）
     """
     if sector_df.empty or bench_df.empty:
-        return {"rs_ratio": 100.0, "rs_momentum": 100.0, "quadrant": "滞后", "tail": []}
+        return {"rs_ratio": 100.0, "rs_momentum": 100.0, "quadrant": "滞后", "tail": [], "daily_tail": []}
 
     s = sector_df[["date", "close"]].rename(columns={"close": "s_close"})
     b = bench_df[["date", "close"]].rename(columns={"close": "b_close"})
     m = pd.merge(s, b, on="date", how="inner").sort_values("date").reset_index(drop=True)
     if len(m) < 60:
-        return {"rs_ratio": 100.0, "rs_momentum": 100.0, "quadrant": "滞后", "tail": []}
+        return {"rs_ratio": 100.0, "rs_momentum": 100.0, "quadrant": "滞后", "tail": [], "daily_tail": []}
 
     rel = 100.0 * (m["s_close"] / m["b_close"])
-    # JdK 风格双重平滑相对强度 + 标准化到以 100 为中枢
     rs_fast = _ema(rel, 10)
     rs_slow = _ema(rel, 40)
     raw_ratio = (rs_fast / rs_slow) * 100.0
-    # 用滚动 60 日均值与标准差温和标准化，使分布集中在 92~108 易读区间
     roll_mean = raw_ratio.rolling(60, min_periods=20).mean()
     roll_std = raw_ratio.rolling(60, min_periods=20).std(ddof=0).replace(0, np.nan)
     rs_ratio = (100.0 + (raw_ratio - roll_mean) / roll_std * 2.5).clip(88.0, 112.0).fillna(100.0)
@@ -283,19 +283,33 @@ def compute_rrg_series(sector_df, bench_df, tail_weeks=6):
     m["rs_ratio"] = rs_ratio
     m["rs_mom"] = rs_mom
 
-    # 按周采样取最近 tail_weeks 个点（含最新交易日）
+    # 1. 周频采样（近 tail_weeks 周，按每周实际最后交易日标注日期）
     w = m.set_index("date")[["rs_ratio", "rs_mom"]].resample("W-FRI").last().dropna()
+    w_dates = m.set_index("date").index.to_series().resample("W-FRI").last().dropna()
     tail_df = w.tail(tail_weeks)
+    tail_dates = w_dates.reindex(tail_df.index)
     tail = [
         {
-            "date": idx.strftime("%Y-%m-%d"),
+            "date": (tail_dates.loc[idx] if pd.notna(tail_dates.loc[idx]) else idx).strftime("%Y-%m-%d"),
             "rs_ratio": round(float(row["rs_ratio"]), 2),
             "rs_momentum": round(float(row["rs_mom"]), 2),
         }
         for idx, row in tail_df.iterrows()
     ]
-    latest_r = tail[-1]["rs_ratio"] if tail else 100.0
-    latest_m = tail[-1]["rs_momentum"] if tail else 100.0
+
+    # 2. 日频采样（近 tail_days 个交易日）
+    d_tail_df = m.tail(tail_days)
+    daily_tail = [
+        {
+            "date": row["date"].strftime("%Y-%m-%d"),
+            "rs_ratio": round(float(row["rs_ratio"]), 2),
+            "rs_momentum": round(float(row["rs_mom"]), 2),
+        }
+        for _, row in d_tail_df.iterrows()
+    ]
+
+    latest_r = daily_tail[-1]["rs_ratio"] if daily_tail else (tail[-1]["rs_ratio"] if tail else 100.0)
+    latest_m = daily_tail[-1]["rs_momentum"] if daily_tail else (tail[-1]["rs_momentum"] if tail else 100.0)
 
     def _to_quad(r_val, m_val):
         if r_val >= 100.0 and m_val >= 100.0:
@@ -317,4 +331,5 @@ def compute_rrg_series(sector_df, bench_df, tail_weeks=6):
         "prev_quadrant": prev_quad,
         "quad_shift": quad_shift,
         "tail": tail,
+        "daily_tail": daily_tail,
     }

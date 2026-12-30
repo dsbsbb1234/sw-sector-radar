@@ -151,14 +151,18 @@
       </div>
     </section>
 
-    <!-- 模块 4：双基准 RRG 轮动图 -->
+    <!-- 模块 4：RRG 相对旋转图 -->
     <section class="card">
       <div class="section-head">
         <div>
-          <span class="step-chip">ROTATION · DUAL RRG</span>
-          <h2>31行业相对强弱轮动图（近6周轨迹）</h2>
+          <span class="step-chip">ROTATION · RRG</span>
+          <h2>RRG 相对旋转图</h2>
         </div>
         <div class="rrg-controls">
+          <div class="seg-group" id="rrg-freq-group" title="周频看中线主线方向，日频看近两周短线轮动拐点">
+            <button class="seg-btn active" data-freq="weekly">周频(6周)</button>
+            <button class="seg-btn" data-freq="daily">日频(10交易日)</button>
+          </div>
           <div class="seg-group" id="rrg-bench-group">
             <button class="seg-btn active" data-bench="zzqz">相对中证全指（推荐）</button>
             <button class="seg-btn" data-bench="hs300">相对沪深300</button>
@@ -176,8 +180,8 @@
         <div class="rrg-sidebar">
           <div class="rrg-legend-cards" id="rrg-quad-summary"></div>
           <div class="rrg-focus-box" id="rrg-focus-box">
-            <div class="muted-label">轨迹聚焦（点击左侧散点或上方行业名高亮近6周路径）</div>
-            <div id="rrg-focus-content" class="rrg-focus-empty">点击任意行业查看近 6 周轮动方向（小点→大点代表时间推进）。</div>
+            <div class="muted-label" id="rrg-focus-label">轨迹聚焦（点击左侧散点或上方行业名高亮近6周路径）</div>
+            <div id="rrg-focus-content" class="rrg-focus-empty">点击任意行业查看轮动方向（小点→大点代表时间推进）。</div>
           </div>
         </div>
       </div>

@@ -28,6 +28,7 @@
     sortKey: PAGE === "live" ? "pct_chg" : PAGE === "fundamentals" ? "primary_val_pctile" : "total_score",
     sortDir: PAGE === "fundamentals" ? "asc" : "desc",
     filteredCodes: [],
+    rrgFreq: "weekly", // weekly(6周) | daily(10交易日)
     rrgBench: "zzqz", // zzqz | hs300
     rrgFilter: "all",
     rrgShowAllTails: false,
@@ -182,6 +183,14 @@
   function getSectorRrg(s) {
     if (state.rrgBench === "zzqz" && s.rrg_zzqz) return s.rrg_zzqz;
     return s.rrg;
+  }
+
+  function getRrgTail(r) {
+    if (!r) return [];
+    if (state.rrgFreq === "daily" && Array.isArray(r.daily_tail) && r.daily_tail.length) {
+      return r.daily_tail;
+    }
+    return r.tail || [];
   }
 
   // ---------------- 数据初始化 ----------------
@@ -670,19 +679,26 @@
     const minY = Math.floor(100 - spanY), maxY = Math.ceil(100 + spanY);
 
     const series = [];
+    if ($("rrg-focus-label")) {
+      $("rrg-focus-label").textContent =
+        state.rrgFreq === "daily"
+          ? "轨迹聚焦（点击左侧散点或上方行业名高亮近10个交易日路径）"
+          : "轨迹聚焦（点击左侧散点或上方行业名高亮近6周路径）";
+    }
     visible.forEach((s) => {
       const r = getSectorRrg(s);
       const showTail = state.rrgShowAllTails || state.rrgFocusedCode === s.code;
-      const tail = r?.tail || [];
+      const tail = getRrgTail(r);
       if (showTail && tail.length >= 2) {
         const isFocus = state.rrgFocusedCode === s.code;
+        const step = tail.length > 6 ? 0.85 : 1.4;
         series.push({
           type: "line",
           name: s.name + "轨迹",
-          data: tail.map((pt, idx) => ({ value: [pt.rs_ratio, pt.rs_momentum], symbolSize: isFocus ? 4 + idx * 1.4 : 3 + idx * 0.7 })),
+          data: tail.map((pt, idx) => ({ value: [pt.rs_ratio, pt.rs_momentum], symbolSize: isFocus ? 3.5 + idx * step : 2.8 + idx * 0.5 })),
           symbol: "circle",
           smooth: 0.25,
-          lineStyle: { width: isFocus ? 2.8 : 1.2, color: quadColor(r.quadrant), opacity: isFocus ? 0.95 : 0.42 },
+          lineStyle: { width: isFocus ? 2.6 : 1.15, color: quadColor(r.quadrant), opacity: isFocus ? 0.95 : 0.42 },
           itemStyle: { color: quadColor(r.quadrant), opacity: isFocus ? 0.9 : 0.48 },
           silent: true,
           z: isFocus ? 7 : 2,
@@ -755,16 +771,17 @@
     const s = (state.overview.sectors || []).find((x) => x.code === code);
     if (!s || !$("rrg-focus-content")) return;
     const r = getSectorRrg(s);
-    const tail = r?.tail || [];
+    const tail = getRrgTail(r);
     const rows = tail
       .map((pt, idx) => {
         const q = pt.rs_ratio >= 100 && pt.rs_momentum >= 100 ? "领先" : pt.rs_ratio >= 100 ? "走弱" : pt.rs_momentum >= 100 ? "改善" : "滞后";
         return `<li><span>${pt.date}${idx === tail.length - 1 ? " (最新)" : ""}</span><span>${pt.rs_ratio} / ${pt.rs_momentum} <b style="color:${quadColor(q)}">${q}</b></span></li>`;
       })
       .join("");
+    const freqBadge = state.rrgFreq === "daily" ? "日频·10日" : "周频·6周";
     $("rrg-focus-content").innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-        <strong>${esc(s.name)} ${r.quad_shift ? `<span class="tag-mini tag-pass">${esc(r.quad_shift)}</span>` : ""}</strong>
+        <strong>${esc(s.name)} <span class="tag-mini tag-neutral">${freqBadge}</span> ${r.quad_shift ? `<span class="tag-mini tag-pass">${esc(r.quad_shift)}</span>` : ""}</strong>
         <button class="btn btn-primary btn-xs" id="btn-rrg-open-detail">五步体检 ↗</button>
       </div>
       <ul class="rrg-trail-list">${rows}</ul>`;
@@ -2144,6 +2161,15 @@
       if (!txt) return;
       const ok = await copyTextWithFallback(txt);
       showToast(ok ? "已复制今日3句话盘后简报，可直接粘贴到笔记或群聊" : "复制失败，请手动选中复制");
+    });
+    on("rrg-freq-group", "click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      $("rrg-freq-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.rrgFreq = btn.dataset.freq;
+      renderRRG();
+      if (state.rrgFocusedCode) renderRRGFocus(state.rrgFocusedCode);
     });
     on("rrg-bench-group", "click", (e) => {
       const btn = e.target.closest(".seg-btn");

@@ -5,17 +5,17 @@
     "group": "消费",
     "val_anchor": "PE",
     "date": "2026-12-30",
-    "close": 6372.06,
-    "pct_chg": -1.21,
-    "pct_5d": -4.15,
-    "pct_20d": -2.29,
+    "close": 6359.13,
+    "pct_chg": -1.41,
+    "pct_5d": -4.34,
+    "pct_20d": -2.48,
     "regime": "弱势下跌",
-    "total_score": 19,
+    "total_score": 18,
     "score_delta_5d": -24,
     "dim_scores": {
       "trend": 0,
       "momentum": 12,
-      "volume": 29,
+      "volume": 27,
       "osc": 50
     },
     "w_bull": false,
@@ -32,13 +32,13 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 5.62,
+    "rr_ratio": 5.68,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 3.32,
-    "ref_stop": 6160.33,
+    "stop_loss_pct": 3.33,
+    "ref_stop": 6147.4,
     "resistance": 7561.55,
-    "upside_pct": 18.67,
-    "up_ratio_pct": 25.0,
+    "upside_pct": 18.91,
+    "up_ratio_pct": 21.1,
     "big_up_count": 0,
     "limit_up_count": 0,
     "amount_share_pct": 0.89,
@@ -81,8 +81,8 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 96.46,
-      "rs_momentum": 99.22,
+      "rs_ratio": 96.35,
+      "rs_momentum": 99.19,
       "quadrant": "滞后",
       "prev_quadrant": "改善",
       "quad_shift": "改善→滞后",
@@ -93,7 +93,7 @@
           "rs_momentum": 92.25
         },
         {
-          "date": "2026-12-04",
+          "date": "2026-12-03",
           "rs_ratio": 94.88,
           "rs_momentum": 93.59
         },
@@ -113,15 +113,67 @@
           "rs_momentum": 102.94
         },
         {
-          "date": "2027-01-01",
-          "rs_ratio": 96.46,
-          "rs_momentum": 99.22
+          "date": "2026-12-30",
+          "rs_ratio": 96.35,
+          "rs_momentum": 99.19
+        }
+      ],
+      "daily_tail": [
+        {
+          "date": "2026-12-17",
+          "rs_ratio": 100.21,
+          "rs_momentum": 108.85
+        },
+        {
+          "date": "2026-12-18",
+          "rs_ratio": 100.18,
+          "rs_momentum": 107.94
+        },
+        {
+          "date": "2026-12-21",
+          "rs_ratio": 100.57,
+          "rs_momentum": 107.12
+        },
+        {
+          "date": "2026-12-22",
+          "rs_ratio": 100.71,
+          "rs_momentum": 106.28
+        },
+        {
+          "date": "2026-12-23",
+          "rs_ratio": 100.41,
+          "rs_momentum": 105.39
+        },
+        {
+          "date": "2026-12-24",
+          "rs_ratio": 99.94,
+          "rs_momentum": 104.3
+        },
+        {
+          "date": "2026-12-25",
+          "rs_ratio": 99.08,
+          "rs_momentum": 102.94
+        },
+        {
+          "date": "2026-12-28",
+          "rs_ratio": 97.99,
+          "rs_momentum": 101.48
+        },
+        {
+          "date": "2026-12-29",
+          "rs_ratio": 97.47,
+          "rs_momentum": 100.25
+        },
+        {
+          "date": "2026-12-30",
+          "rs_ratio": 96.35,
+          "rs_momentum": 99.19
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 93.21,
-      "rs_momentum": 95.81,
+      "rs_ratio": 93.11,
+      "rs_momentum": 95.78,
       "quadrant": "滞后",
       "prev_quadrant": "改善",
       "quad_shift": "改善→滞后",
@@ -132,7 +184,7 @@
           "rs_momentum": 93.58
         },
         {
-          "date": "2026-12-04",
+          "date": "2026-12-03",
           "rs_ratio": 94.59,
           "rs_momentum": 91.98
         },
@@ -152,9 +204,61 @@
           "rs_momentum": 101.52
         },
         {
-          "date": "2027-01-01",
-          "rs_ratio": 93.21,
-          "rs_momentum": 95.81
+          "date": "2026-12-30",
+          "rs_ratio": 93.11,
+          "rs_momentum": 95.78
+        }
+      ],
+      "daily_tail": [
+        {
+          "date": "2026-12-17",
+          "rs_ratio": 100.45,
+          "rs_momentum": 106.19
+        },
+        {
+          "date": "2026-12-18",
+          "rs_ratio": 100.27,
+          "rs_momentum": 106.41
+        },
+        {
+          "date": "2026-12-21",
+          "rs_ratio": 100.39,
+          "rs_momentum": 106.46
+        },
+        {
+          "date": "2026-12-22",
+          "rs_ratio": 100.38,
+          "rs_momentum": 106.04
+        },
+        {
+          "date": "2026-12-23",
+          "rs_ratio": 99.9,
+          "rs_momentum": 105.27
+        },
+        {
+          "date": "2026-12-24",
+          "rs_ratio": 98.67,
+          "rs_momentum": 103.75
+        },
+        {
+          "date": "2026-12-25",
+          "rs_ratio": 97.11,
+          "rs_momentum": 101.52
+        },
+        {
+          "date": "2026-12-28",
+          "rs_ratio": 95.14,
+          "rs_momentum": 99.0
+        },
+        {
+          "date": "2026-12-29",
+          "rs_ratio": 94.41,
+          "rs_momentum": 97.07
+        },
+        {
+          "date": "2026-12-30",
+          "rs_ratio": 93.11,
+          "rs_momentum": 95.78
         }
       ]
     },
@@ -163,7 +267,7 @@
     "primary_etf": {
       "code": "159766",
       "name": "旅游ETF",
-      "pct_chg": -0.57,
+      "pct_chg": -0.76,
       "liquidity_grade": "中",
       "corr_60d": 0.75,
       "has_pure_etf": true
@@ -191,7 +295,7 @@
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.74,
+        "val": 0.79,
         "tone": "neutral"
       },
       "crowding": {
@@ -204,11 +308,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 38.4,
+        "val": 38.0,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "13/18",
+        "val": "12/17",
         "tone": "bear"
       },
       "bbw_pctile": {
@@ -217,7 +321,7 @@
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 3.32,
+        "val": 3.33,
         "tone": "neutral"
       }
     }
@@ -241,22 +345,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "fail",
-      "summary": "弱势下跌（四维分 19 · 5日Δ -24）",
+      "summary": "弱势下跌（四维分 18 · 5日Δ -24）",
       "detail": "启用：周/日EMA空头压制监控、极端负乖离(BIAS20)、低拥挤度出清观察 ｜ 屏蔽：KDJ/RSI普通超卖金叉(防下跌钝化接飞刀)、短周期反弹信号"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 5.62:1（优质(≥3:1)） · 拥挤度 35.8%",
-      "detail": "量比 0.74，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +18.7%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 5.68:1（优质(≥3:1)） · 拥挤度 35.8%",
+      "detail": "量比 0.79，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +18.9%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 6160.33（幅度 -3.3%）",
-      "detail": "结构支撑 6123.50 ｜ 1.5×ATR止损 6160.33；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 6147.40（幅度 -3.3%）",
+      "detail": "结构支撑 6123.50 ｜ 1.5×ATR止损 6147.40；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -278,17 +382,17 @@
     ]
   },
   "risk_panel": {
-    "close": 6372.06,
+    "close": 6359.13,
     "atr": 141.15,
     "atr_pct": 2.22,
-    "atr_stop": 6160.33,
+    "atr_stop": 6147.4,
     "struct_stop": 6123.5,
-    "ref_stop": 6160.33,
-    "stop_loss_pct": 3.32,
+    "ref_stop": 6147.4,
+    "stop_loss_pct": 3.33,
     "resistance": 7561.55,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 18.67,
-    "rr_ratio": 5.62,
+    "upside_pct": 18.91,
+    "rr_ratio": 5.68,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -304,13 +408,13 @@
     "valid_non_st": 76,
     "st_count": 5,
     "st_ratio_pct": 6.2,
-    "up_count": 19,
-    "down_count": 56,
-    "up_ratio_pct": 25.0,
+    "up_count": 16,
+    "down_count": 58,
+    "up_ratio_pct": 21.1,
     "big_up_count": 0,
     "big_down_count": 4,
     "limit_up_count": 0,
-    "amount_yi": 92.8,
+    "amount_yi": 98.9,
     "amount_share_pct": 0.89,
     "amount_share_ma20_pct": 0.87,
     "amount_share_chg": 0.02,
@@ -321,42 +425,42 @@
       {
         "code": "300359",
         "name": "全通教育",
-        "price": 3.27,
-        "pct_chg": 4.14,
-        "amount_yi": 0.67,
-        "turnover": 3.27
-      },
-      {
-        "code": "000721",
-        "name": "西安饮食",
-        "price": 8.93,
-        "pct_chg": 3.0,
-        "amount_yi": 15.33,
-        "turnover": 32.22
-      },
-      {
-        "code": "301508",
-        "name": "中机认检",
-        "price": 22.77,
-        "pct_chg": 2.34,
-        "amount_yi": 0.59,
-        "turnover": 1.14
+        "price": 3.25,
+        "pct_chg": 3.5,
+        "amount_yi": 0.71,
+        "turnover": 3.47
       },
       {
         "code": "000526",
         "name": "学大教育",
-        "price": 35.8,
-        "pct_chg": 1.82,
-        "amount_yi": 0.63,
-        "turnover": 1.45
+        "price": 36.18,
+        "pct_chg": 2.9,
+        "amount_yi": 0.84,
+        "turnover": 1.93
       },
       {
-        "code": "002057",
-        "name": "中钢天源",
-        "price": 7.53,
-        "pct_chg": 1.62,
-        "amount_yi": 1.35,
-        "turnover": 2.4
+        "code": "301508",
+        "name": "中机认检",
+        "price": 22.83,
+        "pct_chg": 2.61,
+        "amount_yi": 0.61,
+        "turnover": 1.18
+      },
+      {
+        "code": "000721",
+        "name": "西安饮食",
+        "price": 8.89,
+        "pct_chg": 2.54,
+        "amount_yi": 15.84,
+        "turnover": 33.33
+      },
+      {
+        "code": "300012",
+        "name": "华测检测",
+        "price": 16.22,
+        "pct_chg": 1.25,
+        "amount_yi": 2.7,
+        "turnover": 1.17
       }
     ]
   },
@@ -411,19 +515,19 @@
         "name": "旅游ETF富国",
         "alias": "旅游ETF",
         "role": "主力",
-        "price": 0.522,
-        "pct_chg": -0.57,
-        "ret_20d": 0.38,
-        "tracking_diff_20d": 2.67,
+        "price": 0.521,
+        "pct_chg": -0.76,
+        "ret_20d": 0.19,
+        "tracking_diff_20d": 2.68,
         "corr_60d": 0.75,
-        "today_amount_wan": 13550.0,
-        "ma20_amount_wan": 14464.6,
+        "today_amount_wan": 15635.0,
+        "ma20_amount_wan": 14568.8,
         "liquidity_grade": "中",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
-        "ema20": 0.537,
-        "atr_stop": 0.506,
+        "ema20": 0.536,
+        "atr_stop": 0.505,
         "atr_stop_pct": 3.07
       }
     ]
@@ -6725,21 +6829,21 @@
       "o": 6427.42,
       "h": 6434.48,
       "l": 6304.2,
-      "c": 6372.06,
-      "v": 92.77,
-      "p": -1.21,
-      "e20": 6634.84,
-      "e60": 6822.69,
-      "bu": 7086.85,
-      "bl": 6330.6,
-      "dif": -83.803,
-      "dea": -41.417,
-      "hist": -84.772,
-      "rsi": 38.4,
-      "k": 13.0,
-      "dv": 17.6,
-      "j": 3.8,
-      "obv": 6444.9
+      "c": 6359.13,
+      "v": 98.87,
+      "p": -1.41,
+      "e20": 6633.61,
+      "e60": 6822.27,
+      "bu": 7088.54,
+      "bl": 6327.62,
+      "dif": -84.835,
+      "dea": -41.623,
+      "hist": -86.423,
+      "rsi": 38.0,
+      "k": 12.2,
+      "dv": 17.3,
+      "j": 2.0,
+      "obv": 6438.8
     }
   ],
   "weekly_kline": [
@@ -9247,21 +9351,21 @@
       "o": 6381.17,
       "h": 6454.28,
       "l": 6304.2,
-      "c": 6372.06,
-      "v": 293.3,
-      "p": -1.25,
-      "e20": 6894.56,
-      "e60": 7510.3,
-      "bu": 7745.53,
-      "bl": 6158.38,
-      "dif": -301.031,
-      "dea": -302.902,
-      "hist": 3.743,
-      "rsi": 38.5,
-      "k": 41.0,
-      "dv": 42.8,
-      "j": 37.4,
-      "obv": 4372.1
+      "c": 6359.13,
+      "v": 299.4,
+      "p": -1.45,
+      "e20": 6893.33,
+      "e60": 7509.87,
+      "bu": 7746.79,
+      "bl": 6155.82,
+      "dif": -302.063,
+      "dea": -303.109,
+      "hist": 2.092,
+      "rsi": 38.4,
+      "k": 40.6,
+      "dv": 42.7,
+      "j": 36.4,
+      "obv": 4366.0
     }
   ],
   "primary_etf_kline": [
@@ -12399,21 +12503,21 @@
       "o": 0.523,
       "h": 0.526,
       "l": 0.518,
-      "c": 0.522,
-      "v": 13550.0,
-      "p": -0.57,
-      "e20": 0.537,
+      "c": 0.521,
+      "v": 15635.0,
+      "p": -0.76,
+      "e20": 0.536,
       "e60": 0.54,
       "bu": 0.57,
-      "bl": 0.511,
-      "dif": -0.0017,
+      "bl": 0.51,
+      "dif": -0.0018,
       "dea": 0.0014,
-      "hist": -0.0063,
-      "rsi": 39.6,
-      "k": 12.2,
-      "dv": 18.8,
-      "j": -0.9,
-      "obv": -566682.4
+      "hist": -0.0064,
+      "rsi": 39.1,
+      "k": 11.3,
+      "dv": 18.5,
+      "j": -2.9,
+      "obv": -568767.4
     }
   ]
 }

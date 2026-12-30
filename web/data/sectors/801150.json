@@ -5,17 +5,17 @@
     "group": "医药",
     "val_anchor": "PE",
     "date": "2026-12-30",
-    "close": 7094.93,
-    "pct_chg": 0.02,
-    "pct_5d": -1.46,
-    "pct_20d": -1.24,
+    "close": 7100.02,
+    "pct_chg": 0.1,
+    "pct_5d": -1.38,
+    "pct_20d": -1.17,
     "regime": "缩量变盘前夕",
     "total_score": 38,
     "score_delta_5d": -4,
     "dim_scores": {
       "trend": 0,
       "momentum": 32,
-      "volume": 50,
+      "volume": 49,
       "osc": 75
     },
     "w_bull": false,
@@ -34,13 +34,13 @@
       }
     ],
     "checklist_pass": 3,
-    "rr_ratio": 5.08,
+    "rr_ratio": 5.07,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 2.74,
-    "ref_stop": 6900.78,
+    "stop_loss_pct": 2.73,
+    "ref_stop": 6905.87,
     "resistance": 8082.3,
-    "upside_pct": 13.92,
-    "up_ratio_pct": 32.3,
+    "upside_pct": 13.83,
+    "up_ratio_pct": 29.4,
     "big_up_count": 2,
     "limit_up_count": 1,
     "amount_share_pct": 5.02,
@@ -75,8 +75,8 @@
     "fund_status": "pass",
     "fund_label": "安全垫较厚",
     "rrg": {
-      "rs_ratio": 97.7,
-      "rs_momentum": 101.6,
+      "rs_ratio": 97.67,
+      "rs_momentum": 101.59,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -87,7 +87,7 @@
           "rs_momentum": 92.9
         },
         {
-          "date": "2026-12-04",
+          "date": "2026-12-03",
           "rs_ratio": 94.38,
           "rs_momentum": 93.41
         },
@@ -107,15 +107,67 @@
           "rs_momentum": 103.45
         },
         {
-          "date": "2027-01-01",
-          "rs_ratio": 97.7,
-          "rs_momentum": 101.6
+          "date": "2026-12-30",
+          "rs_ratio": 97.67,
+          "rs_momentum": 101.59
+        }
+      ],
+      "daily_tail": [
+        {
+          "date": "2026-12-17",
+          "rs_ratio": 97.53,
+          "rs_momentum": 103.86
+        },
+        {
+          "date": "2026-12-18",
+          "rs_ratio": 97.57,
+          "rs_momentum": 104.27
+        },
+        {
+          "date": "2026-12-21",
+          "rs_ratio": 98.03,
+          "rs_momentum": 104.55
+        },
+        {
+          "date": "2026-12-22",
+          "rs_ratio": 98.38,
+          "rs_momentum": 104.45
+        },
+        {
+          "date": "2026-12-23",
+          "rs_ratio": 98.51,
+          "rs_momentum": 104.23
+        },
+        {
+          "date": "2026-12-24",
+          "rs_ratio": 98.71,
+          "rs_momentum": 103.93
+        },
+        {
+          "date": "2026-12-25",
+          "rs_ratio": 98.61,
+          "rs_momentum": 103.45
+        },
+        {
+          "date": "2026-12-28",
+          "rs_ratio": 98.35,
+          "rs_momentum": 102.83
+        },
+        {
+          "date": "2026-12-29",
+          "rs_ratio": 98.12,
+          "rs_momentum": 102.21
+        },
+        {
+          "date": "2026-12-30",
+          "rs_ratio": 97.67,
+          "rs_momentum": 101.59
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 97.79,
-      "rs_momentum": 100.38,
+      "rs_ratio": 97.81,
+      "rs_momentum": 100.39,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -126,7 +178,7 @@
           "rs_momentum": 97.27
         },
         {
-          "date": "2026-12-04",
+          "date": "2026-12-03",
           "rs_ratio": 97.6,
           "rs_momentum": 95.87
         },
@@ -146,9 +198,61 @@
           "rs_momentum": 100.67
         },
         {
-          "date": "2027-01-01",
-          "rs_ratio": 97.79,
-          "rs_momentum": 100.38
+          "date": "2026-12-30",
+          "rs_ratio": 97.81,
+          "rs_momentum": 100.39
+        }
+      ],
+      "daily_tail": [
+        {
+          "date": "2026-12-17",
+          "rs_ratio": 97.63,
+          "rs_momentum": 97.98
+        },
+        {
+          "date": "2026-12-18",
+          "rs_ratio": 97.6,
+          "rs_momentum": 98.55
+        },
+        {
+          "date": "2026-12-21",
+          "rs_ratio": 97.72,
+          "rs_momentum": 99.28
+        },
+        {
+          "date": "2026-12-22",
+          "rs_ratio": 97.92,
+          "rs_momentum": 99.76
+        },
+        {
+          "date": "2026-12-23",
+          "rs_ratio": 98.11,
+          "rs_momentum": 100.18
+        },
+        {
+          "date": "2026-12-24",
+          "rs_ratio": 98.24,
+          "rs_momentum": 100.51
+        },
+        {
+          "date": "2026-12-25",
+          "rs_ratio": 98.32,
+          "rs_momentum": 100.67
+        },
+        {
+          "date": "2026-12-28",
+          "rs_ratio": 98.22,
+          "rs_momentum": 100.64
+        },
+        {
+          "date": "2026-12-29",
+          "rs_ratio": 98.03,
+          "rs_momentum": 100.52
+        },
+        {
+          "date": "2026-12-30",
+          "rs_ratio": 97.81,
+          "rs_momentum": 100.39
         }
       ]
     },
@@ -157,7 +261,7 @@
     "primary_etf": {
       "code": "512010",
       "name": "医药ETF",
-      "pct_chg": 1.32,
+      "pct_chg": 1.58,
       "liquidity_grade": "高",
       "corr_60d": 0.84,
       "has_pure_etf": true
@@ -185,7 +289,7 @@
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.63,
+        "val": 0.69,
         "tone": "neutral"
       },
       "crowding": {
@@ -198,11 +302,11 @@
         "tone": "bull"
       },
       "rsi": {
-        "val": 42.3,
+        "val": 42.6,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "24/30",
+        "val": "25/30",
         "tone": "bear"
       },
       "bbw_pctile": {
@@ -211,7 +315,7 @@
         "tone": "bull"
       },
       "atr_stop_pct": {
-        "val": 2.74,
+        "val": 2.73,
         "tone": "neutral"
       }
     }
@@ -242,15 +346,15 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 5.08:1（优质(≥3:1)） · 拥挤度 16.4%",
-      "detail": "量比 0.63，OBV站上20日均线，交易拥挤度属“常态”；上方空间 +13.9%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 5.07:1（优质(≥3:1)） · 拥挤度 16.4%",
+      "detail": "量比 0.69，OBV站上20日均线，交易拥挤度属“常态”；上方空间 +13.8%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 6900.78（幅度 -2.7%）",
-      "detail": "结构支撑 6825.83 ｜ 1.5×ATR止损 6900.78；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 6905.87（幅度 -2.7%）",
+      "detail": "结构支撑 6825.83 ｜ 1.5×ATR止损 6905.87；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -273,17 +377,17 @@
     ]
   },
   "risk_panel": {
-    "close": 7094.93,
+    "close": 7100.02,
     "atr": 129.43,
     "atr_pct": 1.82,
-    "atr_stop": 6900.78,
+    "atr_stop": 6905.87,
     "struct_stop": 6825.83,
-    "ref_stop": 6900.78,
-    "stop_loss_pct": 2.74,
+    "ref_stop": 6905.87,
+    "stop_loss_pct": 2.73,
     "resistance": 8082.3,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 13.92,
-    "rr_ratio": 5.08,
+    "upside_pct": 13.83,
+    "rr_ratio": 5.07,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -299,13 +403,13 @@
     "valid_non_st": 462,
     "st_count": 18,
     "st_ratio_pct": 3.8,
-    "up_count": 149,
-    "down_count": 299,
-    "up_ratio_pct": 32.3,
+    "up_count": 136,
+    "down_count": 315,
+    "up_ratio_pct": 29.4,
     "big_up_count": 2,
     "big_down_count": 11,
     "limit_up_count": 1,
-    "amount_yi": 449.3,
+    "amount_yi": 488.1,
     "amount_share_pct": 5.02,
     "amount_share_ma20_pct": 4.86,
     "amount_share_chg": 0.16,
@@ -319,39 +423,39 @@
         "price": 8.07,
         "pct_chg": 9.95,
         "amount_yi": 1.3,
-        "turnover": 6.72
+        "turnover": 6.74
       },
       {
         "code": "301331",
         "name": "恩威医药",
-        "price": 25.0,
-        "pct_chg": 6.56,
-        "amount_yi": 1.04,
-        "turnover": 4.21
+        "price": 25.04,
+        "pct_chg": 6.73,
+        "amount_yi": 1.17,
+        "turnover": 4.71
       },
       {
         "code": "603998",
         "name": "方盛制药",
-        "price": 11.94,
-        "pct_chg": 4.46,
-        "amount_yi": 1.47,
-        "turnover": 2.81
+        "price": 11.99,
+        "pct_chg": 4.9,
+        "amount_yi": 1.57,
+        "turnover": 3.01
       },
       {
         "code": "688192",
         "name": "迪哲医药-U",
-        "price": 64.62,
-        "pct_chg": 4.14,
-        "amount_yi": 2.24,
-        "turnover": 0.75
+        "price": 64.65,
+        "pct_chg": 4.19,
+        "amount_yi": 2.44,
+        "turnover": 0.82
       },
       {
-        "code": "002422",
-        "name": "科伦药业",
-        "price": 43.29,
-        "pct_chg": 3.59,
-        "amount_yi": 4.7,
-        "turnover": 0.85
+        "code": "600511",
+        "name": "国药股份",
+        "price": 30.71,
+        "pct_chg": 3.89,
+        "amount_yi": 2.57,
+        "turnover": 1.53
       }
     ]
   },
@@ -398,20 +502,20 @@
         "name": "医药ETF易方达",
         "alias": "医药ETF",
         "role": "主力",
-        "price": 0.385,
-        "pct_chg": 1.32,
-        "ret_20d": -0.77,
-        "tracking_diff_20d": 0.47,
+        "price": 0.386,
+        "pct_chg": 1.58,
+        "ret_20d": -0.52,
+        "tracking_diff_20d": 0.65,
         "corr_60d": 0.84,
-        "today_amount_wan": 20674.0,
-        "ma20_amount_wan": 26284.8,
+        "today_amount_wan": 28138.0,
+        "ma20_amount_wan": 26658.0,
         "liquidity_grade": "高",
         "d_bull": true,
         "w_bull": true,
         "trend_label": "周日多头",
-        "ema20": 0.383,
-        "atr_stop": 0.374,
-        "atr_stop_pct": 2.86
+        "ema20": 0.384,
+        "atr_stop": 0.375,
+        "atr_stop_pct": 2.85
       },
       {
         "code": "512170",
@@ -422,10 +526,10 @@
         "price": 0.335,
         "pct_chg": 0.3,
         "ret_20d": 0.3,
-        "tracking_diff_20d": 1.54,
+        "tracking_diff_20d": 1.47,
         "corr_60d": 0.94,
-        "today_amount_wan": 23799.0,
-        "ma20_amount_wan": 31668.2,
+        "today_amount_wan": 25472.0,
+        "ma20_amount_wan": 31751.9,
         "liquidity_grade": "高",
         "d_bull": false,
         "w_bull": true,
@@ -6758,21 +6862,21 @@
       "o": 7077.1,
       "h": 7124.61,
       "l": 6997.42,
-      "c": 7094.93,
-      "v": 449.26,
-      "p": 0.02,
-      "e20": 7201.74,
-      "e60": 7362.05,
-      "bu": 7359.1,
-      "bl": 7071.65,
-      "dif": -55.539,
-      "dea": -48.938,
-      "hist": -13.202,
-      "rsi": 42.3,
-      "k": 24.4,
-      "dv": 29.8,
-      "j": 13.5,
-      "obv": 22152.4
+      "c": 7100.02,
+      "v": 488.14,
+      "p": 0.1,
+      "e20": 7202.23,
+      "e60": 7362.21,
+      "bu": 7358.52,
+      "bl": 7072.75,
+      "dif": -55.133,
+      "dea": -48.857,
+      "hist": -12.553,
+      "rsi": 42.6,
+      "k": 24.8,
+      "dv": 29.9,
+      "j": 14.6,
+      "obv": 22191.2
     }
   ],
   "weekly_kline": [
@@ -9280,21 +9384,21 @@
       "o": 7086.66,
       "h": 7135.72,
       "l": 6997.42,
-      "c": 7094.93,
-      "v": 1633.11,
-      "p": -0.41,
-      "e20": 7398.6,
-      "e60": 7674.41,
-      "bu": 8127.18,
-      "bl": 6846.21,
-      "dif": -178.265,
-      "dea": -149.256,
-      "hist": -58.018,
-      "rsi": 41.4,
-      "k": 34.1,
+      "c": 7100.02,
+      "v": 1671.99,
+      "p": -0.34,
+      "e20": 7399.09,
+      "e60": 7674.57,
+      "bu": 8126.82,
+      "bl": 6847.09,
+      "dif": -177.859,
+      "dea": -149.175,
+      "hist": -57.368,
+      "rsi": 41.5,
+      "k": 34.3,
       "dv": 33.6,
-      "j": 35.2,
-      "obv": -15504.0
+      "j": 35.6,
+      "obv": -15542.9
     }
   ],
   "primary_etf_kline": [
@@ -12430,23 +12534,23 @@
     {
       "d": "2026-12-30",
       "o": 0.381,
-      "h": 0.385,
+      "h": 0.387,
       "l": 0.377,
-      "c": 0.385,
-      "v": 20674.0,
-      "p": 1.32,
-      "e20": 0.383,
+      "c": 0.386,
+      "v": 28138.0,
+      "p": 1.58,
+      "e20": 0.384,
       "e60": 0.382,
       "bu": 0.392,
       "bl": 0.378,
-      "dif": -0.0001,
+      "dif": -0.0,
       "dea": 0.0004,
-      "hist": -0.0011,
-      "rsi": 52.3,
-      "k": 48.3,
-      "dv": 39.2,
-      "j": 66.5,
-      "obv": 68078.0
+      "hist": -0.0009,
+      "rsi": 53.5,
+      "k": 51.3,
+      "dv": 40.2,
+      "j": 73.5,
+      "obv": 75542.0
     }
   ]
 }

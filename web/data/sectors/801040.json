@@ -5,17 +5,17 @@
     "group": "周期",
     "val_anchor": "PB",
     "date": "2026-12-30",
-    "close": 1868.41,
+    "close": 1868.43,
     "pct_chg": 1.47,
-    "pct_5d": 0.56,
+    "pct_5d": 0.57,
     "pct_20d": -1.07,
     "regime": "底部筑底预警",
     "total_score": 52,
     "score_delta_5d": 8,
     "dim_scores": {
       "trend": 0,
-      "momentum": 64,
-      "volume": 54,
+      "momentum": 66,
+      "volume": 52,
       "osc": 68
     },
     "w_bull": false,
@@ -46,7 +46,7 @@
     "ref_stop": 1837.37,
     "resistance": 2178.07,
     "upside_pct": 16.57,
-    "up_ratio_pct": 81.4,
+    "up_ratio_pct": 76.7,
     "big_up_count": 1,
     "limit_up_count": 0,
     "amount_share_pct": 0.37,
@@ -85,8 +85,8 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 98.2,
-      "rs_momentum": 102.27,
+      "rs_ratio": 98.15,
+      "rs_momentum": 102.25,
       "quadrant": "改善",
       "prev_quadrant": "改善",
       "quad_shift": "",
@@ -97,7 +97,7 @@
           "rs_momentum": 93.97
         },
         {
-          "date": "2026-12-04",
+          "date": "2026-12-03",
           "rs_ratio": 93.45,
           "rs_momentum": 95.61
         },
@@ -117,9 +117,61 @@
           "rs_momentum": 103.71
         },
         {
-          "date": "2027-01-01",
-          "rs_ratio": 98.2,
-          "rs_momentum": 102.27
+          "date": "2026-12-30",
+          "rs_ratio": 98.15,
+          "rs_momentum": 102.25
+        }
+      ],
+      "daily_tail": [
+        {
+          "date": "2026-12-17",
+          "rs_ratio": 97.3,
+          "rs_momentum": 105.27
+        },
+        {
+          "date": "2026-12-18",
+          "rs_ratio": 97.34,
+          "rs_momentum": 105.4
+        },
+        {
+          "date": "2026-12-21",
+          "rs_ratio": 97.58,
+          "rs_momentum": 105.3
+        },
+        {
+          "date": "2026-12-22",
+          "rs_ratio": 97.82,
+          "rs_momentum": 105.01
+        },
+        {
+          "date": "2026-12-23",
+          "rs_ratio": 97.83,
+          "rs_momentum": 104.63
+        },
+        {
+          "date": "2026-12-24",
+          "rs_ratio": 97.87,
+          "rs_momentum": 104.21
+        },
+        {
+          "date": "2026-12-25",
+          "rs_ratio": 97.83,
+          "rs_momentum": 103.71
+        },
+        {
+          "date": "2026-12-28",
+          "rs_ratio": 98.16,
+          "rs_momentum": 103.22
+        },
+        {
+          "date": "2026-12-29",
+          "rs_ratio": 98.09,
+          "rs_momentum": 102.68
+        },
+        {
+          "date": "2026-12-30",
+          "rs_ratio": 98.15,
+          "rs_momentum": 102.25
         }
       ]
     },
@@ -136,7 +188,7 @@
           "rs_momentum": 97.58
         },
         {
-          "date": "2026-12-04",
+          "date": "2026-12-03",
           "rs_ratio": 96.32,
           "rs_momentum": 96.2
         },
@@ -156,18 +208,70 @@
           "rs_momentum": 102.05
         },
         {
-          "date": "2027-01-01",
+          "date": "2026-12-30",
+          "rs_ratio": 98.32,
+          "rs_momentum": 102.3
+        }
+      ],
+      "daily_tail": [
+        {
+          "date": "2026-12-17",
+          "rs_ratio": 96.86,
+          "rs_momentum": 97.85
+        },
+        {
+          "date": "2026-12-18",
+          "rs_ratio": 96.86,
+          "rs_momentum": 98.82
+        },
+        {
+          "date": "2026-12-21",
+          "rs_ratio": 96.8,
+          "rs_momentum": 99.81
+        },
+        {
+          "date": "2026-12-22",
+          "rs_ratio": 96.96,
+          "rs_momentum": 100.63
+        },
+        {
+          "date": "2026-12-23",
+          "rs_ratio": 97.11,
+          "rs_momentum": 101.28
+        },
+        {
+          "date": "2026-12-24",
+          "rs_ratio": 97.15,
+          "rs_momentum": 101.75
+        },
+        {
+          "date": "2026-12-25",
+          "rs_ratio": 97.33,
+          "rs_momentum": 102.05
+        },
+        {
+          "date": "2026-12-28",
+          "rs_ratio": 97.92,
+          "rs_momentum": 102.24
+        },
+        {
+          "date": "2026-12-29",
+          "rs_ratio": 97.95,
+          "rs_momentum": 102.21
+        },
+        {
+          "date": "2026-12-30",
           "rs_ratio": 98.32,
           "rs_momentum": 102.3
         }
       ]
     },
-    "rps20": 61.3,
-    "rps60": 54.8,
+    "rps20": 64.5,
+    "rps60": 58.1,
     "primary_etf": {
       "code": "515210",
       "name": "钢铁ETF",
-      "pct_chg": 1.32,
+      "pct_chg": 1.12,
       "liquidity_grade": "低",
       "corr_60d": 0.97,
       "has_pure_etf": true
@@ -191,11 +295,11 @@
         "tone": "neutral"
       },
       "rps20": {
-        "val": 61.0,
+        "val": 64.0,
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.9,
+        "val": 0.98,
         "tone": "neutral"
       },
       "crowding": {
@@ -253,14 +357,14 @@
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
       "summary": "盈亏比 9.98:1（优质(≥3:1)） · 拥挤度 7.9%",
-      "detail": "量比 0.90，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +16.6%（近60/120日阶段前高阻力）。"
+      "detail": "量比 0.98，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +16.6%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
       "summary": "参考止损 1837.37（幅度 -1.7%）",
-      "detail": "结构支撑 1837.37 ｜ 1.5×ATR止损 1821.92；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "detail": "结构支撑 1837.37 ｜ 1.5×ATR止损 1821.94；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -283,10 +387,10 @@
     ]
   },
   "risk_panel": {
-    "close": 1868.41,
+    "close": 1868.43,
     "atr": 30.99,
     "atr_pct": 1.66,
-    "atr_stop": 1821.92,
+    "atr_stop": 1821.94,
     "struct_stop": 1837.37,
     "ref_stop": 1837.37,
     "stop_loss_pct": 1.66,
@@ -315,13 +419,13 @@
     "valid_non_st": 43,
     "st_count": 1,
     "st_ratio_pct": 2.3,
-    "up_count": 35,
-    "down_count": 6,
-    "up_ratio_pct": 81.4,
+    "up_count": 33,
+    "down_count": 9,
+    "up_ratio_pct": 76.7,
     "big_up_count": 1,
     "big_down_count": 0,
     "limit_up_count": 0,
-    "amount_yi": 45.8,
+    "amount_yi": 49.8,
     "amount_share_pct": 0.37,
     "amount_share_ma20_pct": 0.35,
     "amount_share_chg": 0.02,
@@ -332,42 +436,42 @@
       {
         "code": "000717",
         "name": "中南股份",
-        "price": 1.81,
-        "pct_chg": 6.47,
-        "amount_yi": 1.03,
-        "turnover": 2.33
+        "price": 1.8,
+        "pct_chg": 5.88,
+        "amount_yi": 1.05,
+        "turnover": 2.37
       },
       {
         "code": "601005",
         "name": "重庆钢铁",
         "price": 1.08,
         "pct_chg": 4.85,
-        "amount_yi": 2.24,
-        "turnover": 2.53
+        "amount_yi": 2.32,
+        "turnover": 2.61
+      },
+      {
+        "code": "000708",
+        "name": "中信特钢",
+        "price": 13.36,
+        "pct_chg": 4.46,
+        "amount_yi": 2.06,
+        "turnover": 0.31
       },
       {
         "code": "600282",
         "name": "南钢股份",
         "price": 4.72,
         "pct_chg": 3.74,
-        "amount_yi": 1.77,
-        "turnover": 0.62
+        "amount_yi": 1.91,
+        "turnover": 0.67
       },
       {
-        "code": "001203",
-        "name": "大中矿业",
-        "price": 15.67,
-        "pct_chg": 3.71,
-        "amount_yi": 3.85,
-        "turnover": 1.89
-      },
-      {
-        "code": "000708",
-        "name": "中信特钢",
-        "price": 13.24,
-        "pct_chg": 3.52,
-        "amount_yi": 1.76,
-        "turnover": 0.27
+        "code": "600019",
+        "name": "宝钢股份",
+        "price": 6.14,
+        "pct_chg": 3.54,
+        "amount_yi": 6.41,
+        "turnover": 0.49
       }
     ]
   },
@@ -418,20 +522,20 @@
         "name": "钢铁ETF国泰",
         "alias": "钢铁ETF",
         "role": "主力",
-        "price": 0.999,
-        "pct_chg": 1.32,
-        "ret_20d": -0.6,
-        "tracking_diff_20d": 0.47,
+        "price": 0.997,
+        "pct_chg": 1.12,
+        "ret_20d": -0.8,
+        "tracking_diff_20d": 0.27,
         "corr_60d": 0.97,
-        "today_amount_wan": 5278.0,
-        "ma20_amount_wan": 4777.1,
+        "today_amount_wan": 5655.0,
+        "ma20_amount_wan": 4796.0,
         "liquidity_grade": "低",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 1.004,
-        "atr_stop": 0.973,
-        "atr_stop_pct": 2.6
+        "atr_stop": 0.971,
+        "atr_stop_pct": 2.61
       }
     ]
   },
@@ -6742,21 +6846,21 @@
       "o": 1836.33,
       "h": 1881.09,
       "l": 1836.33,
-      "c": 1868.41,
-      "v": 45.8,
+      "c": 1868.43,
+      "v": 49.82,
       "p": 1.47,
       "e20": 1885.58,
       "e60": 1973.18,
       "bu": 1936.23,
       "bl": 1837.37,
-      "dif": -26.789,
+      "dif": -26.788,
       "dea": -28.128,
-      "hist": 2.678,
+      "hist": 2.68,
       "rsi": 42.7,
       "k": 32.8,
       "dv": 29.1,
       "j": 40.2,
-      "obv": 1028.7
+      "obv": 1032.7
     }
   ],
   "weekly_kline": [
@@ -9264,21 +9368,21 @@
       "o": 1832.54,
       "h": 1881.09,
       "l": 1830.3,
-      "c": 1868.41,
-      "v": 139.11,
+      "c": 1868.43,
+      "v": 143.13,
       "p": 1.67,
       "e20": 2013.02,
-      "e60": 2223.31,
+      "e60": 2223.32,
       "bu": 2288.45,
-      "bl": 1766.54,
-      "dif": -124.727,
+      "bl": 1766.55,
+      "dif": -124.725,
       "dea": -123.427,
-      "hist": -2.599,
+      "hist": -2.596,
       "rsi": 31.0,
       "k": 17.7,
       "dv": 17.9,
-      "j": 17.3,
-      "obv": -2440.6
+      "j": 17.4,
+      "obv": -2436.6
     }
   ],
   "primary_etf_kline": [
@@ -12416,21 +12520,21 @@
       "o": 0.986,
       "h": 1.005,
       "l": 0.983,
-      "c": 0.999,
-      "v": 5278.0,
-      "p": 1.32,
+      "c": 0.997,
+      "v": 5655.0,
+      "p": 1.12,
       "e20": 1.004,
       "e60": 1.041,
       "bu": 1.031,
       "bl": 0.977,
-      "dif": -0.0095,
+      "dif": -0.0097,
       "dea": -0.0096,
-      "hist": 0.0001,
-      "rsi": 45.9,
-      "k": 34.1,
-      "dv": 31.9,
-      "j": 38.4,
-      "obv": -60762.9
+      "hist": -0.0002,
+      "rsi": 45.1,
+      "k": 32.6,
+      "dv": 31.4,
+      "j": 34.9,
+      "obv": -60385.9
     }
   ]
 }
