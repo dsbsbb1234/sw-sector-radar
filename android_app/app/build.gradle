@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.swradar.sectorapp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.swradar.sectorapp"
+        minSdk 24
+        targetSdk 34
+        versionCode 210
+        versionName "2.1.0"
+        buildConfigField "String", "DASHBOARD_URL", "\"https://dsbsbb1234.github.io/sw-sector-radar/\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            def ksFile = file("release.keystore")
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword System.getenv("KEYSTORE_PASS") ?: "swradar2026"
+                keyAlias System.getenv("KEY_ALIAS") ?: "swradar"
+                keyPassword System.getenv("KEY_PASS") ?: "swradar2026"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (file("release.keystore").exists()) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+}

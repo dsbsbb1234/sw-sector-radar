@@ -466,8 +466,19 @@ html, body {
   .detail-main-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
+  .topbar-inner { padding: 8px 12px; gap: 8px; }
+  .brand h1 { font-size: 15px; }
+  .container { padding: 0 10px; gap: 12px; }
+  .card { padding: 12px; }
   .bench-cards { grid-template-columns: 1fr; }
   .radar-grid { grid-template-columns: 1fr; }
   .checklist-grid { grid-template-columns: 1fr; }
   .macro-mini-grid { grid-template-columns: 1fr; }
+  .rrg-chart { height: 320px; }
+  .detail-drawer { width: 100vw; }
+  .drawer-header { padding: 10px 12px; }
+  .drawer-body { padding: 10px 12px 24px; }
+  .detail-kline-chart { height: 340px; }
+  .risk-levels-grid { grid-template-columns: 1fr; }
+  .fund-kv-grid { grid-template-columns: 1fr; }
 }

@@ -2,5 +2,10 @@ __pycache__/
 *.py[cod]
 *.tmp
 data/cache/
+dist/
+android_app/.gradle/
+android_app/build/
+android_app/app/build/
+android_app/app/release.keystore
 .DS_Store
 Thumbs.db

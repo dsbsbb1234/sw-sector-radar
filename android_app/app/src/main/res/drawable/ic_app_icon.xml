@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 深海军蓝圆角底座 -->
+    <path
+        android:fillColor="#0F2942"
+        android:pathData="M24,10 H84 A14,14 0 0,1 98,24 V84 A14,14 0 0,1 84,98 H24 A14,14 0 0,1 10,84 V24 A14,14 0 0,1 24,10 Z" />
+    <!-- 顶部科技蓝微光带 -->
+    <path
+        android:fillColor="#1D4ED8"
+        android:pathData="M24,10 H84 A14,14 0 0,1 98,24 V30 H10 V24 A14,14 0 0,1 24,10 Z" />
+    <!-- 柱状量能示意 -->
+    <path android:fillColor="#38BDF8" android:pathData="M24,66 H34 V82 H24 Z" />
+    <path android:fillColor="#38BDF8" android:pathData="M40,56 H50 V82 H40 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M56,48 H66 V82 H56 Z" />
+    <path android:fillColor="#F87171" android:pathData="M72,38 H82 V82 H72 Z" />
+    <!-- 趋势向上折线 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M24,58 L44,46 L60,51 L82,30" />
+    <!-- 趋势终点圆点 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M82,25 A5,5 0 1,0 82,35 A5,5 0 1,0 82,25 Z" />
+</vector>

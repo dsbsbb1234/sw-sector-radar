@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.SwSectorRadar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#0F2942</item>
+        <item name="colorPrimaryDark">#FFFFFF</item>
+        <item name="colorAccent">#1D4ED8</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F3F6FA</item>
+    </style>
+</resources>

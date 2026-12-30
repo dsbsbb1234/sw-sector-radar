@@ -1401,6 +1401,11 @@
 
   // ---------------- 事件绑定 ----------------
   async function copyTextWithFallback(txt) {
+    if (window.AndroidBridge && typeof window.AndroidBridge.copyText === "function") {
+      try {
+        if (window.AndroidBridge.copyText(txt)) return true;
+      } catch (_) {}
+    }
     if (navigator.clipboard && window.isSecureContext) {
       try {
         await navigator.clipboard.writeText(txt);
@@ -1517,6 +1522,23 @@
         if (e.key === "ArrowRight") stepDetail(1);
       }
     });
+
+    // 供安卓 App 物理返回键调用：若有打开的弹窗或详情抽屉则优先关闭并返回 true
+    window.__SW_HANDLE_BACK__ = function () {
+      if (!$("cloud-guide-overlay").classList.contains("hidden")) {
+        $("cloud-guide-overlay").classList.add("hidden");
+        return true;
+      }
+      if (!$("settings-overlay").classList.contains("hidden")) {
+        $("settings-overlay").classList.add("hidden");
+        return true;
+      }
+      if (!$("detail-overlay").classList.contains("hidden")) {
+        closeDetail();
+        return true;
+      }
+      return false;
+    };
 
     // K线与条件回测工具栏
     $("kline-period-group").addEventListener("click", (e) => {
