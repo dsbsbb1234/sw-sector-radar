@@ -346,7 +346,7 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v3.0.1`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v3.0.2`;
     }
   }
 
@@ -771,6 +771,8 @@
         grid: { left: 50, right: 28, top: 36, bottom: 42 },
         tooltip: {
           trigger: "item",
+          confine: true,
+          extraCssText: "z-index: 20; pointer-events: none;",
           formatter: (p) => {
             const s = p.data?.sector, r = p.data?.rrg;
             if (!s || !r) return "";
@@ -1061,6 +1063,8 @@
         grid: { left: 50, right: 24, top: 32, bottom: 42 },
         tooltip: {
           trigger: "item",
+          confine: true,
+          extraCssText: "z-index: 20; pointer-events: none;",
           formatter: (p) => {
             const s = p.data?.sector;
             if (!s) return "";
@@ -1237,7 +1241,14 @@
   // =========================================================================
   // 共享组件：单行业详情页（首屏建议卡 + K线 + 4分段Tab）
   // =========================================================================
+  function hideAllChartTooltips() {
+    try { state.rrgChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
+    try { state.fundScatterChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
+    try { state.klineChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
+  }
+
   async function openDetail(code) {
+    hideAllChartTooltips();
     $("detail-overlay").classList.remove("hidden");
     document.body.style.overflow = "hidden";
     try {
@@ -1285,6 +1296,7 @@
   }
 
   function closeDetail() {
+    hideAllChartTooltips();
     if (!$("detail-overlay")) return;
     $("detail-overlay").classList.add("hidden");
     document.body.style.overflow = "";
@@ -1521,15 +1533,15 @@
     if (showLevels) {
       if (isEtfMode) {
         const pe = detail.etfs?.items?.[0];
-        if (pe?.atr_stop) series[0].markLine = { symbol: ["none", "none"], label: { position: "insideEndTop", fontSize: 10.5 }, data: [{ yAxis: pe.atr_stop, lineStyle: { color: "#16a34a", type: "dashed", width: 1.4 }, label: { formatter: `ETF止损 ¥${pe.atr_stop}`, color: "#16a34a" } }] };
+        if (pe?.atr_stop) series[0].markLine = { symbol: ["none", "none"], label: { position: "insideStartTop", fontSize: 10.5, backgroundColor: "rgba(255,255,255,0.88)", padding: [1, 4], borderRadius: 3 }, data: [{ yAxis: pe.atr_stop, lineStyle: { color: "#16a34a", type: "dashed", width: 1.4 }, label: { formatter: `ETF止损 ¥${pe.atr_stop}`, color: "#16a34a" } }] };
       } else {
         const rp = detail.risk_panel;
-        series[0].markLine = { symbol: ["none", "none"], label: { position: "insideEndTop", fontSize: 10.5 }, data: [{ yAxis: rp.resistance, lineStyle: { color: "#e84545", type: "dashed", width: 1.2 }, label: { formatter: `阻力 ${rp.resistance}`, color: "#e84545" } }, { yAxis: rp.ref_stop, lineStyle: { color: "#16a34a", type: "dashed", width: 1.4 }, label: { formatter: `止损 ${rp.ref_stop}`, color: "#16a34a" } }] };
+        series[0].markLine = { symbol: ["none", "none"], label: { position: "insideStartTop", fontSize: 10.5, backgroundColor: "rgba(255,255,255,0.88)", padding: [1, 4], borderRadius: 3 }, data: [{ yAxis: rp.resistance, lineStyle: { color: "#e84545", type: "dashed", width: 1.2 }, label: { formatter: `阻力 ${rp.resistance}`, color: "#e84545" } }, { yAxis: rp.ref_stop, lineStyle: { color: "#16a34a", type: "dashed", width: 1.4 }, label: { formatter: `止损 ${rp.ref_stop}`, color: "#16a34a" } }] };
       }
     }
     if (showMarkers) {
       const dateSet = new Set(dates);
-      series[0].markPoint = { symbol: "pin", symbolSize: 28, label: { fontSize: 9, color: "#fff" }, data: (detail.backtest?.markers || []).filter((m) => dateSet.has(m.date)).map((m) => ({ name: m.signal, coord: [m.date, m.price], value: m.signal.slice(0, 2), itemStyle: { color: m.signal.includes("底") || m.signal.includes("超跌") ? "#16a34a" : "#2962ff" } })) };
+      series[0].markPoint = { symbol: "pin", symbolSize: 24, label: { fontSize: 8.5, color: "#fff" }, data: (detail.backtest?.markers || []).filter((m) => dateSet.has(m.date)).map((m) => ({ name: m.signal, coord: [m.date, m.price], value: m.signal.slice(0, 2), itemStyle: { color: m.signal.includes("底") || m.signal.includes("超跌") ? "#16a34a" : "#2962ff" } })) };
     }
     if (showEma) {
       series.push({ name: "EMA20", type: "line", data: bars.map((b) => b.e20), showSymbol: false, lineStyle: { width: 1.4, color: "#2962ff" } }, { name: "EMA60", type: "line", data: bars.map((b) => b.e60), showSymbol: false, lineStyle: { width: 1.4, color: "#d97706" } });
@@ -1552,7 +1564,7 @@
     }
 
     const startPct = bars.length > 90 ? Math.round(((bars.length - 90) / bars.length) * 100) : 0;
-    state.klineChart.setOption({ animation: false, tooltip: { trigger: "axis", axisPointer: { type: "cross" } }, axisPointer: { link: [{ xAxisIndex: "all" }] }, grid: [{ left: 50, right: 14, top: 14, height: "57%" }, { left: 50, right: 14, top: "71%", height: "19%" }], xAxis: [{ type: "category", data: dates, boundaryGap: true, axisLine: { lineStyle: { color: "#d8e0ec" } } }, { type: "category", gridIndex: 1, data: dates, boundaryGap: true, axisLabel: { show: false }, axisLine: { lineStyle: { color: "#d8e0ec" } } }], yAxis: yAxes, dataZoom: [{ type: "inside", xAxisIndex: [0, 1], start: startPct, end: 100 }, { type: "slider", xAxisIndex: [0, 1], top: "92%", height: 16, start: startPct, end: 100 }], series }, true);
+    state.klineChart.setOption({ animation: false, tooltip: { trigger: "axis", confine: true, extraCssText: "z-index: 95; pointer-events: none;", axisPointer: { type: "cross" } }, axisPointer: { link: [{ xAxisIndex: "all" }] }, grid: [{ left: 50, right: 14, top: 14, height: "57%" }, { left: 50, right: 14, top: "71%", height: "19%" }], xAxis: [{ type: "category", data: dates, boundaryGap: true, axisLine: { lineStyle: { color: "#d8e0ec" } } }, { type: "category", gridIndex: 1, data: dates, boundaryGap: true, axisLabel: { show: false }, axisLine: { lineStyle: { color: "#d8e0ec" } } }], yAxis: yAxes, dataZoom: [{ type: "inside", xAxisIndex: [0, 1], start: startPct, end: 100 }, { type: "slider", xAxisIndex: [0, 1], top: "92%", height: 16, start: startPct, end: 100 }], series }, true);
     setTimeout(() => state.klineChart && state.klineChart.resize(), 40);
   }
 
@@ -1787,6 +1799,11 @@
     on("btn-close-detail", "click", closeDetail);
     on("btn-back-mobile", "click", closeDetail);
     on("detail-overlay", "click", (e) => { if (e.target === $("detail-overlay")) closeDetail(); });
+    on("drawer-body", "scroll", () => { try { state.klineChart?.dispatchAction({ type: "hideTip" }); } catch (_) {} });
+    window.addEventListener("scroll", hideAllChartTooltips, { passive: true });
+    document.addEventListener("touchstart", (e) => {
+      if (!e.target.closest("canvas")) hideAllChartTooltips();
+    }, { passive: true });
 
     // 详情页 4 分段 Tab 切换
     on("detail-tabs-nav", "click", (e) => {

@@ -48,22 +48,22 @@ jobs:
       - name: 6. 校验并整理成品 APK
         run: |
           mkdir -p dist
-          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-jin10-v3.0.1.apk
-          ls -lh dist/sw-sector-radar-jin10-v3.0.1.apk
+          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-jin10-v3.0.2.apk
+          ls -lh dist/sw-sector-radar-jin10-v3.0.2.apk
 
       - name: 7. 上传构建产物 Artifact
         uses: actions/upload-artifact@v4
         with:
           name: sw-sector-radar-jin10-apk
-          path: dist/sw-sector-radar-jin10-v3.0.1.apk
+          path: dist/sw-sector-radar-jin10-v3.0.2.apk
 
       - name: 8. 发布到 GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="apk-v3.0.1"
+          TAG="apk-v3.0.2"
           gh release delete "$TAG" --yes 2>/dev/null || true
           git push origin ":refs/tags/$TAG" 2>/dev/null || true
-          gh release create "$TAG" dist/sw-sector-radar-jin10-v3.0.1.apk \
-            --title "申万行业终端 Android 金十风格版 (v3.0.1)" \
-            --notes "核心修复与体验升级：1) 实时快照与盘后基底单调递增持久化，跨页切换/刷新/重启永不退回旧数据；2) @view-transition + 0ms本地缓存瞬出 + WebView同色防白闪，切页丝滑无顿挫；3) 账户资金与风控参数直接联动主页面「单行业安全上限」「单笔红线」及建议雷达买入金额，修改保存立即全页生效！"
+          gh release create "$TAG" dist/sw-sector-radar-jin10-v3.0.2.apk \
+            --title "申万行业终端 Android 金十风格版 (v3.0.2)" \
+            --notes "修复移动端重要交互问题：1) 彻底根治底层 ECharts 散点/RRG 悬浮框穿透盖在详情页且不消失的问题（打开详情/滚动/点非画布自动隐藏 + 限制层级 z-index:20 + confine防溢出）；2) 优化K线阻力/止损标签底衬防重叠。"
