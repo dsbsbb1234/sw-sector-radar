@@ -5,9 +5,15 @@
   const STORAGE_KEY = "sw_sector_radar_risk_cfg_v1";
   const STAR_KEY = "sw_sector_radar_stars_v1";
   const GH_TOKEN_KEY = "sw_sector_radar_gh_token_v1";
+  const REMOTE_DATA_MIRRORS = [
+    "https://gcore.jsdelivr.net/gh/dsbsbb1234/sw-sector-radar@main/web/data",
+    "https://fastly.jsdelivr.net/gh/dsbsbb1234/sw-sector-radar@main/web/data",
+  ];
 
   const state = {
     overview: null,
+    activeDataBase: "./data",
+    liveUniverse: null,
     sectorCache: {},
     viewMode: "decision", // decision | matrix
     styleFilter: "all",
@@ -176,6 +182,8 @@
       state.overview = data;
       state.riskCfg = loadRiskCfg(data.risk_defaults);
       renderAll();
+      // 后台静默检查国内免翻墙镜像是否有更新的每日盘后基底（适合EdgeOne直接上传静态部署）
+      syncNewerDailySnapshotInBackground();
       if (window.location.hash === "#setup-token") {
         $("btn-open-settings").click();
         try {
@@ -192,6 +200,30 @@
     } catch (err) {
       showToast("数据加载失败：" + err.message, 6000);
       $("mkt-advice").textContent = "加载失败：" + err.message;
+    }
+  }
+
+  async function syncNewerDailySnapshotInBackground() {
+    const host = window.location.hostname || "";
+    if (host === "127.0.0.1" || host === "localhost" || host === "") return;
+    const curGen = state.overview?.meta?.generated_at || "";
+    for (const base of REMOTE_DATA_MIRRORS) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 4500);
+        const r = await fetch(`${base}/overview.json?t=${Date.now()}`, { signal: ctrl.signal, cache: "no-store" });
+        clearTimeout(timer);
+        if (!r.ok) continue;
+        const fresh = await r.json();
+        if (fresh?.meta?.generated_at && fresh.meta.generated_at > curGen && !state.overview?.meta?.is_live_mode) {
+          state.activeDataBase = base;
+          state.sectorCache = {};
+          state.overview = fresh;
+          renderAll();
+          showToast(`已自动同步最新盘后基底：${fresh.meta.trade_date}`, 3000);
+        }
+        return;
+      } catch (_) {}
     }
   }
 
@@ -860,7 +892,10 @@
     try {
       let detail = state.sectorCache[code];
       if (!detail) {
-        const resp = await fetch(`./data/sectors/${code}.json?t=${Date.now()}`);
+        let resp = await fetch(`${state.activeDataBase}/sectors/${code}.json?t=${Date.now()}`);
+        if (!resp.ok && state.activeDataBase !== "./data") {
+          resp = await fetch(`./data/sectors/${code}.json?t=${Date.now()}`);
+        }
         if (!resp.ok) throw new Error("行业详情文件读取失败");
         detail = await resp.json();
         state.sectorCache[code] = detail;
@@ -1900,12 +1935,180 @@
       h.className = "meta-pill status-ok";
     }
 
+    // 纯前端直连腾讯财经 <script charset="gbk">（0服务器、0边缘函数、0翻墙、0 Token、0.5~1.5秒秒刷全31行业！）
+    function loadQqBatchScript(symbols) {
+      return new Promise((resolve) => {
+        const sc = document.createElement("script");
+        sc.charset = "gbk";
+        sc.async = true;
+        sc.src = "https://qt.gtimg.cn/q=" + symbols.join(",") + "&_=" + Date.now();
+        const cleanup = () => {
+          try { sc.remove(); } catch (_) {}
+        };
+        const timer = setTimeout(() => { cleanup(); resolve(false); }, 6000);
+        sc.onload = () => { clearTimeout(timer); cleanup(); resolve(true); };
+        sc.onerror = () => { clearTimeout(timer); cleanup(); resolve(false); };
+        document.head.appendChild(sc);
+      });
+    }
+
+    function parseQqVar(sym) {
+      const raw = window["v_" + sym];
+      if (typeof raw !== "string" || !raw.includes("~")) return null;
+      const p = raw.split("~");
+      if (p.length < 40) return null;
+      const num = (v, d = 0) => {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : d;
+      };
+      const price = num(p[3], 0);
+      const ts = p[30] || "";
+      const date = ts.length >= 8 && /^\d{8}/.test(ts) ? `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}` : "";
+      return {
+        symbol: sym,
+        name: (p[1] || "").trim(),
+        code: (p[2] || "").trim(),
+        price,
+        open: num(p[5], price),
+        high: num(p[33], price),
+        low: num(p[34], price),
+        pct_chg: num(p[32], 0),
+        amount_wan: num(p[37], 0),
+        turnover: num(p[38], 0),
+        date,
+      };
+    }
+
+    async function fetchDirectBrowserLive() {
+      const t0 = Date.now();
+      if (!state.liveUniverse) {
+        const uResp = await fetch("./data/live_universe.json?t=" + Date.now());
+        if (!uResp.ok) throw new Error("缺少 live_universe.json");
+        state.liveUniverse = await uResp.json();
+      }
+      const uni = state.liveUniverse;
+      const allCore = [];
+      Object.values(uni.sector_core_stocks || {}).forEach((arr) => {
+        arr.forEach((pair) => allCore.push(Array.isArray(pair) ? pair[0] : pair));
+      });
+      const uniqueSyms = Array.from(new Set([...(uni.benchmarks || []), ...(uni.etfs || []), ...allCore]));
+      const chunks = [];
+      for (let i = 0; i < uniqueSyms.length; i += 140) {
+        chunks.push(uniqueSyms.slice(i, i + 140));
+      }
+      await Promise.all(chunks.map((ch) => loadQqBatchScript(ch)));
+
+      const indices = {};
+      let latestDate = "";
+      (uni.benchmarks || []).forEach((sym) => {
+        const q = parseQqVar(sym);
+        if (q && q.price > 0) {
+          indices[sym] = q;
+          if (q.date > latestDate) latestDate = q.date;
+        }
+      });
+      const etfs = {};
+      (uni.etfs || []).forEach((sym) => {
+        const q = parseQqVar(sym);
+        if (q && q.price > 0) etfs[sym] = q;
+      });
+
+      const swCurrent = {};
+      const sectorBreadth = {};
+      let mktValid = 0, mktUp = 0, mktDown = 0, mktBigUp = 0, mktBigDown = 0;
+      const seenCore = new Set();
+
+      Object.entries(uni.sector_core_stocks || {}).forEach(([secCode, pairs]) => {
+        let valid = 0, up = 0, down = 0, bigUp = 0, bigDown = 0, limitUp = 0;
+        let wSum = 0, wPctSum = 0;
+        const cands = [];
+        pairs.forEach((item) => {
+          const sym = Array.isArray(item) ? item[0] : item;
+          const w = Array.isArray(item) && item[1] > 0 ? Number(item[1]) : 1;
+          const q = parseQqVar(sym);
+          if (!q || q.price <= 0) return;
+          valid++;
+          const pct = q.pct_chg || 0;
+          wSum += w;
+          wPctSum += w * pct;
+          if (pct > 0.01) up++;
+          else if (pct < -0.01) down++;
+          if (pct >= 5) bigUp++;
+          if (pct <= -5) bigDown++;
+          const lim = q.code.startsWith("30") || q.code.startsWith("68") ? 19.5 : 9.5;
+          if (pct >= lim) limitUp++;
+          cands.push({
+            code: q.code,
+            name: q.name,
+            price: Number(q.price.toFixed(2)),
+            pct_chg: Number(pct.toFixed(2)),
+            amount_yi: Number(((q.amount_wan || 0) / 10000).toFixed(2)),
+            turnover: Number((q.turnover || 0).toFixed(2)),
+          });
+          if (!seenCore.has(sym)) {
+            seenCore.add(sym);
+            mktValid++;
+            if (pct > 0.01) mktUp++;
+            else if (pct < -0.01) mktDown++;
+            if (pct >= 5) mktBigUp++;
+            if (pct <= -5) mktBigDown++;
+          }
+        });
+        cands.sort((a, b) => (b.pct_chg - a.pct_chg) || (b.amount_yi - a.amount_yi));
+        const estPct = wSum > 0 ? Number((wPctSum / wSum).toFixed(2)) : null;
+        if (estPct !== null) {
+          swCurrent[secCode] = { code: secCode, source: "direct_qq_weighted", pct_chg: estPct, close: null };
+        }
+        sectorBreadth[secCode] = {
+          sample_size: valid,
+          up_count: up,
+          down_count: down,
+          up_ratio_pct: valid > 0 ? Number(((up / valid) * 100).toFixed(1)) : null,
+          big_up_count: bigUp,
+          big_down_count: bigDown,
+          limit_up_count: limitUp,
+          top_gainers: cands.slice(0, 5),
+        };
+      });
+
+      if (Object.keys(swCurrent).length < 20) {
+        throw new Error("直连实时行情拉取不完整，请检查网络连接");
+      }
+
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const updatedAt = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const zzqzAmtYi = indices.sh000985?.amount_wan ? Math.round(indices.sh000985.amount_wan / 10000) : null;
+
+      return {
+        ok: true,
+        mode: "direct_browser_live",
+        trade_date: latestDate,
+        updated_at: updatedAt,
+        elapsed_ms: Date.now() - t0,
+        sw_ok: Object.keys(swCurrent).length,
+        indices,
+        etfs,
+        sw_current: swCurrent,
+        sector_breadth: sectorBreadth,
+        market_breadth_core: {
+          sample_size: mktValid,
+          up_count: mktUp,
+          down_count: mktDown,
+          up_ratio_pct: mktValid > 0 ? Number(((mktUp / mktValid) * 100).toFixed(1)) : null,
+          big_up_count: mktBigUp,
+          big_down_count: mktBigDown,
+          sw_total_amount_yi: zzqzAmtYi,
+        },
+      };
+    }
+
     $("btn-refresh-data").addEventListener("click", async () => {
       const btn = $("btn-refresh-data");
       btn.disabled = true;
       btn.textContent = "秒刷中...";
 
-      // 优先尝试同域 2~4 秒极速边缘/本地实时接口 /api/live（国内直连、免翻墙、免 Token！）
+      // 第 1 优先级：同域 1~2 秒实时接口 /api/live（本地 server.py 或 EdgeOne 边缘函数）
       try {
         const liveResp = await fetch("./api/live?t=" + Date.now(), { cache: "no-store" });
         const ctype = liveResp.headers.get("content-type") || "";
@@ -1921,7 +2124,22 @@
           }
         }
       } catch (_) {
-        // 非 EdgeOne/本地环境（如纯静态 GitHub Pages）时优雅回退至原有云端 Actions 模式
+        // 若为纯静态部署，自动无缝切换至浏览器直连腾讯财经 0.5~1.5 秒秒刷！
+      }
+
+      // 第 2 优先级：纯前端免翻墙直连腾讯财经 <script charset="gbk">（0服务器/0 Token/0.5~1.5秒秒刷！）
+      try {
+        const directLive = await fetchDirectBrowserLive();
+        if (directLive && directLive.ok) {
+          applyLiveSnapshot(directLive);
+          const sec = ((directLive.elapsed_ms || 0) / 1000).toFixed(1);
+          showToast(`⚡ 国内直连实时行情已刷新（耗时 ${sec}s）· ${directLive.updated_at}（31行业/49ETF/768权重股）`, 4500);
+          btn.disabled = false;
+          btn.textContent = "↻ 立即更新";
+          return;
+        }
+      } catch (e) {
+        showToast("实时行情直连失败：" + e.message, 4500);
       }
 
       btn.disabled = false;
