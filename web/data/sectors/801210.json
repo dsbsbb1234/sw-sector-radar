@@ -5,17 +5,17 @@
     "group": "消费",
     "val_anchor": "PE",
     "date": "2026-12-30",
-    "close": 6410.25,
-    "pct_chg": -0.62,
-    "pct_5d": -3.58,
-    "pct_20d": -1.7,
+    "close": 6425.25,
+    "pct_chg": -0.38,
+    "pct_5d": -3.35,
+    "pct_20d": -1.47,
     "regime": "弱势下跌",
-    "total_score": 20,
+    "total_score": 21,
     "score_delta_5d": -23,
     "dim_scores": {
       "trend": 0,
       "momentum": 16,
-      "volume": 32,
+      "volume": 33,
       "osc": 50
     },
     "w_bull": false,
@@ -32,14 +32,14 @@
       }
     ],
     "checklist_pass": 1,
-    "rr_ratio": 5.7,
+    "rr_ratio": 5.63,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 3.15,
-    "ref_stop": 6208.45,
+    "stop_loss_pct": 3.14,
+    "ref_stop": 6223.45,
     "resistance": 7561.55,
-    "upside_pct": 17.96,
-    "up_ratio_pct": 32.9,
-    "big_up_count": 1,
+    "upside_pct": 17.68,
+    "up_ratio_pct": 34.2,
+    "big_up_count": 2,
     "limit_up_count": 0,
     "amount_share_pct": 0.89,
     "crowding_pctile_5y": 35.8,
@@ -54,8 +54,8 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 96.82,
-      "rs_momentum": 99.32,
+      "rs_ratio": 96.87,
+      "rs_momentum": 99.33,
       "quadrant": "滞后",
       "prev_quadrant": "改善",
       "quad_shift": "改善→滞后",
@@ -87,14 +87,14 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 96.82,
-          "rs_momentum": 99.32
+          "rs_ratio": 96.87,
+          "rs_momentum": 99.33
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 93.6,
-      "rs_momentum": 95.92,
+      "rs_ratio": 93.79,
+      "rs_momentum": 95.98,
       "quadrant": "滞后",
       "prev_quadrant": "改善",
       "quad_shift": "改善→滞后",
@@ -126,8 +126,8 @@
         },
         {
           "date": "2027-01-01",
-          "rs_ratio": 93.6,
-          "rs_momentum": 95.92
+          "rs_ratio": 93.79,
+          "rs_momentum": 95.98
         }
       ]
     },
@@ -136,7 +136,7 @@
     "primary_etf": {
       "code": "159766",
       "name": "旅游ETF",
-      "pct_chg": -0.19,
+      "pct_chg": 0.19,
       "liquidity_grade": "中",
       "corr_60d": 0.75,
       "has_pure_etf": true
@@ -164,7 +164,7 @@
         "tone": "neutral"
       },
       "vol_ratio": {
-        "val": 0.19,
+        "val": 0.22,
         "tone": "neutral"
       },
       "crowding": {
@@ -177,11 +177,11 @@
         "tone": "bear"
       },
       "rsi": {
-        "val": 39.5,
+        "val": 39.9,
         "tone": "neutral"
       },
       "kdj": {
-        "val": "13/18",
+        "val": "14/18",
         "tone": "bear"
       },
       "bbw_pctile": {
@@ -190,7 +190,7 @@
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 3.15,
+        "val": 3.14,
         "tone": "neutral"
       }
     }
@@ -214,22 +214,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "fail",
-      "summary": "弱势下跌（四维分 20 · 5日Δ -23）",
+      "summary": "弱势下跌（四维分 21 · 5日Δ -23）",
       "detail": "启用：周/日EMA空头压制监控、极端负乖离(BIAS20)、低拥挤度出清观察 ｜ 屏蔽：KDJ/RSI普通超卖金叉(防下跌钝化接飞刀)、短周期反弹信号"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 5.70:1（优质(≥3:1)） · 拥挤度 35.8%",
-      "detail": "量比 0.19，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +18.0%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 5.63:1（优质(≥3:1)） · 拥挤度 35.8%",
+      "detail": "量比 0.22，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +17.7%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 6208.45（幅度 -3.1%）",
-      "detail": "结构支撑 6339.00 ｜ 1.5×ATR止损 6208.45；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 6223.45（幅度 -3.1%）",
+      "detail": "结构支撑 6342.12 ｜ 1.5×ATR止损 6223.45；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -251,17 +251,17 @@
     ]
   },
   "risk_panel": {
-    "close": 6410.25,
+    "close": 6425.25,
     "atr": 134.53,
-    "atr_pct": 2.1,
-    "atr_stop": 6208.45,
-    "struct_stop": 6339.0,
-    "ref_stop": 6208.45,
-    "stop_loss_pct": 3.15,
+    "atr_pct": 2.09,
+    "atr_stop": 6223.45,
+    "struct_stop": 6342.12,
+    "ref_stop": 6223.45,
+    "stop_loss_pct": 3.14,
     "resistance": 7561.55,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 17.96,
-    "rr_ratio": 5.7,
+    "upside_pct": 17.68,
+    "rr_ratio": 5.63,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -277,13 +277,13 @@
     "valid_non_st": 76,
     "st_count": 5,
     "st_ratio_pct": 6.2,
-    "up_count": 25,
-    "down_count": 48,
-    "up_ratio_pct": 32.9,
-    "big_up_count": 1,
+    "up_count": 26,
+    "down_count": 47,
+    "up_ratio_pct": 34.2,
+    "big_up_count": 2,
     "big_down_count": 2,
     "limit_up_count": 0,
-    "amount_yi": 23.8,
+    "amount_yi": 27.3,
     "amount_share_pct": 0.89,
     "amount_share_ma20_pct": 0.87,
     "amount_share_chg": 0.02,
@@ -294,42 +294,42 @@
       {
         "code": "000721",
         "name": "西安饮食",
-        "price": 9.15,
-        "pct_chg": 5.54,
-        "amount_yi": 5.62,
-        "turnover": 11.9
+        "price": 9.45,
+        "pct_chg": 9.0,
+        "amount_yi": 7.23,
+        "turnover": 15.23
       },
       {
         "code": "600706",
         "name": "曲江文旅",
-        "price": 6.52,
-        "pct_chg": 4.82,
-        "amount_yi": 0.94,
-        "turnover": 5.78
+        "price": 6.78,
+        "pct_chg": 9.0,
+        "amount_yi": 1.22,
+        "turnover": 7.42
       },
       {
-        "code": "000978",
-        "name": "桂林旅游",
-        "price": 5.71,
-        "pct_chg": -2.39,
-        "amount_yi": 0.31,
-        "turnover": 1.18
-      },
-      {
-        "code": "300859",
-        "name": "西域旅游",
-        "price": 20.24,
-        "pct_chg": -3.34,
-        "amount_yi": 0.34,
-        "turnover": 1.08
+        "code": "300012",
+        "name": "华测检测",
+        "price": 16.11,
+        "pct_chg": 0.56,
+        "amount_yi": 0.35,
+        "turnover": 0.15
       },
       {
         "code": "000888",
         "name": "峨眉山Ａ",
-        "price": 22.57,
-        "pct_chg": -3.46,
-        "amount_yi": 8.48,
-        "turnover": 7.05
+        "price": 22.98,
+        "pct_chg": -1.71,
+        "amount_yi": 9.05,
+        "turnover": 7.53
+      },
+      {
+        "code": "000978",
+        "name": "桂林旅游",
+        "price": 5.72,
+        "pct_chg": -2.22,
+        "amount_yi": 0.33,
+        "turnover": 1.23
       }
     ]
   },
@@ -384,20 +384,20 @@
         "name": "旅游ETF富国",
         "alias": "旅游ETF",
         "role": "主力",
-        "price": 0.524,
-        "pct_chg": -0.19,
-        "ret_20d": 0.77,
-        "tracking_diff_20d": 2.47,
+        "price": 0.526,
+        "pct_chg": 0.19,
+        "ret_20d": 1.15,
+        "tracking_diff_20d": 2.62,
         "corr_60d": 0.75,
-        "today_amount_wan": 889.0,
-        "ma20_amount_wan": 13831.5,
+        "today_amount_wan": 930.0,
+        "ma20_amount_wan": 13833.6,
         "liquidity_grade": "中",
         "d_bull": false,
         "w_bull": false,
         "trend_label": "周日空头",
         "ema20": 0.537,
-        "atr_stop": 0.508,
-        "atr_stop_pct": 3.05
+        "atr_stop": 0.51,
+        "atr_stop_pct": 3.04
       }
     ]
   },
@@ -6698,21 +6698,21 @@
       "o": 6427.42,
       "h": 6434.48,
       "l": 6396.83,
-      "c": 6410.25,
-      "v": 23.77,
-      "p": -0.62,
-      "e20": 6638.48,
-      "e60": 6823.94,
-      "bu": 7082.27,
-      "bl": 6339.0,
-      "dif": -80.757,
-      "dea": -40.808,
-      "hist": -79.898,
-      "rsi": 39.5,
-      "k": 13.3,
-      "dv": 17.7,
-      "j": 4.7,
-      "obv": 6513.9
+      "c": 6425.25,
+      "v": 27.28,
+      "p": -0.38,
+      "e20": 6639.91,
+      "e60": 6824.44,
+      "bu": 7080.65,
+      "bl": 6342.12,
+      "dif": -79.56,
+      "dea": -40.568,
+      "hist": -77.983,
+      "rsi": 39.9,
+      "k": 14.3,
+      "dv": 18.0,
+      "j": 6.8,
+      "obv": 6510.4
     }
   ],
   "weekly_kline": [
@@ -6882,7 +6882,7 @@
       "k": 65.9,
       "dv": 59.4,
       "j": 78.8,
-      "obv": 2439.6
+      "obv": 2439.5
     },
     {
       "d": "2024-11-08",
@@ -7071,7 +7071,7 @@
       "k": 38.3,
       "dv": 59.3,
       "j": -3.8,
-      "obv": 2317.8
+      "obv": 2317.7
     },
     {
       "d": "2025-01-10",
@@ -7281,7 +7281,7 @@
       "k": 78.8,
       "dv": 61.0,
       "j": 114.3,
-      "obv": 5631.0
+      "obv": 5630.9
     },
     {
       "d": "2025-03-21",
@@ -7407,7 +7407,7 @@
       "k": 63.6,
       "dv": 67.0,
       "j": 56.8,
-      "obv": 3605.8
+      "obv": 3605.7
     },
     {
       "d": "2025-04-30",
@@ -7470,7 +7470,7 @@
       "k": 52.2,
       "dv": 57.9,
       "j": 40.8,
-      "obv": 3234.4
+      "obv": 3234.3
     },
     {
       "d": "2025-05-23",
@@ -7680,7 +7680,7 @@
       "k": 85.8,
       "dv": 72.0,
       "j": 113.2,
-      "obv": 5749.0
+      "obv": 5748.9
     },
     {
       "d": "2025-08-01",
@@ -9220,21 +9220,21 @@
       "o": 6381.17,
       "h": 6454.28,
       "l": 6340.05,
-      "c": 6410.25,
-      "v": 224.3,
-      "p": -0.65,
-      "e20": 6898.2,
-      "e60": 7511.55,
-      "bu": 7742.02,
-      "bl": 6165.71,
-      "dif": -297.985,
-      "dea": -302.293,
-      "hist": 8.617,
-      "rsi": 39.0,
-      "k": 42.3,
-      "dv": 43.2,
-      "j": 40.3,
-      "obv": 4441.1
+      "c": 6425.25,
+      "v": 227.81,
+      "p": -0.42,
+      "e20": 6899.63,
+      "e60": 7512.04,
+      "bu": 7740.72,
+      "bl": 6168.51,
+      "dif": -296.788,
+      "dea": -302.054,
+      "hist": 10.532,
+      "rsi": 39.2,
+      "k": 42.7,
+      "dv": 43.4,
+      "j": 41.5,
+      "obv": 4437.6
     }
   ],
   "primary_etf_kline": [
@@ -12372,21 +12372,21 @@
       "o": 0.523,
       "h": 0.526,
       "l": 0.522,
-      "c": 0.524,
-      "v": 889.0,
-      "p": -0.19,
+      "c": 0.526,
+      "v": 930.0,
+      "p": 0.19,
       "e20": 0.537,
       "e60": 0.54,
       "bu": 0.569,
       "bl": 0.511,
-      "dif": -0.0015,
+      "dif": -0.0014,
       "dea": 0.0015,
-      "hist": -0.006,
-      "rsi": 40.7,
-      "k": 11.6,
-      "dv": 18.6,
-      "j": -2.4,
-      "obv": -554021.4
+      "hist": -0.0058,
+      "rsi": 42.0,
+      "k": 13.5,
+      "dv": 19.2,
+      "j": 2.0,
+      "obv": -552202.4
     }
   ]
 }
