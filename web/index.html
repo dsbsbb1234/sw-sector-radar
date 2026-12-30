@@ -2,227 +2,204 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>盘中实时盯盘 · 申万一级行业技术分析与ETF择时看板</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2942'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='28'%3ESW%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>盘中实时 · 申万行业投研终端</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232962ff'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3ESW%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./vendor/echarts.min.js"></script>
 </head>
 <body data-page="live">
-  <!-- 顶部导航栏 -->
+  <!-- 极简金十风顶栏 -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">SW·31</div>
-        <div>
-          <h1>申万一级行业技术分析与ETF择时看板</h1>
-          <p class="subtitle">三页分治：盘中实时盯盘 · 盘后深度复盘 · 基本面排雷估值</p>
-        </div>
-      </div>
+      <a href="./index.html" class="brand">
+        <span class="brand-badge">SW</span>
+        <span class="brand-title">申万行业终端</span>
+        <span class="brand-sub">31一级行业 · ETF择时</span>
+      </a>
 
-      <nav class="page-nav" aria-label="功能页面切换">
-        <a href="./index.html" class="page-nav-link active">⚡ 盘中实时 <span class="page-nav-sub">0.4s秒刷</span></a>
-        <a href="./review.html" class="page-nav-link">🌙 盘后复盘 <span class="page-nav-sub">策略与RRG</span></a>
-        <a href="./fundamentals.html" class="page-nav-link">📅 基本面排雷 <span class="page-nav-sub">估值与雷区</span></a>
+      <nav class="page-nav" aria-label="主导航">
+        <a href="./index.html" class="page-nav-link active"><span class="nav-dot-live"></span>盘中实时</a>
+        <a href="./review.html" class="page-nav-link">盘后复盘</a>
+        <a href="./fundamentals.html" class="page-nav-link">基本面排雷</a>
       </nav>
 
       <div class="topbar-actions">
-        <div class="meta-pills">
-          <span class="meta-pill" id="meta-trade-date">交易日：--</span>
-          <span class="meta-pill" id="meta-updated-at">更新：--</span>
-          <span class="meta-pill status-ok" id="meta-health">数据正常</span>
-        </div>
-        <button class="btn btn-outline" id="btn-open-settings" title="配置账户资金与风控铁律">⚙ 资金与风控</button>
-        <button class="btn btn-primary" id="btn-refresh-data" title="0.4秒国内直连刷新最新盘中行情">↻ 立即更新</button>
+        <span class="status-chip" id="meta-trade-date-chip"><span id="meta-trade-date">--</span></span>
+        <span class="status-chip" id="meta-health" title="点击查看数据状态"><span class="dot"></span><span id="meta-health-text">数据正常</span></span>
+        <button class="btn btn-primary" id="btn-refresh-data" title="0.4秒国内直连腾讯财经刷新">↻ 立即更新</button>
+        <button class="btn-icon" id="btn-open-settings" title="账户资金与风控设置">⚙</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- 实时页口径提示 -->
-    <div class="freq-banner tone-live">
-      <div>
-        <strong>⚡ 盘中实时盯盘页：</strong>
-        本页全部模块均支持点击右上角「<strong>↻ 立即更新</strong>」（或手机下拉刷新），国内直连腾讯财经 <strong>0.4 ~ 1.0 秒</strong>同步刷新六大指数、31 行业、49 只 ETF 价格、实时盈亏比与 768 只核心权重广度。
-      </div>
-      <div class="muted-text">盘后技术评分、RRG 与回测请切至「🌙 盘后复盘」</div>
+  <!-- 顶部超紧凑六大指数行情带（桌面1×6，手机3×2） -->
+  <section class="ticker-strip-wrap">
+    <div class="ticker-strip" id="ticker-strip"></div>
+  </section>
+
+  <!-- 金十经典 7:3 左主右辅双栏工作台 -->
+  <main class="workspace">
+    <!-- 左 70% 主内容区：单行风格胶囊 + 31行业高密度实时行情表 / 手机无横滑列表 -->
+    <div class="main-col">
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar red"></span>
+            <h2>31申万一级行业实时行情</h2>
+            <span class="panel-sub" id="live-updated-sub">国内直连 0.4s 刷新</span>
+          </div>
+          <div class="toolbar-right">
+            <select id="live-filter-special" class="select-ctrl">
+              <option value="all">全部31行业</option>
+              <option value="starred">★ 我的关注</option>
+              <option value="action_buy">🎯 可配/轻仓</option>
+              <option value="up_only">仅看上涨</option>
+              <option value="rr_ok">盈亏比≥2:1</option>
+              <option value="pure_etf">纯正行业ETF</option>
+            </select>
+            <input type="text" id="live-search" class="search-ctrl" placeholder="搜索行业 / ETF..." />
+          </div>
+        </div>
+
+        <!-- 单行紧凑风格胶囊筛选条 -->
+        <div class="style-chips-bar" id="style-strip"></div>
+
+        <!-- 桌面高密度表 -->
+        <div class="table-scroll desktop-table-wrap">
+          <table class="data-table" id="live-table">
+            <thead id="live-thead"></thead>
+            <tbody id="live-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- 手机端无横滑金十/券商 App 行情列表行 -->
+        <div class="m-quote-list" id="live-mobile-list"></div>
+      </section>
     </div>
 
-    <!-- 模块 1：六大核心指数实时行情 + 全市场核心广度 -->
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <span class="step-chip">LIVE INDICES & BREADTH</span>
-          <h2>六大核心宽基指数与全市场实时广度</h2>
+    <!-- 右 30% 常驻辅助栏：实时广度 + 涨跌榜 + 我的自选关注 -->
+    <aside class="side-col">
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar"></span>
+            <h2>盘面广度与仓位参考</h2>
+          </div>
+          <span class="tag-mini tag-neutral" id="live-mkt-regime">--</span>
         </div>
-        <div class="head-hint">上证 / 深证成指 / 创业板指 / 科创50 / 中证全指 / 沪深300 实时同步跳动</div>
-      </div>
-
-      <div class="live-summary-grid">
-        <div class="breadth-macro-box">
-          <div class="bm-row">
-            <div class="muted-label">全市场实时上涨广度（盘中基于 768 只核心权重股，盘后校准至 5000+ 全量）</div>
-            <div class="breadth-bar-wrap">
-              <div class="breadth-bar-up" id="mkt-up-bar" style="width:50%"></div>
+        <div class="panel-body temp-compact">
+          <div>
+            <div class="breadth-row-meta">
+              <span class="text-up">涨 <strong id="mkt-up-cnt">--</strong> (<span id="mkt-up-ratio">--</span>%)</span>
+              <span class="text-down">跌 <strong id="mkt-down-cnt">--</strong></span>
             </div>
-            <div class="breadth-stats">
-              <span class="text-up">上涨 <strong id="mkt-up-cnt">--</strong> (<span id="mkt-up-ratio">--</span>%)</span>
-              <span class="text-down">下跌 <strong id="mkt-down-cnt">--</strong></span>
-              <span class="muted-text">大涨≥5% <strong id="mkt-big-up">--</strong> ｜ 大跌≤-5% <strong id="mkt-big-down">--</strong></span>
+            <div class="breadth-bar-wrap"><div class="breadth-bar-up" id="mkt-up-bar" style="width:50%"></div></div>
+            <div class="breadth-row-meta muted-text">
+              <span>大涨≥5% <strong id="mkt-big-up">--</strong></span>
+              <span>大跌≤-5% <strong id="mkt-big-down">--</strong></span>
             </div>
           </div>
-        </div>
-
-        <div class="breadth-macro-box">
-          <div class="macro-mini-grid" style="border-top:none;padding-top:0">
-            <div class="mini-stat">
-              <span class="mini-label">实时两市成交额估算</span>
-              <span class="mini-val" id="mkt-amount">--</span>
-            </div>
-            <div class="mini-stat">
-              <span class="mini-label">当前大盘操作环境参考</span>
-              <span class="mini-val" id="live-mkt-regime">--</span>
-            </div>
-            <div class="mini-stat">
-              <span class="mini-label">单行业建议仓位系数</span>
-              <span class="mini-val" id="live-pos-factor">--</span>
-            </div>
+          <div class="kv-grid-2">
+            <div class="kv-mini"><div class="k">实时两市成交额</div><div class="v" id="mkt-amount">--</div></div>
+            <div class="kv-mini"><div class="k">建议仓位系数</div><div class="v" id="live-pos-factor">--</div></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="bench-cards" id="bench-cards"></div>
-    </section>
-
-    <!-- 模块 2：7 大风格主线实时涨跌 + 31 行业实时监控执行表 -->
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <span class="step-chip">LIVE 31 SECTORS & ETF EXECUTION</span>
-          <h2>大类风格实时涨跌与 31 个申万一级行业盘中监控表</h2>
+      <!-- 实时领涨 / 领跌 / 我的关注 3-Tab 快讯榜 -->
+      <section class="panel">
+        <div class="radar-tabs" style="grid-template-columns:repeat(3,1fr)" id="live-side-tabs">
+          <button class="radar-tab-btn active" data-side-tab="top_up">🔥 领涨Top6</button>
+          <button class="radar-tab-btn t-risk" data-side-tab="top_down">❄️ 领跌Top6</button>
+          <button class="radar-tab-btn" data-side-tab="stars">★ 自选盯盘</button>
         </div>
-        <div class="head-hint">点击风格卡快速过滤；点击任意行业行打开实时 K 线、领涨 Top5、ETF 实时价与反推仓位计算器</div>
-      </div>
-
-      <div class="style-strip" id="style-strip"></div>
-
-      <div class="table-toolbar">
-        <select id="live-filter-special" class="select-ctrl">
-          <option value="all">快捷筛选：全部 31 行业</option>
-          <option value="starred">★ 仅看我的关注/持仓</option>
-          <option value="up_only">仅看当前上涨行业</option>
-          <option value="rr_ok">实时盈亏比达标(≥2:1)</option>
-          <option value="pure_etf">仅看有纯正行业ETF</option>
-        </select>
-        <input type="text" id="live-search" class="search-ctrl" placeholder="搜索行业或ETF代码..." />
-      </div>
-
-      <div class="table-scroll">
-        <table class="data-table" id="live-table">
-          <thead id="live-thead"></thead>
-          <tbody id="live-tbody"></tbody>
-        </table>
-      </div>
-      <div class="table-footer-note">
-        注：盘中 31 行业实时涨跌幅按各行业前 25 大申万官方权重股实时加权合成（本地运行 server.py 时直取申万官方实时点位）；盈亏比随实时价格动态重算。
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="footer-risk">
-        <strong>概率思维与风险提示：</strong>
-        盘中实时行情用于核对价格、ETF 成交与盈亏比执行，切忌仅凭盘中瞬时脉冲追高；趋势定性、五步体检与回测统计请结合「🌙 盘后复盘」与「📅 基本面排雷」综合决策。本工具仅供个人投研辅助，不构成任何投资建议。
-      </div>
-      <div class="footer-meta">
-        <span>实时数据源：腾讯财经（六大指数/49只代表ETF/768只核心权重股）、申万宏源研究官网</span>
-        <span id="footer-build-info">--</span>
-      </div>
-    </footer>
+        <div class="radar-feed" id="live-side-feed"></div>
+      </section>
+    </aside>
   </main>
 
-  <!-- 共享组件：单行业深度下钻大抽屉 -->
+  <footer class="site-footer">
+    <div class="footer-box">
+      <strong>风险提示：</strong>盘中实时行情用于核对价格、ETF成交与盈亏比执行，趋势定性与排雷评估请结合「盘后复盘」与「基本面排雷」。数据仅供个人投研辅助，不构成任何投资建议。
+      <div class="footer-meta">
+        <span>数据源：腾讯财经（实时直连）、申万宏源研究官网</span>
+        <span id="footer-build-info">--</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 手机端底部固定原生 TabBar -->
+  <nav class="mobile-tabbar" aria-label="移动端底部导航">
+    <a href="./index.html" class="m-tab-item active"><span class="m-tab-icon">⚡</span><span>实时</span></a>
+    <a href="./review.html" class="m-tab-item"><span class="m-tab-icon">🌙</span><span>复盘</span></a>
+    <a href="./fundamentals.html" class="m-tab-item"><span class="m-tab-icon">📅</span><span>排雷</span></a>
+    <button type="button" class="m-tab-item" id="btn-mobile-settings"><span class="m-tab-icon">⚙</span><span>风控</span></button>
+  </nav>
+
+  <!-- 共享组件：单行业详情页（桌面右侧宽抽屉 / 手机全屏沉浸页 + 首屏建议卡+K线 + 4分段Tab） -->
   <div id="detail-overlay" class="modal-overlay hidden">
     <div class="detail-drawer">
       <div class="drawer-header">
         <div class="drawer-title-group">
-          <button class="star-btn big" id="d-star-btn" title="收藏/取消自选关注">☆</button>
-          <span class="sector-code-badge" id="d-code">801000</span>
+          <button class="btn-back-mobile" id="btn-back-mobile">← 返回</button>
+          <button class="star-btn big" id="d-star-btn" title="收藏自选">☆</button>
           <h2 id="d-name">行业名称</h2>
-          <span class="regime-badge" id="d-regime">--</span>
-          <span class="score-badge" id="d-score">综合分 --</span>
+          <span class="sector-code-badge" id="d-code">801000</span>
+          <span class="tag-mini tag-info" id="d-regime">--</span>
           <span id="d-pct" class="pct-big">--</span>
         </div>
         <div class="drawer-nav-actions">
-          <button class="btn btn-outline btn-xs" id="btn-prev-sector" title="上一个行业（键盘 ←）">← 上一行业</button>
-          <button class="btn btn-outline btn-xs" id="btn-next-sector" title="下一个行业（键盘 →）">下一行业 →</button>
+          <button class="btn btn-outline btn-xs" id="btn-prev-sector" title="上一个（键盘 ←）">← 上个</button>
+          <button class="btn btn-outline btn-xs" id="btn-next-sector" title="下一个（键盘 →）">下个 →</button>
           <button class="btn-close" id="btn-close-detail" aria-label="关闭">✕</button>
         </div>
       </div>
 
       <div class="drawer-body" id="drawer-body">
+        <!-- 首屏 1：💡 综合决策建议参谋卡 -->
         <div id="d-advice-banner" class="advice-banner hidden"></div>
         <div id="d-warnings-row" class="warnings-strip hidden"></div>
-        <div class="checklist-section">
-          <div class="sub-head">
-            <h3>买前五步全维体检清单（蓝=通过 · 黄=谨慎 · 玫红=未通过）</h3>
-            <span class="muted-text" id="d-regime-mask-hint"></span>
+
+        <!-- 首屏 2：主 K 线图（默认直接映入眼帘） -->
+        <div class="inner-card">
+          <div class="chart-toolbar">
+            <div class="seg-group" id="kline-period-group">
+              <button class="seg-btn active" data-period="daily">指数日线</button>
+              <button class="seg-btn" data-period="weekly">指数周线</button>
+              <button class="seg-btn" data-period="etf" id="btn-period-etf">主力ETF</button>
+            </div>
+            <div class="overlay-toggles">
+              <label class="chk-inline"><input type="checkbox" id="chk-ema" checked /> EMA20/60</label>
+              <label class="chk-inline"><input type="checkbox" id="chk-boll" /> 布林</label>
+              <label class="chk-inline"><input type="checkbox" id="chk-levels" checked /> 止损阻力</label>
+              <label class="chk-inline"><input type="checkbox" id="chk-markers" checked /> 买点</label>
+            </div>
+            <div class="seg-group" id="subchart-group">
+              <button class="seg-btn active" data-sub="vol">量+OBV</button>
+              <button class="seg-btn" data-sub="macd">MACD</button>
+              <button class="seg-btn" data-sub="rsi">RSI</button>
+              <button class="seg-btn" data-sub="kdj">KDJ</button>
+            </div>
           </div>
-          <div class="checklist-grid" id="d-checklist-grid"></div>
+          <div id="detail-kline-chart" class="detail-kline-chart"></div>
         </div>
-        <div class="detail-main-grid">
-          <div class="detail-left">
+
+        <!-- 下方 4 分段 Tab（手机端零长滚！） -->
+        <div class="detail-tabs-nav" id="detail-tabs-nav">
+          <button class="detail-tab-btn active" data-dtab="exec">仓位与ETF</button>
+          <button class="detail-tab-btn" data-dtab="check">五步体检</button>
+          <button class="detail-tab-btn" data-dtab="bt">历史条件胜率</button>
+          <button class="detail-tab-btn" data-dtab="fund">基本面与宽度</button>
+        </div>
+
+        <div class="detail-tab-pane active" data-dpane="exec">
+          <div class="pane-grid-2">
             <div class="inner-card">
-              <div class="chart-toolbar">
-                <div class="seg-group" id="kline-period-group">
-                  <button class="seg-btn active" data-period="daily">指数日线</button>
-                  <button class="seg-btn" data-period="weekly">指数周线</button>
-                  <button class="seg-btn" data-period="etf" id="btn-period-etf">主力ETF日线</button>
-                </div>
-                <div class="overlay-toggles">
-                  <label class="chk-inline"><input type="checkbox" id="chk-ema" checked /> EMA20/60</label>
-                  <label class="chk-inline"><input type="checkbox" id="chk-boll" /> 布林带</label>
-                  <label class="chk-inline"><input type="checkbox" id="chk-levels" checked /> 止损/阻力线</label>
-                  <label class="chk-inline"><input type="checkbox" id="chk-markers" checked /> 历史买点</label>
-                </div>
-                <div class="seg-group" id="subchart-group">
-                  <button class="seg-btn active" data-sub="vol">量能+OBV</button>
-                  <button class="seg-btn" data-sub="macd">MACD</button>
-                  <button class="seg-btn" data-sub="rsi">RSI</button>
-                  <button class="seg-btn" data-sub="kdj">KDJ</button>
-                </div>
-              </div>
-              <div id="detail-kline-chart" class="detail-kline-chart"></div>
-            </div>
-            <div class="inner-card">
-              <div class="sub-head">
-                <div>
-                  <h3>历史信号条件胜率速查（近2年·500交易日无未来函数）</h3>
-                  <p class="muted-text">支持按大盘顺/逆风拆解，对比单行业与全31行业基准的胜率、均益、中位回撤及盈亏比</p>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-                  <div class="seg-group" id="bt-regime-group">
-                    <button class="seg-btn active" data-bt-regime="all">全部环境</button>
-                    <button class="seg-btn" data-bt-regime="tailwind">仅大盘顺风</button>
-                    <button class="seg-btn" data-bt-regime="headwind">仅大盘逆风</button>
-                  </div>
-                  <select id="bt-signal-select" class="select-ctrl"></select>
-                </div>
-              </div>
-              <div id="bt-table-wrap"></div>
-            </div>
-          </div>
-          <div class="detail-right">
-            <div class="inner-card card-highlight">
-              <div class="sub-head">
-                <h3>止损护栏与反推仓位计算器</h3>
-                <span class="rr-pill" id="d-rr-pill">盈亏比 --</span>
-              </div>
+              <div class="sub-head"><h3>止损护栏与反推仓位计算器</h3><span class="tag-mini" id="d-rr-pill">盈亏比 --</span></div>
               <div class="risk-levels-grid" id="d-risk-levels"></div>
               <div class="calc-box">
-                <div class="calc-row">
-                  <label>测算标的：</label>
-                  <select id="calc-target-select" class="select-ctrl full"></select>
-                </div>
+                <div class="calc-row"><label>测算标的：</label><select id="calc-target-select" class="select-ctrl full"></select></div>
                 <div class="calc-grid-2">
                   <div class="calc-field"><label>总账户资金(元)</label><input type="number" id="calc-capital" step="10000" min="10000" /></div>
                   <div class="calc-field"><label>单笔最大亏损(%)</label><input type="number" id="calc-risk-pct" step="0.1" min="0.2" max="5" /></div>
@@ -236,12 +213,48 @@
               <div class="sub-head"><h3>代表性高流动性 ETF 联动</h3><span class="muted-text" id="d-etf-pure-tag"></span></div>
               <div id="d-etf-list"></div>
             </div>
+          </div>
+        </div>
+
+        <div class="detail-tab-pane" data-dpane="check">
+          <div class="inner-card">
+            <div class="sub-head">
+              <h3>买前五步全维体检（蓝=通过 · 黄=谨慎 · 红=未过）</h3>
+              <span class="muted-text" id="d-score-line"></span>
+            </div>
+            <div class="muted-text" id="d-regime-mask-hint" style="margin-bottom:9px"></div>
+            <div class="checklist-grid" id="d-checklist-grid"></div>
+          </div>
+        </div>
+
+        <div class="detail-tab-pane" data-dpane="bt">
+          <div class="inner-card">
+            <div class="sub-head">
+              <div>
+                <h3>近2年历史信号条件胜率（500交易日无未来函数）</h3>
+                <p class="muted-text" style="margin:2px 0 0">按大盘顺/逆风拆解，对比单行业与全31行业大样本基准</p>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                <div class="seg-group" id="bt-regime-group">
+                  <button class="seg-btn active" data-bt-regime="all">全部</button>
+                  <button class="seg-btn" data-bt-regime="tailwind">仅顺风</button>
+                  <button class="seg-btn" data-bt-regime="headwind">仅逆风</button>
+                </div>
+                <select id="bt-signal-select" class="select-ctrl"></select>
+              </div>
+            </div>
+            <div id="bt-table-wrap"></div>
+          </div>
+        </div>
+
+        <div class="detail-tab-pane" data-dpane="fund">
+          <div class="pane-grid-2">
             <div class="inner-card">
-              <div class="sub-head"><h3>基本面估值锚与排雷护盾</h3><span class="fund-pill" id="d-fund-badge">--</span></div>
+              <div class="sub-head"><h3>基本面估值锚与排雷护盾</h3><span class="tag-mini" id="d-fund-badge">--</span></div>
               <div id="d-fund-body"></div>
             </div>
             <div class="inner-card">
-              <div class="sub-head"><h3>内部宽度与交易拥挤度（已剔除ST）</h3><span class="muted-text" id="d-breadth-meta"></span></div>
+              <div class="sub-head"><h3>成分股内部宽度与领涨Top5</h3><span class="muted-text" id="d-breadth-meta"></span></div>
               <div id="d-breadth-body"></div>
             </div>
           </div>
@@ -254,53 +267,29 @@
   <div id="settings-overlay" class="modal-overlay hidden">
     <div class="settings-modal">
       <div class="drawer-header">
-        <h3>账户级资金管理与风控参数</h3>
+        <h3 style="margin:0;font-size:15px">账户级资金管理与风控参数</h3>
         <button class="btn-close" id="btn-close-settings">✕</button>
       </div>
       <div class="settings-body">
-        <p class="muted-text">参数仅保存在你的本地浏览器（localStorage），跨三个页面自动共享生效。</p>
+        <p class="muted-text" style="margin:0">仅保存在本机浏览器/App 本地，跨全部三页实时同步生效。</p>
         <div class="form-row"><label>总投资资金（人民币元）</label><input type="number" id="set-capital" step="10000" min="10000" /></div>
-        <div class="form-row"><label>单笔交易最大可承受亏损比例（推荐 1.0% ~ 1.5%）</label><input type="number" id="set-risk-pct" step="0.1" min="0.2" max="5" /></div>
+        <div class="form-row"><label>单笔最大可承受亏损比例（推荐 1.0% ~ 1.5%）</label><input type="number" id="set-risk-pct" step="0.1" min="0.2" max="5" /></div>
         <div class="form-row"><label>单一行业最大仓位上限（推荐 15% ~ 20%）</label><input type="number" id="set-sector-cap" step="1" min="5" max="50" /></div>
         <div class="settings-divider"></div>
         <div class="form-row">
-          <label>GitHub 全量盘后重算令牌（可选 · 仅用于远程手动跑盘后500日回测）</label>
-          <input type="password" id="set-gh-token" placeholder="粘贴 github_pat_... 仅保存在本机浏览器" autocomplete="off" />
-          <div class="muted-text" style="margin-top:5px;line-height:1.5">
-            注：盘中 0.4 秒实时刷新<strong>无需此令牌</strong>；仅当你需要手动触发云端完整盘后回测时可选填（<a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener" class="text-info">前往创建 ↗</a>）。
-          </div>
+          <label>GitHub 全量盘后重算令牌（可选 · 盘中 0.4s 实时刷新无需填写）</label>
+          <input type="password" id="set-gh-token" placeholder="粘贴 github_pat_... 仅存本机" autocomplete="off" />
         </div>
         <div class="settings-actions">
           <button class="btn btn-outline" id="btn-clear-token">清除令牌</button>
-          <button class="btn btn-outline" id="btn-reset-settings">恢复稳健默认</button>
+          <button class="btn btn-outline" id="btn-reset-settings">恢复默认</button>
           <button class="btn btn-primary" id="btn-save-settings">保存配置</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="cloud-guide-overlay" class="modal-overlay hidden">
-    <div class="settings-modal">
-      <div class="drawer-header">
-        <h3>云端全量盘后重算方式</h3>
-        <button class="btn-close" id="btn-close-cloud-guide">✕</button>
-      </div>
-      <div class="settings-body">
-        <p style="margin:0;color:var(--text-sub);line-height:1.6">每个交易日 16:30 / 18:30 已自动完成全量盘后重算。如需立即手动触发一次全量盘后重算，两种免费方式任选：</p>
-        <div class="guide-option">
-          <strong>方式 1：</strong>
-          <p class="muted-text" style="margin:4px 0 8px">在设置中填入最小权限 GitHub Token 后一键原地触发。</p>
-          <button class="btn btn-primary" id="btn-guide-open-token">⚙ 去填入免费 Token</button>
-        </div>
-        <div class="guide-option">
-          <strong>方式 2：</strong>
-          <p class="muted-text" style="margin:4px 0 8px">免配置直接前往 GitHub Actions 页面点击 Run workflow。</p>
-          <a id="link-gh-actions" href="https://github.com/dsbsbb1234/sw-sector-radar/actions/workflows/daily_update.yml" target="_blank" rel="noopener" class="btn btn-outline" style="display:inline-block;text-decoration:none">前往 GitHub Actions ↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <div id="cloud-guide-overlay" class="modal-overlay hidden"></div>
   <div id="toast" class="toast hidden"></div>
   <script src="./app.js"></script>
 </body>

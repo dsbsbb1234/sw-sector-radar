@@ -48,22 +48,22 @@ jobs:
       - name: 6. 校验并整理成品 APK
         run: |
           mkdir -p dist
-          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-cn-v2.4.0.apk
-          ls -lh dist/sw-sector-radar-cn-v2.4.0.apk
+          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-jin10-v3.0.0.apk
+          ls -lh dist/sw-sector-radar-jin10-v3.0.0.apk
 
       - name: 7. 上传构建产物 Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sw-sector-radar-cn-apk
-          path: dist/sw-sector-radar-cn-v2.4.0.apk
+          name: sw-sector-radar-jin10-apk
+          path: dist/sw-sector-radar-jin10-v3.0.0.apk
 
       - name: 8. 发布到 GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="apk-v2.4.0"
+          TAG="apk-v3.0.0"
           gh release delete "$TAG" --yes 2>/dev/null || true
           git push origin ":refs/tags/$TAG" 2>/dev/null || true
-          gh release create "$TAG" dist/sw-sector-radar-cn-v2.4.0.apk \
-            --title "申万行业看板 Android 综合建议参谋版 (v2.4.0)" \
-            --notes "全新升级「五档互斥综合操作建议决策引擎」：消除多栏信号打架，每个行业输出唯一行动结论、触发/防守价位与账户级建议仓位上限；三页独立架构 + RRG 周/日双频 + 0.4 秒直连腾讯刷新，国内免翻墙免 Token 永久免费！"
+          gh release create "$TAG" dist/sw-sector-radar-jin10-v3.0.0.apk \
+            --title "申万行业终端 Android 金十风格重塑版 (v3.0.0)" \
+            --notes "全面仿金十数据 App 与网页端重塑视觉与交互：亮白金融蓝极净终端风、手机底部固定原生 TabBar、3×2 紧凑六大指数带、无横滑实心红绿胶囊行情列表行、全屏沉浸式详情页（首屏直出综合建议卡+K线 + 4分段Tab），内置离线基底 0.1 秒瞬开、0.4 秒直连腾讯实时刷新，国内免翻墙永久免费！"
