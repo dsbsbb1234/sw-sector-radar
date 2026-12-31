@@ -252,7 +252,7 @@ def detect_divergence_at(df, idx, lookback=35):
     return {"bull_div": bull_div, "bear_div": bear_div}
 
 
-def compute_rrg_series(sector_df, bench_df, tail_weeks=6, tail_days=10):
+def compute_rrg_series(sector_df, bench_df, tail_weeks=26, tail_days=60):
     """
     计算单个行业相对基准的 RRG 相对旋转坐标：
     - RS-Ratio（横轴，>100 跑赢基准）

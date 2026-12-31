@@ -1040,8 +1040,8 @@ def pack_index_detail(sym, idx_state, df_d, df_w):
             "support": support,
             "resistance": resist,
         },
-        "daily_kline": _pack_kline(df_d, 260, price_digits=2),
-        "weekly_kline": _pack_kline(df_w, 120, price_digits=2),
+        "daily_kline": _pack_kline(df_d, 650, price_digits=2),
+        "weekly_kline": _pack_kline(df_w, 200, price_digits=2),
     }
 
 
@@ -1077,7 +1077,7 @@ def analyze_etfs_for_sector(code, sector_df_d, raw, params):
             continue
 
         if idx == 0:
-            primary_etf_kline = _pack_kline(df_d, 150, price_digits=3)
+            primary_etf_kline = _pack_kline(df_d, 620, price_digits=3)
 
         last = df_d.iloc[-1]
         last_w = df_w.iloc[-1] if not df_w.empty else last
@@ -1191,8 +1191,8 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
     primary_etf_kline = etf_info.pop("primary_kline", [])
 
     # 双基准 RRG：相对沪深300 & 相对中证全指（去除大小盘风格漂移干扰）
-    rrg_hs300 = compute_rrg_series(df_d, hs300_df_d, tail_weeks)
-    rrg_zzqz = compute_rrg_series(df_d, zzqz_df_d, tail_weeks)
+    rrg_hs300 = compute_rrg_series(df_d, hs300_df_d, tail_weeks=26, tail_days=60)
+    rrg_zzqz = compute_rrg_series(df_d, zzqz_df_d, tail_weeks=26, tail_days=60)
 
     last_d = df_d.iloc[-1]
     prev_d = df_d.iloc[-2] if len(df_d) >= 2 else last_d
@@ -1708,8 +1708,8 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
             "lookback_days": params.get("backtest_params", {}).get("lookback_days", 500),
             "cooldown_days": params.get("backtest_params", {}).get("cooldown_days", 10),
         },
-        "daily_kline": _pack_kline(df_d, 260, price_digits=2),
-        "weekly_kline": _pack_kline(df_w, 120, price_digits=2),
+        "daily_kline": _pack_kline(df_d, 650, price_digits=2),
+        "weekly_kline": _pack_kline(df_w, 200, price_digits=2),
         "primary_etf_kline": primary_etf_kline,
     }
 

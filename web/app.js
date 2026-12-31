@@ -34,7 +34,9 @@
     isRefreshing: false,
     cfExpanded: false,
     capitalData: null,
-    cfWindow: 60, // 20 | 60 | 120
+    cfWindow: 60, // 20 | 60 | 120 | 250 | 0(all) | -1(custom date range)
+    cfStartDate: "",
+    cfEndDate: "",
     cfBroadMode: "share", // share | amt | vr | spread
     cfMarginMode: "bal", // bal | vr
     cfTierFilter: "all",
@@ -50,6 +52,7 @@
     fundSideTab: "risks", // risks | safe
     detailTab: "exec", // exec | check | bt | fund
     rrgFreq: "weekly",
+    rrgTailLen: 6,
     rrgBench: "zzqz",
     rrgFilter: "all",
     rrgShowAllTails: false,
@@ -59,6 +62,9 @@
     klineChart: null,
     currentDetail: null,
     klinePeriod: "daily",
+    klineWin: 66, // 22 | 66 | 130 | 250 | 0(all) | -1(custom date range)
+    klineStartDate: "",
+    klineEndDate: "",
     subChartType: "vol",
     btRegime: "all",
     stars: new Set(),
@@ -166,7 +172,9 @@
   }
   function getRrgTail(r) {
     if (!r) return [];
-    return state.rrgFreq === "daily" && Array.isArray(r.daily_tail) && r.daily_tail.length ? r.daily_tail : r.tail || [];
+    const raw = state.rrgFreq === "daily" && Array.isArray(r.daily_tail) && r.daily_tail.length ? r.daily_tail : r.tail || [];
+    const n = Math.max(2, Number(state.rrgTailLen) || (state.rrgFreq === "daily" ? 10 : 6));
+    return raw.slice(-n);
   }
 
   function parseTs(str) {
@@ -369,7 +377,7 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.0`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.1`;
     }
   }
 
@@ -490,6 +498,35 @@
     }
   }
 
+  function filterSeriesByRange(arr, winDays, startDate, endDate) {
+    if (!Array.isArray(arr) || !arr.length) return [];
+    if (winDays === -1 && (startDate || endDate)) {
+      const s = startDate || "0000-00-00";
+      const e = endDate || "9999-99-99";
+      const filtered = arr.filter((x) => x.d >= s && x.d <= e);
+      return filtered.length ? filtered : arr;
+    }
+    if (!winDays || winDays <= 0) return arr;
+    return arr.slice(-winDays);
+  }
+
+  function syncCapitalDateInputs() {
+    const raw = state.cfBroadMode === "share" && state.capitalData?.share_history?.length
+      ? state.capitalData.share_history
+      : (state.capitalData?.broad_history || []);
+    if (!raw.length) return;
+    const sub = filterSeriesByRange(raw, state.cfWindow, state.cfStartDate, state.cfEndDate);
+    const sEl = $("cf-date-start"), eEl = $("cf-date-end");
+    if (sEl && eEl && sub.length) {
+      sEl.min = raw[0].d; sEl.max = raw[raw.length - 1].d;
+      eEl.min = raw[0].d; eEl.max = raw[raw.length - 1].d;
+      if (state.cfWindow !== -1) {
+        sEl.value = sub[0].d;
+        eEl.value = sub[sub.length - 1].d;
+      }
+    }
+  }
+
   function renderCapitalBroadChart() {
     const dom = $("cf-broad-chart");
     const raw = state.capitalData?.broad_history || [];
@@ -499,9 +536,10 @@
       state.cfBroadChart = echarts.init(dom);
       window.addEventListener("resize", () => state.cfBroadChart && state.cfBroadChart.resize());
     }
+    syncCapitalDateInputs();
     const mode = state.cfBroadMode;
     if (mode === "share" && shRaw.length) {
-      const subS = shRaw.slice(-state.cfWindow);
+      const subS = filterSeriesByRange(shRaw, state.cfWindow, state.cfStartDate, state.cfEndDate);
       const datesS = subS.map((x) => x.d.slice(5));
       state.cfBroadChart.setOption({
         animation: false,
@@ -518,13 +556,14 @@
           },
         },
         legend: { top: 0, left: 0, data: ["510300份额(亿份)", "510300单日净申赎", "512100份额", "512050(A500对照)", "沪深300(右)"], textStyle: { fontSize: 11 } },
-        grid: { left: 52, right: 50, top: 56, bottom: 26 },
+        grid: { left: 52, right: 50, top: 56, bottom: 48 },
         xAxis: { type: "category", data: datesS, axisLabel: { fontSize: 10.5, color: "#64748b" } },
         yAxis: [
           { type: "value", name: "场内份额(亿份)", nameGap: 10, nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -20] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
           { type: "value", scale: true, splitLine: { show: false }, axisLabel: { fontSize: 10.5, color: "#475569" } },
           { type: "value", show: false, scale: true },
         ],
+        dataZoom: [{ type: "inside", xAxisIndex: 0 }, { type: "slider", xAxisIndex: 0, bottom: 4, height: 18 }],
         series: [
           { name: "510300份额(亿份)", type: "line", data: subS.map((x) => x.s300), showSymbol: false, lineStyle: { width: 2.5, color: "#2962ff" }, areaStyle: { color: "rgba(41,98,255,0.09)" } },
           { name: "510300单日净申赎", type: "bar", yAxisIndex: 2, data: subS.map((x) => ({ value: x.d300, itemStyle: { color: (x.d300 || 0) >= 0 ? "rgba(232,69,69,0.58)" : "rgba(22,163,74,0.58)" } })) },
@@ -535,7 +574,7 @@
       }, true);
       return;
     }
-    const sub = raw.slice(-state.cfWindow);
+    const sub = filterSeriesByRange(raw, state.cfWindow, state.cfStartDate, state.cfEndDate);
     const dates = sub.map((x) => x.d.slice(5));
     let series = [], yLeftName = "成交额(亿元)", legendData = [];
 
@@ -551,7 +590,7 @@
       yLeftName = "相对20日量比(x)";
       legendData = ["300/50量比", "500/1000量比", "双创量比", "沪深300(右)"];
       series = [
-        { name: "300/50量比", type: "line", data: sub.map((x) => x.big_vr), showSymbol: false, lineStyle: { width: 2, color: "#e84545" }, markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#94a3b8" }, data: [{ yAxis: 1.6, label: { formatter: "1.6x放量" } }, { yAxis: 0.7, label: { formatter: "0.7x缩量" } }] } },
+        { name: "300/50量比", type: "line", data: sub.map((x) => x.big_vr), showSymbol: false, lineStyle: { width: 2, color: "#e84545" }, markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#94a3b8" }, label: { position: "insideStartTop", fontSize: 10.5, backgroundColor: "rgba(255,255,255,0.88)", padding: [1, 4], borderRadius: 3 }, data: [{ yAxis: 1.6, label: { formatter: "1.6x 放量线", color: "#e84545" } }, { yAxis: 0.7, label: { formatter: "0.7x 缩量线", color: "#16a34a" } }] } },
         { name: "500/1000量比", type: "line", data: sub.map((x) => x.mid_vr), showSymbol: false, lineStyle: { width: 1.7, color: "#2962ff" } },
         { name: "双创量比", type: "line", data: sub.map((x) => x.gem_vr), showSymbol: false, lineStyle: { width: 1.5, color: "#10b981" } },
         { name: "沪深300(右)", type: "line", yAxisIndex: 1, data: sub.map((x) => x.hs300), showSymbol: false, lineStyle: { width: 1.5, type: "dotted", color: "#475569" } },
@@ -560,7 +599,7 @@
       yLeftName = "蓝筹-中小量比差";
       legendData = ["蓝筹-中小剪刀差", "沪深300(右)"];
       series = [
-        { name: "蓝筹-中小剪刀差", type: "bar", data: sub.map((x) => ({ value: x.spread, itemStyle: { color: x.spread >= 0.45 ? "#e84545" : x.spread >= 0 ? "#93c5fd" : "#16a34a" } })), markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#d97706" }, data: [{ yAxis: 0.45, label: { formatter: "+0.45独护警戒" } }] } },
+        { name: "蓝筹-中小剪刀差", type: "bar", data: sub.map((x) => ({ value: x.spread, itemStyle: { color: x.spread >= 0.45 ? "#e84545" : x.spread >= 0 ? "#93c5fd" : "#16a34a" } })), markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#d97706" }, label: { position: "insideStartTop", fontSize: 10.5, color: "#b45309", backgroundColor: "rgba(255,255,255,0.9)", padding: [1, 4], borderRadius: 3 }, data: [{ yAxis: 0.45, label: { formatter: "+0.45 蓝筹独护警戒" } }] } },
         { name: "沪深300(右)", type: "line", yAxisIndex: 1, data: sub.map((x) => x.hs300), showSymbol: false, lineStyle: { width: 2, color: "#151922" } },
       ];
     }
@@ -581,12 +620,13 @@
         },
       },
       legend: { top: 0, left: 0, data: legendData, textStyle: { fontSize: 11 } },
-      grid: { left: 52, right: 50, top: 56, bottom: 26 },
+      grid: { left: 52, right: 50, top: 56, bottom: 48 },
       xAxis: { type: "category", data: dates, axisLabel: { fontSize: 10.5, color: "#64748b" } },
       yAxis: [
         { type: "value", name: yLeftName, nameGap: 10, nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -20] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
         { type: "value", scale: true, splitLine: { show: false }, axisLabel: { fontSize: 10.5, color: "#475569" } },
       ],
+      dataZoom: [{ type: "inside", xAxisIndex: 0 }, { type: "slider", xAxisIndex: 0, bottom: 4, height: 18 }],
       series,
     }, true);
   }
@@ -599,7 +639,7 @@
       state.cfMarginChart = echarts.init(dom);
       window.addEventListener("resize", () => state.cfMarginChart && state.cfMarginChart.resize());
     }
-    const sub = raw.slice(-state.cfWindow);
+    const sub = filterSeriesByRange(raw, state.cfWindow, state.cfStartDate, state.cfEndDate);
     const dates = sub.map((x) => x.d.slice(5));
     const mode = state.cfMarginMode;
     let series = [], yLeftName = "两融余额(亿)", legendData = [];
@@ -615,7 +655,7 @@
       yLeftName = "融资买入量比(x)";
       legendData = ["融资买入相对20日量比", "中证全指(右)"];
       series = [
-        { name: "融资买入相对20日量比", type: "line", data: sub.map((x) => x.buy_vr), showSymbol: false, lineStyle: { width: 2, color: "#e84545" }, markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#94a3b8" }, data: [{ yAxis: 1.4, label: { formatter: "1.4x激增" } }, { yAxis: 0.65, label: { formatter: "0.65x冰点" } }] } },
+        { name: "融资买入相对20日量比", type: "line", data: sub.map((x) => x.buy_vr), showSymbol: false, lineStyle: { width: 2, color: "#e84545" }, markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#94a3b8" }, label: { position: "insideStartTop", fontSize: 10.5, backgroundColor: "rgba(255,255,255,0.9)", padding: [1, 4], borderRadius: 3 }, data: [{ yAxis: 1.4, label: { formatter: "1.4x 激增", color: "#e84545" } }, { yAxis: 0.65, label: { formatter: "0.65x 冰点", color: "#2962ff" } }] } },
         { name: "中证全指(右)", type: "line", yAxisIndex: 1, data: sub.map((x) => x.zzqz), showSymbol: false, lineStyle: { width: 1.6, type: "dotted", color: "#151922" } },
       ];
     }
@@ -634,13 +674,14 @@
         },
       },
       legend: { top: 0, left: 0, data: legendData, textStyle: { fontSize: 11 } },
-      grid: { left: 56, right: 50, top: 56, bottom: 26 },
+      grid: { left: 56, right: 50, top: 56, bottom: 48 },
       xAxis: { type: "category", data: dates, axisLabel: { fontSize: 10.5, color: "#64748b" } },
       yAxis: [
         { type: "value", name: yLeftName, nameGap: 10, scale: mode === "bal", nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -22] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
         { type: "value", scale: true, splitLine: { show: false }, axisLabel: { fontSize: 10.5, color: "#475569" } },
         { type: "value", show: false, scale: true },
       ],
+      dataZoom: [{ type: "inside", xAxisIndex: 0 }, { type: "slider", xAxisIndex: 0, bottom: 4, height: 18 }],
       series,
     }, true);
   }
@@ -1063,7 +1104,7 @@
 
     if ($("rrg-focus-label")) {
       $("rrg-focus-label").textContent =
-        state.rrgFreq === "daily" ? "轨迹聚焦（点击散点或上方行业名高亮近10个交易日路径）" : "轨迹聚焦（点击散点或上方行业名高亮近6周路径）";
+        state.rrgFreq === "daily" ? `轨迹聚焦（点击散点或行业名高亮近 ${state.rrgTailLen} 个交易日路径）` : `轨迹聚焦（点击散点或行业名高亮近 ${state.rrgTailLen} 周路径）`;
     }
 
     const series = [];
@@ -1154,7 +1195,7 @@
         return `<li><span>${pt.date}${idx === tail.length - 1 ? " (最新)" : ""}</span><span>${pt.rs_ratio} / ${pt.rs_momentum} <b style="color:${quadColor(q)}">${q}</b></span></li>`;
       })
       .join("");
-    const freqBadge = state.rrgFreq === "daily" ? "日频·10日" : "周频·6周";
+    const freqBadge = state.rrgFreq === "daily" ? `日频·${tail.length}日` : `周频·${tail.length}周`;
     $("rrg-focus-content").innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px">
         <strong>${esc(s.name)} <span class="tag-mini tag-neutral">${freqBadge}</span> ${r.quad_shift ? `<span class="tag-mini tag-pass">${esc(r.quad_shift)}</span>` : ""}</strong>
@@ -1763,6 +1804,7 @@
     const isMin = state.klinePeriod === "min1" || state.klinePeriod === "min5";
     $("kline-overlay-toggles")?.classList.toggle("hidden", isMin);
     $("subchart-group")?.classList.toggle("hidden", isMin);
+    $("kline-range-bar")?.classList.toggle("hidden", isMin);
     const mk = $("chk-markers");
     if (!mk) return;
     const isDaily = state.klinePeriod === "daily" && state.detailMode === "sector";
@@ -2228,6 +2270,18 @@
     if (state.klinePeriod === "weekly") bars = detail.weekly_kline;
     else if (!isIdx && state.klinePeriod === "etf" && detail.primary_etf_kline?.length) { bars = detail.primary_etf_kline; isEtfMode = true; digits = 3; }
     if (!bars || !bars.length) return;
+    const allBars = bars;
+    const effectiveWin = state.klinePeriod === "weekly" && state.klineWin > 0 ? Math.max(8, Math.round(state.klineWin / 5)) : state.klineWin;
+    bars = filterSeriesByRange(allBars, effectiveWin, state.klineStartDate, state.klineEndDate);
+    const ks = $("kline-date-start"), ke = $("kline-date-end");
+    if (ks && ke && allBars.length && bars.length) {
+      ks.min = allBars[0].d; ks.max = allBars[allBars.length - 1].d;
+      ke.min = allBars[0].d; ke.max = allBars[allBars.length - 1].d;
+      if (state.klineWin !== -1) {
+        ks.value = bars[0].d;
+        ke.value = bars[bars.length - 1].d;
+      }
+    }
     if (!state.klineChart) {
       state.klineChart = echarts.init($("detail-kline-chart"));
       window.addEventListener("resize", () => state.klineChart && state.klineChart.resize());
@@ -2302,8 +2356,7 @@
       series.push({ name: "K", type: "line", xAxisIndex: 1, yAxisIndex: 1, showSymbol: false, data: bars.map((b) => b.k), lineStyle: { width: 1.2, color: "#2962ff" } }, { name: "D", type: "line", xAxisIndex: 1, yAxisIndex: 1, showSymbol: false, data: bars.map((b) => b.dv), lineStyle: { width: 1.2, color: "#d97706" } }, { name: "J", type: "line", xAxisIndex: 1, yAxisIndex: 1, showSymbol: false, data: bars.map((b) => b.j), lineStyle: { width: 1.1, color: "#9333ea" } });
     }
 
-    const startPct = bars.length > 90 ? Math.round(((bars.length - 90) / bars.length) * 100) : 0;
-    state.klineChart.setOption({ animation: false, tooltip: { trigger: "axis", confine: true, extraCssText: "z-index: 95; pointer-events: none;", axisPointer: { type: "cross" } }, axisPointer: { link: [{ xAxisIndex: "all" }] }, grid: [{ left: 50, right: 14, top: 14, height: "57%" }, { left: 50, right: 14, top: "71%", height: "19%" }], xAxis: [{ type: "category", data: dates, boundaryGap: true, axisLine: { lineStyle: { color: "#d8e0ec" } } }, { type: "category", gridIndex: 1, data: dates, boundaryGap: true, axisLabel: { show: false }, axisLine: { lineStyle: { color: "#d8e0ec" } } }], yAxis: yAxes, dataZoom: [{ type: "inside", xAxisIndex: [0, 1], start: startPct, end: 100 }, { type: "slider", xAxisIndex: [0, 1], top: "92%", height: 16, start: startPct, end: 100 }], series }, true);
+    state.klineChart.setOption({ animation: false, tooltip: { trigger: "axis", confine: true, extraCssText: "z-index: 95; pointer-events: none;", axisPointer: { type: "cross" } }, axisPointer: { link: [{ xAxisIndex: "all" }] }, grid: [{ left: 50, right: 14, top: 14, height: "57%" }, { left: 50, right: 14, top: "71%", height: "19%" }], xAxis: [{ type: "category", data: dates, boundaryGap: true, axisLine: { lineStyle: { color: "#d8e0ec" } } }, { type: "category", gridIndex: 1, data: dates, boundaryGap: true, axisLabel: { show: false }, axisLine: { lineStyle: { color: "#d8e0ec" } } }], yAxis: yAxes, dataZoom: [{ type: "inside", xAxisIndex: [0, 1], start: 0, end: 100 }, { type: "slider", xAxisIndex: [0, 1], top: "92%", height: 16, start: 0, end: 100 }], series }, true);
     setTimeout(() => state.klineChart && state.klineChart.resize(), 40);
   }
 
@@ -2629,6 +2682,24 @@
       renderKlineChart();
     });
     ["chk-ma", "chk-ema", "chk-boll", "chk-levels", "chk-markers"].forEach((id) => on(id, "change", renderKlineChart));
+    on("kline-win-group", "click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      $("kline-win-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.klineWin = Number(btn.dataset.kwin);
+      state.klineStartDate = ""; state.klineEndDate = "";
+      renderKlineChart();
+    });
+    ["kline-date-start", "kline-date-end"].forEach((id) => {
+      on(id, "change", () => {
+        state.klineWin = -1;
+        state.klineStartDate = $("kline-date-start")?.value || "";
+        state.klineEndDate = $("kline-date-end")?.value || "";
+        $("kline-win-group")?.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        renderKlineChart();
+      });
+    });
     on("bt-regime-group", "click", (e) => {
       const btn = e.target.closest(".seg-btn");
       if (!btn) return;
@@ -2713,9 +2784,20 @@
       if (!btn) return;
       $("cf-window-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      state.cfWindow = Number(btn.dataset.win) || 60;
+      state.cfWindow = Number(btn.dataset.win);
+      state.cfStartDate = ""; state.cfEndDate = "";
       renderCapitalBroadChart();
       renderCapitalMarginChart();
+    });
+    ["cf-date-start", "cf-date-end"].forEach((id) => {
+      on(id, "change", () => {
+        state.cfWindow = -1;
+        state.cfStartDate = $("cf-date-start")?.value || "";
+        state.cfEndDate = $("cf-date-end")?.value || "";
+        $("cf-window-group")?.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        renderCapitalBroadChart();
+        renderCapitalMarginChart();
+      });
     });
     on("cf-broad-mode-group", "click", (e) => {
       const btn = e.target.closest(".seg-btn");
@@ -2758,6 +2840,20 @@
       $("rrg-freq-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.rrgFreq = btn.dataset.freq;
+      const inp = $("rrg-tail-len"), unit = $("rrg-tail-unit");
+      if (inp) {
+        inp.max = state.rrgFreq === "daily" ? "60" : "26";
+        state.rrgTailLen = state.rrgFreq === "daily" ? 10 : 6;
+        inp.value = String(state.rrgTailLen);
+      }
+      if (unit) unit.textContent = state.rrgFreq === "daily" ? "日" : "周";
+      renderRRG();
+      if (state.rrgFocusedCode) renderRRGFocus(state.rrgFocusedCode);
+    });
+    on("rrg-tail-len", "input", (e) => {
+      const maxV = state.rrgFreq === "daily" ? 60 : 26;
+      const v = Math.max(2, Math.min(maxV, Number(e.target.value) || 6));
+      state.rrgTailLen = v;
       renderRRG();
       if (state.rrgFocusedCode) renderRRGFocus(state.rrgFocusedCode);
     });

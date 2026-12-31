@@ -531,27 +531,37 @@ def fetch_em_high_pledge(threshold=30.0):
 
 
 def fetch_em_macro_liquidity():
-    """拉取宏观流动性参考：两融余额与融资买入活跃度(近60日，T-1披露) + 10年期中债国债收益率(近30日)"""
+    """拉取宏观流动性参考：两融余额与融资买入活跃度(全量近700日增量缓存，T-1披露) + 10年期中债国债收益率(近30日)"""
     cache_path = os.path.join(CACHE_DIR, "em_macro.json")
-    out = {"rzrq": [], "bond10y": [], "status": {}}
+    prev_cache = load_json(cache_path, {})
+    prev_rzrq = prev_cache.get("rzrq", []) if isinstance(prev_cache, dict) else []
+    out = {"rzrq": prev_rzrq, "bond10y": prev_cache.get("bond10y", []) if isinstance(prev_cache, dict) else [], "status": {}}
     try:
-        r1 = http_get_json(
-            "https://datacenter-web.eastmoney.com/api/data/v1/get"
-            "?reportName=RPTA_RZRQ_LSHJ&columns=DIM_DATE,RZYE,RQYE,RZRQYE,RZMRE,RZJME&pageSize=140&sortColumns=DIM_DATE&sortTypes=-1",
-            timeout=12,
-        )
-        rows = (r1.get("result") or {}).get("data") or []
-        out["rzrq"] = [
-            {
-                "date": str(x.get("DIM_DATE", ""))[:10],
+        # 已有完整长历史(>=500天)则仅增量拉最近40天，否则一次性拉2页(700天)覆盖2024年至今
+        need_full = len(prev_rzrq) < 500 or not prev_rzrq[0].get("rzmre_yi")
+        pages = (1, 2) if need_full else (1,)
+        psize = 360 if need_full else 40
+        fetched_rows = []
+        for pg in pages:
+            r1 = http_get_json(
+                f"https://datacenter-web.eastmoney.com/api/data/v1/get"
+                f"?reportName=RPTA_RZRQ_LSHJ&columns=DIM_DATE,RZYE,RQYE,RZRQYE,RZMRE,RZJME&pageSize={psize}&pageNumber={pg}&sortColumns=DIM_DATE&sortTypes=-1",
+                timeout=14,
+            )
+            fetched_rows.extend((r1.get("result") or {}).get("data") or [])
+        dedup = {x["date"]: x for x in prev_rzrq if x.get("date") and x.get("rzmre_yi") is not None}
+        for x in fetched_rows:
+            dt = str(x.get("DIM_DATE", ""))[:10]
+            if not dt:
+                continue
+            dedup[dt] = {
+                "date": dt,
                 "rzye_yi": round(safe_float(x.get("RZYE"), 0.0) / 1e8, 2),
                 "rzrqye_yi": round(safe_float(x.get("RZRQYE"), 0.0) / 1e8, 2),
                 "rzmre_yi": round(safe_float(x.get("RZMRE"), 0.0) / 1e8, 2),
                 "rzjme_yi": round(safe_float(x.get("RZJME"), 0.0) / 1e8, 2),
             }
-            for x in reversed(rows)
-            if x.get("DIM_DATE")
-        ]
+        out["rzrq"] = [dedup[k] for k in sorted(dedup.keys())][-750:]
         out["status"]["rzrq"] = "ok"
     except Exception as e:
         out["status"]["rzrq"] = f"degraded:{e}"
@@ -590,7 +600,8 @@ def fetch_sse_etf_shares(trade_dates):
     cached = load_json(cache_path, {})
     if not isinstance(cached, dict):
         cached = {}
-    recent_dates = list(trade_dates[-125:]) if trade_dates else []
+    # 拉取全量近 450 个交易日（覆盖 2025年初至今完整建仓/减仓/回补大周期），本地永久缓存后每日仅增量补最新2天
+    recent_dates = list(trade_dates[-450:]) if trade_dates else []
     missing = [d for d in recent_dates if d not in cached]
     if recent_dates:
         for d in recent_dates[-2:]:
@@ -615,12 +626,12 @@ def fetch_sse_etf_shares(trade_dates):
             except Exception:
                 return dt_str, {}
 
-        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
             for dt_str, res in ex.map(_one_day, missing):
                 if res.get("510300"):
                     cached[dt_str] = res
 
-        keep_keys = sorted(cached.keys())[-160:]
+        keep_keys = sorted(cached.keys())[-500:]
         cached = {k: cached[k] for k in keep_keys}
         save_json(cache_path, cached)
     return cached
@@ -757,7 +768,8 @@ def fetch_all_raw(force_constituents=False):
     etf_klines = {}
     etf_ok = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        e_futs = {ex.submit(fetch_qq_kline, sym, 260, True): sym for sym in unique_etfs}
+        broad_set = {b["symbol"] for b in BROAD_ETF_SPECS}
+        e_futs = {ex.submit(fetch_qq_kline, sym, 620 if sym in broad_set else 260, True): sym for sym in unique_etfs}
         for f in concurrent.futures.as_completed(e_futs):
             sym = e_futs[f]
             recs, st = f.result()

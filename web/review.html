@@ -46,9 +46,12 @@
           </div>
           <div class="toolbar-right">
             <div class="seg-group" id="rrg-freq-group">
-              <button class="seg-btn active" data-freq="weekly">周频(6周)</button>
-              <button class="seg-btn" data-freq="daily">日频(10交易日)</button>
+              <button class="seg-btn active" data-freq="weekly">周频</button>
+              <button class="seg-btn" data-freq="daily">日频</button>
             </div>
+            <label class="chk-inline" title="自由设置RRG轨迹回看周期（周频2-26周，日频2-60交易日）">
+              轨迹 <input type="number" id="rrg-tail-len" class="tail-num-input" min="2" max="26" value="6" /> <span id="rrg-tail-unit">周</span>
+            </label>
             <div class="seg-group" id="rrg-bench-group">
               <button class="seg-btn active" data-bench="zzqz">中证全指</button>
               <button class="seg-btn" data-bench="hs300">沪深300</button>
@@ -267,6 +270,20 @@
               <button class="seg-btn" data-sub="kdj">KDJ</button>
               <button class="seg-btn" data-sub="rsi">RSI</button>
               <button class="seg-btn" data-sub="obv">OBV</button>
+            </div>
+          </div>
+          <div class="range-ctrl-bar compact" id="kline-range-bar">
+            <div class="seg-group" id="kline-win-group">
+              <button class="seg-btn" data-kwin="22">1月</button>
+              <button class="seg-btn active" data-kwin="66">3月</button>
+              <button class="seg-btn" data-kwin="130">6月</button>
+              <button class="seg-btn" data-kwin="250">1年</button>
+              <button class="seg-btn" data-kwin="0">全部</button>
+            </div>
+            <div class="date-range-inputs">
+              <input type="date" id="kline-date-start" class="date-input-sm" aria-label="K线开始日期" />
+              <span class="muted-text">至</span>
+              <input type="date" id="kline-date-end" class="date-input-sm" aria-label="K线结束日期" />
             </div>
           </div>
           <div id="chart-meta-bar" class="chart-meta-bar"></div>
