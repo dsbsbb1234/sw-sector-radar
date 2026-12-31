@@ -89,7 +89,7 @@
     "forecast_dominant_period": "2026-09-30",
     "high_pledge_count": 2,
     "high_pledge_ratio_pct": 1.9,
-    "pledge_date": "2026-12-25",
+    "pledge_date": "2026-12-31",
     "val_date": "2026-12-31",
     "fund_flags": [
       {
@@ -1218,7 +1218,7 @@
     "forecast_dominant_period": "2026-09-30",
     "high_pledge_count": 2,
     "high_pledge_ratio_pct": 1.9,
-    "pledge_date": "2026-12-25",
+    "pledge_date": "2026-12-31",
     "flags": [
       {
         "type": "safe",

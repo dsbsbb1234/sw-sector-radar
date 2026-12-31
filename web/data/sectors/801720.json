@@ -86,9 +86,9 @@
     "forecast_neg": 0,
     "forecast_neg_ratio_pct": null,
     "forecast_dominant_period": "2026-09-30",
-    "high_pledge_count": 3,
-    "high_pledge_ratio_pct": 2.1,
-    "pledge_date": "2026-12-25",
+    "high_pledge_count": 2,
+    "high_pledge_ratio_pct": 1.4,
+    "pledge_date": "2026-12-31",
     "val_date": "2026-12-31",
     "fund_flags": [
       {
@@ -1222,9 +1222,9 @@
     "forecast_neg": 0,
     "forecast_neg_ratio_pct": null,
     "forecast_dominant_period": "2026-09-30",
-    "high_pledge_count": 3,
-    "high_pledge_ratio_pct": 2.1,
-    "pledge_date": "2026-12-25",
+    "high_pledge_count": 2,
+    "high_pledge_ratio_pct": 1.4,
+    "pledge_date": "2026-12-31",
     "flags": [
       {
         "type": "safe",

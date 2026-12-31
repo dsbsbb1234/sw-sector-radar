@@ -3,8 +3,8 @@
     "title": "A股申万一级行业技术分析与ETF择时看板",
     "version": "4.2.1",
     "trade_date": "2026-12-31",
-    "generated_at": "2026-12-31 18:11:53",
-    "elapsed_sec": 52.95,
+    "generated_at": "2027-01-01 00:39:34",
+    "elapsed_sec": 60.5,
     "sector_count": 31,
     "degraded_count": 0,
     "degraded_items": [],
@@ -245,10 +245,10 @@
           "ma20_amount_yi": 63.89,
           "vol_ratio": 3.23,
           "zscore_60d": 2.89,
-          "share_yi": 682.41,
-          "share_chg_5d": 11.72,
-          "share_chg_20d": 126.17,
-          "share_chg_60d_pct": 183.6,
+          "share_yi": 718.5,
+          "share_chg_5d": 40.47,
+          "share_chg_20d": 161.19,
+          "share_chg_60d_pct": 194.6,
           "tail15_pct": 40.2
         },
         {
@@ -267,10 +267,10 @@
           "ma20_amount_yi": 20.43,
           "vol_ratio": 1.31,
           "zscore_60d": 0.02,
-          "share_yi": 378.5,
-          "share_chg_5d": 4.49,
-          "share_chg_20d": 58.52,
-          "share_chg_60d_pct": 215.5,
+          "share_yi": 378.92,
+          "share_chg_5d": 4.28,
+          "share_chg_20d": 58.77,
+          "share_chg_60d_pct": 213.3,
           "tail15_pct": 43.9
         },
         {
@@ -289,10 +289,10 @@
           "ma20_amount_yi": 8.37,
           "vol_ratio": 1.51,
           "zscore_60d": -0.18,
-          "share_yi": 251.48,
-          "share_chg_5d": 17.37,
-          "share_chg_20d": 16.33,
-          "share_chg_60d_pct": 195.3,
+          "share_yi": 250.87,
+          "share_chg_5d": 16.92,
+          "share_chg_20d": 16.09,
+          "share_chg_60d_pct": 193.4,
           "tail15_pct": 38.8
         },
         {
@@ -333,10 +333,10 @@
           "ma20_amount_yi": 20.25,
           "vol_ratio": 1.23,
           "zscore_60d": -0.14,
-          "share_yi": 272.06,
-          "share_chg_5d": 3.3,
-          "share_chg_20d": 21.7,
-          "share_chg_60d_pct": 292.3,
+          "share_yi": 273.13,
+          "share_chg_5d": 4.81,
+          "share_chg_20d": 20.51,
+          "share_chg_60d_pct": 283.5,
           "tail15_pct": 40.1
         },
         {
@@ -355,10 +355,10 @@
           "ma20_amount_yi": 32.87,
           "vol_ratio": 1.05,
           "zscore_60d": -0.41,
-          "share_yi": 143.74,
-          "share_chg_5d": -1.27,
-          "share_chg_20d": 3.49,
-          "share_chg_60d_pct": 156.9,
+          "share_yi": 144.83,
+          "share_chg_5d": 0.93,
+          "share_chg_20d": 5.04,
+          "share_chg_60d_pct": 153.2,
           "tail15_pct": 15.3
         },
         {
@@ -377,10 +377,10 @@
           "ma20_amount_yi": 38.48,
           "vol_ratio": 0.84,
           "zscore_60d": -0.76,
-          "share_yi": 312.85,
-          "share_chg_5d": -4.76,
-          "share_chg_20d": -22.82,
-          "share_chg_60d_pct": 333.6,
+          "share_yi": 316.15,
+          "share_chg_5d": 3.88,
+          "share_chg_20d": -24.26,
+          "share_chg_60d_pct": 301.1,
           "tail15_pct": 7.1
         },
         {
@@ -421,9 +421,9 @@
           "ma20_amount_yi": 10.65,
           "vol_ratio": 0.97,
           "zscore_60d": -0.52,
-          "share_yi": 163.91,
-          "share_chg_5d": -3.75,
-          "share_chg_20d": -9.12,
+          "share_yi": 163.52,
+          "share_chg_5d": -3.39,
+          "share_chg_20d": -9.78,
           "share_chg_60d_pct": 2.7,
           "tail15_pct": 2.4
         },
@@ -465,10 +465,10 @@
           "ma20_amount_yi": 86.56,
           "vol_ratio": 0.79,
           "zscore_60d": -0.99,
-          "share_yi": 1081.77,
-          "share_chg_5d": 3.03,
-          "share_chg_20d": 47.01,
-          "share_chg_60d_pct": 78.7,
+          "share_yi": 1074.48,
+          "share_chg_5d": 4.35,
+          "share_chg_20d": 26.82,
+          "share_chg_60d_pct": 70.6,
           "tail15_pct": 9.0
         }
       ],
@@ -488,16 +488,16 @@
         "detail": "12-22(3957) → 12-31(3986)，属只托不举磨底特征"
       },
       "share_summary": {
-        "date": "2026-12-30",
-        "sh510300_yi": 682.41,
-        "chg_20d_yi": 126.17,
-        "chg_60d_yi": 441.77,
-        "chg_60d_pct": 183.6,
+        "date": "2026-12-31",
+        "sh510300_yi": 718.5,
+        "chg_20d_yi": 161.19,
+        "chg_60d_yi": 474.58,
+        "chg_60d_pct": 194.6,
         "trough_yi": 168.21,
-        "recover_pct": 70.0,
+        "recover_pct": 73.7,
         "build_stage": "份额大回补·只托不举磨底期",
         "build_stage_tone": "info",
-        "build_stage_note": "510300近20日份额净增 +126.2亿份（60日+183.6%），属低位吃货阶段；实证单日巨额申购后5日仍易磨底，忌追短线暴涨、宜按20–40日中线视角分批布局。"
+        "build_stage_note": "510300近20日份额净增 +161.2亿份（60日+194.6%），属低位吃货阶段；实证单日巨额申购后5日仍易磨底，忌追短线暴涨、宜按20–40日中线视角分批布局。"
       },
       "margin": {
         "date": "2026-12-30",
@@ -2628,9 +2628,9 @@
       "forecast_neg": 1,
       "forecast_neg_ratio_pct": null,
       "forecast_dominant_period": "2026-09-30",
-      "high_pledge_count": 5,
-      "high_pledge_ratio_pct": 4.0,
-      "pledge_date": "2026-12-25",
+      "high_pledge_count": 4,
+      "high_pledge_ratio_pct": 3.2,
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -3670,7 +3670,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 3,
       "high_pledge_ratio_pct": 2.5,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -4717,7 +4717,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 5,
       "high_pledge_ratio_pct": 6.4,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -5770,7 +5770,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 1,
       "high_pledge_ratio_pct": 2.1,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -6814,7 +6814,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 0,
       "high_pledge_ratio_pct": 0.0,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -7851,9 +7851,9 @@
       "forecast_neg": 0,
       "forecast_neg_ratio_pct": null,
       "forecast_dominant_period": "2026-09-30",
-      "high_pledge_count": 2,
-      "high_pledge_ratio_pct": 6.1,
-      "pledge_date": "2026-12-25",
+      "high_pledge_count": 3,
+      "high_pledge_ratio_pct": 9.1,
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -7862,7 +7862,7 @@
         },
         {
           "type": "warn",
-          "text": "高股权质押(≥30%)个股达 2 家(6.1%)"
+          "text": "高股权质押(≥30%)个股达 3 家(9.1%)"
         }
       ],
       "fund_status": "warn",
@@ -8904,7 +8904,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 2,
       "high_pledge_ratio_pct": 2.2,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -9951,9 +9951,9 @@
       "forecast_neg": 0,
       "forecast_neg_ratio_pct": null,
       "forecast_dominant_period": "2026-09-30",
-      "high_pledge_count": 3,
-      "high_pledge_ratio_pct": 2.1,
-      "pledge_date": "2026-12-25",
+      "high_pledge_count": 2,
+      "high_pledge_ratio_pct": 1.4,
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -11009,9 +11009,9 @@
       "forecast_neg": 2,
       "forecast_neg_ratio_pct": 50.0,
       "forecast_dominant_period": "2026-09-30",
-      "high_pledge_count": 2,
-      "high_pledge_ratio_pct": 1.5,
-      "pledge_date": "2026-12-25",
+      "high_pledge_count": 3,
+      "high_pledge_ratio_pct": 2.2,
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -12066,7 +12066,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 0,
       "high_pledge_ratio_pct": 0.0,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -13103,9 +13103,9 @@
       "forecast_neg": 4,
       "forecast_neg_ratio_pct": 21.1,
       "forecast_dominant_period": "2026-09-30",
-      "high_pledge_count": 7,
-      "high_pledge_ratio_pct": 1.7,
-      "pledge_date": "2026-12-25",
+      "high_pledge_count": 6,
+      "high_pledge_ratio_pct": 1.5,
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -14154,9 +14154,9 @@
       "forecast_neg": 1,
       "forecast_neg_ratio_pct": 33.3,
       "forecast_dominant_period": "2026-09-30",
-      "high_pledge_count": 2,
-      "high_pledge_ratio_pct": 4.5,
-      "pledge_date": "2026-12-25",
+      "high_pledge_count": 1,
+      "high_pledge_ratio_pct": 2.3,
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -15212,7 +15212,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 12,
       "high_pledge_ratio_pct": 2.5,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -16257,7 +16257,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 4,
       "high_pledge_ratio_pct": 3.8,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -17310,7 +17310,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 3,
       "high_pledge_ratio_pct": 3.0,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -18360,7 +18360,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 2,
       "high_pledge_ratio_pct": 1.9,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -19418,7 +19418,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 0,
       "high_pledge_ratio_pct": 0.0,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -20472,7 +20472,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 1,
       "high_pledge_ratio_pct": 0.7,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -21520,7 +21520,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 0,
       "high_pledge_ratio_pct": 0.0,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -22566,7 +22566,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 1,
       "high_pledge_ratio_pct": 0.8,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -23606,7 +23606,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 3,
       "high_pledge_ratio_pct": 0.8,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -24655,7 +24655,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 6,
       "high_pledge_ratio_pct": 3.8,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -25708,7 +25708,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 3,
       "high_pledge_ratio_pct": 4.2,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -26759,7 +26759,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 7,
       "high_pledge_ratio_pct": 5.4,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -27815,7 +27815,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 5,
       "high_pledge_ratio_pct": 5.3,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -28872,7 +28872,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 1,
       "high_pledge_ratio_pct": 1.2,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -29939,7 +29939,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 2,
       "high_pledge_ratio_pct": 10.0,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -30992,7 +30992,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 2,
       "high_pledge_ratio_pct": 1.4,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -32038,7 +32038,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 3,
       "high_pledge_ratio_pct": 2.5,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -33092,7 +33092,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 6,
       "high_pledge_ratio_pct": 1.1,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
@@ -34129,7 +34129,7 @@
       "forecast_dominant_period": "2026-09-30",
       "high_pledge_count": 3,
       "high_pledge_ratio_pct": 0.6,
-      "pledge_date": "2026-12-25",
+      "pledge_date": "2026-12-31",
       "val_date": "2026-12-31",
       "fund_flags": [
         {
