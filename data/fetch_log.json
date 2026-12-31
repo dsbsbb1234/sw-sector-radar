@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-30 11:36:45",
+  "started_at": "2026-12-31 17:03:54",
   "modules": {
     "sw_current": "ok(31)",
     "sw_constituents": "cached_fresh",
@@ -9,21 +9,22 @@
       "rzrq": "ok",
       "bond10y": "ok"
     },
-    "bench_sh000001": "ok(601)",
-    "bench_sz399001": "ok(601)",
+    "bench_sh000001": "ok(600)",
+    "bench_sz399001": "ok(600)",
     "bench_sz399006": "ok(601)",
     "bench_sh000688": "ok(601)",
     "bench_sh000985": "ok(601)",
-    "bench_sh000300": "ok(601)",
+    "bench_sh000300": "ok(600)",
     "sw_klines": "ok(31/31)",
     "sw_valuations": "ok(31/31)",
-    "etf_klines": "ok(49/49)",
-    "qq_quotes": "ok(5276/5276)"
+    "etf_klines": "ok(60/60)",
+    "qq_quotes": "ok(5287/5287)",
+    "sse_etf_shares": "ok(449d)"
   },
   "degraded_items": [],
-  "elapsed_sec": 14.5,
-  "finished_at": "2026-12-30 11:36:59",
-  "total_elapsed_sec": 30.0,
-  "latest_trade_date": "2026-12-30",
+  "elapsed_sec": 50.31,
+  "finished_at": "2026-12-31 17:04:44",
+  "total_elapsed_sec": 57.1,
+  "latest_trade_date": "2026-12-31",
   "sectors_built": 31
 }
