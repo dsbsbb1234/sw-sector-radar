@@ -377,7 +377,7 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.3`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.4`;
     }
   }
 
@@ -1296,6 +1296,7 @@
       $("rrg-focus-label").textContent =
         state.rrgFreq === "daily" ? `轨迹聚焦（点击散点或行业名高亮近 ${state.rrgTailLen} 个交易日路径）` : `轨迹聚焦（点击散点或行业名高亮近 ${state.rrgTailLen} 周路径）`;
     }
+    const benchName = state.rrgBench === "zzqz" ? "中证全指" : "沪深300";
     const rrgShort = `${state.rrgFreq === "daily" ? "日频抓短期拐点" : "周频定中期轮动"} · 相对${benchName}看四象限顺时针轮动`;
     const rrgFull = `RRG相对旋转图用途：横轴>100跑赢${benchName}、纵轴>100动量加速。行业通常按「左下滞后→左上改善(潜伏)→右上领先(主升)→右下走弱(止盈)」顺时针轮动；周频定中期方向，日频抓短线拐点，可自由调整轨迹尾长。`;
     setHintStrip("rrg-usage-desc", rrgShort, rrgFull);
@@ -1321,7 +1322,6 @@
       }
     });
 
-    const benchName = state.rrgBench === "zzqz" ? "中证全指" : "沪深300";
     series.push({
       type: "scatter",
       name: "申万一级行业",
