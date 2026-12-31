@@ -35,8 +35,30 @@
 
   <!-- 金十经典 7:3 左主右辅双栏工作台 -->
   <main class="workspace">
-    <!-- 左 70% 主区：宽基多周期图表 + 两融多周期图表 + 10只核心宽基ETF监控表 -->
+    <!-- 左 70% 主区：独立全局周期条 + 宽基多周期图表 + 两融多周期图表 + 核心宽基ETF监控表 -->
     <div class="main-col">
+      <!-- 独立吸顶：全局自由周期控制条（同时联动下方宽基走势图 & 两融走势图） -->
+      <section class="panel global-range-panel" id="cf-range-bar">
+        <div class="global-range-head">
+          <span class="global-range-title">📅 全局周期</span>
+          <span class="muted-text">同步联动下方宽基与两融图表</span>
+        </div>
+        <div class="range-ctrl-bar global-inner">
+          <div class="seg-group" id="cf-window-group">
+            <button class="seg-btn" data-win="20">20日</button>
+            <button class="seg-btn active" data-win="60">60日</button>
+            <button class="seg-btn" data-win="120">120日</button>
+            <button class="seg-btn" data-win="250">1年</button>
+            <button class="seg-btn" data-win="0">全部</button>
+          </div>
+          <div class="date-range-inputs">
+            <input type="date" id="cf-date-start" class="date-input-sm" aria-label="开始日期" />
+            <span class="muted-text">至</span>
+            <input type="date" id="cf-date-end" class="date-input-sm" aria-label="结束日期" />
+          </div>
+        </div>
+      </section>
+
       <!-- 图表 1：国家队 10 大宽基 ETF 多周期成交额与量比走势 -->
       <section class="panel">
         <div class="panel-head">
@@ -53,22 +75,8 @@
             </div>
           </div>
         </div>
-        <!-- 无限制自由周期控制条（联动宽基真量图 & 两融图） -->
-        <div class="range-ctrl-bar" id="cf-range-bar">
-          <div class="seg-group" id="cf-window-group">
-            <button class="seg-btn" data-win="20">20日</button>
-            <button class="seg-btn active" data-win="60">60日</button>
-            <button class="seg-btn" data-win="120">120日</button>
-            <button class="seg-btn" data-win="250">1年</button>
-            <button class="seg-btn" data-win="0">全部</button>
-          </div>
-          <div class="date-range-inputs">
-            <input type="date" id="cf-date-start" class="date-input-sm" aria-label="开始日期" />
-            <span class="muted-text">至</span>
-            <input type="date" id="cf-date-end" class="date-input-sm" aria-label="结束日期" />
-          </div>
-        </div>
         <div class="panel-body">
+          <div id="cf-broad-mode-desc" class="mode-usage-bar"></div>
           <div id="cf-broad-chart" class="capital-chart"></div>
         </div>
       </section>
@@ -88,6 +96,7 @@
           </div>
         </div>
         <div class="panel-body">
+          <div id="cf-margin-mode-desc" class="mode-usage-bar"></div>
           <div id="cf-margin-chart" class="capital-chart"></div>
         </div>
       </section>

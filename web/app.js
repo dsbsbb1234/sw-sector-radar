@@ -377,7 +377,7 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.1`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.2`;
     }
   }
 
@@ -538,11 +538,20 @@
     }
     syncCapitalDateInputs();
     const mode = state.cfBroadMode;
+    const broadDescMap = {
+      share: "<strong>💡 份额真量用途：</strong>剔除日内换手噪音，直看上交所官方 T-1 真实留存筹码。份额大涨+指数磨底 = 国家队低位建仓；持续净赎回 = 警惕主力派发。",
+      amt: "<strong>💡 成交额用途：</strong>直观对比「300/50蓝筹、500/1000中小、双创」三大梯队绝对成交体量，判断当日资金集中在权重托底还是全面扩散。",
+      vr: "<strong>💡 量比VR用途：</strong>当日成交额 ÷ 前20日均额（≥1.6x 显著放量，≤0.7x 显著缩量）。弱势放巨量多为托底承接，高位持续缩量警惕上涨失血。",
+      spread: "<strong>💡 剪刀差用途：</strong>计算「300/50蓝筹量比 − 500/1000中小量比」。突破 +0.45 警戒线 = 蓝筹单边护盘抽血中小创，短期(5–10日)宜偏红利防御、忌盲抄小盘。",
+    };
+    if ($("cf-broad-mode-desc")) $("cf-broad-mode-desc").innerHTML = broadDescMap[mode] || "";
     if (mode === "share" && shRaw.length) {
       const subS = filterSeriesByRange(shRaw, state.cfWindow, state.cfStartDate, state.cfEndDate);
       const datesS = subS.map((x) => x.d.slice(5));
+      const isMob = window.innerWidth <= 860;
       state.cfBroadChart.setOption({
         animation: false,
+        color: ["#2962ff", "#e84545", "#f59e0b", "#94a3b8", "#151922"],
         tooltip: {
           trigger: "axis", confine: true, extraCssText: "z-index: 20; pointer-events: none;",
           formatter: (ps) => {
@@ -555,8 +564,8 @@
               <div>5大主力合计：<b>${fmtNum(row.core5, 1)}亿份</b> ｜ 沪深300：<b>${fmtNum(row.hs300, 2)}</b></div>`;
           },
         },
-        legend: { top: 0, left: 0, data: ["510300份额(亿份)", "510300单日净申赎", "512100份额", "512050(A500对照)", "沪深300(右)"], textStyle: { fontSize: 11 } },
-        grid: { left: 52, right: 50, top: 56, bottom: 48 },
+        legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 9, itemGap: isMob ? 8 : 12, data: ["510300份额", "单日净申赎", "512100", "A500对照", "沪深300(右)"], textStyle: { fontSize: isMob ? 10.5 : 11 } },
+        grid: { left: 48, right: 48, top: isMob ? 74 : 58, bottom: 48 },
         xAxis: { type: "category", data: datesS, axisLabel: { fontSize: 10.5, color: "#64748b" } },
         yAxis: [
           { type: "value", name: "场内份额(亿份)", nameGap: 10, nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -20] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
@@ -565,10 +574,10 @@
         ],
         dataZoom: [{ type: "inside", xAxisIndex: 0 }, { type: "slider", xAxisIndex: 0, bottom: 4, height: 18 }],
         series: [
-          { name: "510300份额(亿份)", type: "line", data: subS.map((x) => x.s300), showSymbol: false, lineStyle: { width: 2.5, color: "#2962ff" }, areaStyle: { color: "rgba(41,98,255,0.09)" } },
-          { name: "510300单日净申赎", type: "bar", yAxisIndex: 2, data: subS.map((x) => ({ value: x.d300, itemStyle: { color: (x.d300 || 0) >= 0 ? "rgba(232,69,69,0.58)" : "rgba(22,163,74,0.58)" } })) },
-          { name: "512100份额", type: "line", data: subS.map((x) => x.s1000), showSymbol: false, lineStyle: { width: 1.6, color: "#f59e0b" } },
-          { name: "512050(A500对照)", type: "line", data: subS.map((x) => x.sa500), showSymbol: false, lineStyle: { width: 1.3, type: "dashed", color: "#94a3b8" } },
+          { name: "510300份额", type: "line", data: subS.map((x) => x.s300), showSymbol: false, lineStyle: { width: 2.5, color: "#2962ff" }, areaStyle: { color: "rgba(41,98,255,0.09)" } },
+          { name: "单日净申赎", type: "bar", yAxisIndex: 2, data: subS.map((x) => ({ value: x.d300, itemStyle: { color: (x.d300 || 0) >= 0 ? "rgba(232,69,69,0.58)" : "rgba(22,163,74,0.58)" } })) },
+          { name: "512100", type: "line", data: subS.map((x) => x.s1000), showSymbol: false, lineStyle: { width: 1.6, color: "#f59e0b" } },
+          { name: "A500对照", type: "line", data: subS.map((x) => x.sa500), showSymbol: false, lineStyle: { width: 1.3, type: "dashed", color: "#94a3b8" } },
           { name: "沪深300(右)", type: "line", yAxisIndex: 1, data: subS.map((x) => x.hs300), showSymbol: false, lineStyle: { width: 1.9, color: "#151922" } },
         ],
       }, true);
@@ -577,6 +586,7 @@
     const sub = filterSeriesByRange(raw, state.cfWindow, state.cfStartDate, state.cfEndDate);
     const dates = sub.map((x) => x.d.slice(5));
     let series = [], yLeftName = "成交额(亿元)", legendData = [];
+    const isMob2 = window.innerWidth <= 860;
 
     if (mode === "amt") {
       legendData = ["300/50蓝筹", "500/1000中小", "双创弹性", "沪深300(右)"];
@@ -606,6 +616,7 @@
 
     state.cfBroadChart.setOption({
       animation: false,
+      color: mode === "amt" ? ["#2962ff", "#f59e0b", "#10b981", "#151922"] : mode === "vr" ? ["#e84545", "#2962ff", "#10b981", "#475569"] : ["#e84545", "#151922"],
       tooltip: {
         trigger: "axis", confine: true, extraCssText: "z-index: 20; pointer-events: none;",
         formatter: (ps) => {
@@ -619,8 +630,8 @@
             <div>10大合计：<b>${row.tot}亿</b> (${row.tot_vr}x · Z=${row.z}) ｜ 沪深300：<b>${row.hs300}</b></div>`;
         },
       },
-      legend: { top: 0, left: 0, data: legendData, textStyle: { fontSize: 11 } },
-      grid: { left: 52, right: 50, top: 56, bottom: 48 },
+      legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 9, itemGap: isMob2 ? 8 : 12, data: legendData, textStyle: { fontSize: isMob2 ? 10.5 : 11 } },
+      grid: { left: 48, right: 48, top: isMob2 ? 72 : 58, bottom: 48 },
       xAxis: { type: "category", data: dates, axisLabel: { fontSize: 10.5, color: "#64748b" } },
       yAxis: [
         { type: "value", name: yLeftName, nameGap: 10, nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -20] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
@@ -642,6 +653,11 @@
     const sub = filterSeriesByRange(raw, state.cfWindow, state.cfStartDate, state.cfEndDate);
     const dates = sub.map((x) => x.d.slice(5));
     const mode = state.cfMarginMode;
+    const marginDescMap = {
+      bal: "<strong>💡 余额+净买入用途：</strong>跟踪全市场两融杠杆存量趋势与单日净流入（T-1披露）。连续5日净流出≥300亿说明杠杆收缩，非顺风期应压紧仓位防踩踏。",
+      vr: "<strong>💡 融资买入量比用途：</strong>捕捉杠杆情绪极端拐点（当日融资买入 ÷ 前20日均额）。≥1.4x 激增 = 短期(5日)进攻信号；≤0.65x 冰点 = 杠杆出清、20日底部反转高胜率。",
+    };
+    if ($("cf-margin-mode-desc")) $("cf-margin-mode-desc").innerHTML = marginDescMap[mode] || "";
     let series = [], yLeftName = "两融余额(亿)", legendData = [];
 
     if (mode === "bal") {
@@ -662,6 +678,7 @@
 
     state.cfMarginChart.setOption({
       animation: false,
+      color: mode === "bal" ? ["#2962ff", "#e84545", "#151922"] : ["#e84545", "#151922"],
       tooltip: {
         trigger: "axis", confine: true, extraCssText: "z-index: 20; pointer-events: none;",
         formatter: (ps) => {
@@ -673,8 +690,8 @@
             <div>单日净买：<b>${row.net >= 0 ? "+" : ""}${row.net}亿</b> ｜ 中证全指：<b>${row.zzqz}</b></div>`;
         },
       },
-      legend: { top: 0, left: 0, data: legendData, textStyle: { fontSize: 11 } },
-      grid: { left: 56, right: 50, top: 56, bottom: 48 },
+      legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 9, itemGap: 8, data: legendData, textStyle: { fontSize: 10.5 } },
+      grid: { left: 54, right: 48, top: 64, bottom: 48 },
       xAxis: { type: "category", data: dates, axisLabel: { fontSize: 10.5, color: "#64748b" } },
       yAxis: [
         { type: "value", name: yLeftName, nameGap: 10, scale: mode === "bal", nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -22] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
