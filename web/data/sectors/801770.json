@@ -34,8 +34,8 @@
     "dim_scores": {
       "trend": 2,
       "momentum": 52,
-      "volume": 13,
-      "osc": 73
+      "volume": 16,
+      "osc": 72
     },
     "w_bull": false,
     "d_bull": false,
@@ -68,17 +68,17 @@
     "up_ratio_pct": 85.5,
     "big_up_count": 26,
     "limit_up_count": 3,
-    "amount_share_pct": 6.34,
-    "crowding_pctile_5y": 70.2,
+    "amount_share_pct": 6.07,
+    "crowding_pctile_5y": 65.7,
     "crowding_label": "常态",
-    "pe": 25.65,
-    "pe_pctile_5y": 5.5,
-    "pb": 3.08,
-    "pb_pctile_5y": 71.2,
-    "primary_val": 25.65,
-    "primary_val_pctile": 5.5,
-    "dividend_yield_pct": 0.96,
-    "div_bond_spread_pct": -0.6,
+    "pe": 25.95,
+    "pe_pctile_5y": 7.2,
+    "pb": 3.12,
+    "pb_pctile_5y": 71.6,
+    "primary_val": 25.95,
+    "primary_val_pctile": 7.2,
+    "dividend_yield_pct": 0.95,
+    "div_bond_spread_pct": -0.61,
     "loss_ratio_pct": 36.9,
     "st_count": 5,
     "st_ratio_pct": 4.1,
@@ -90,11 +90,11 @@
     "high_pledge_count": 3,
     "high_pledge_ratio_pct": 2.5,
     "pledge_date": "2026-12-25",
-    "val_date": "2026-12-30",
+    "val_date": "2026-12-31",
     "fund_flags": [
       {
         "type": "safe",
-        "text": "主锚PE低估值安全垫(5年分位 6%)"
+        "text": "主锚PE低估值安全垫(5年分位 7%)"
       },
       {
         "type": "warn",
@@ -1026,8 +1026,8 @@
         "tone": "neutral"
       },
       "crowding": {
-        "val": 70.2,
-        "text": "70%(常态)",
+        "val": 65.7,
+        "text": "66%(常态)",
         "tone": "neutral"
       },
       "obv": {
@@ -1065,8 +1065,8 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "warn",
-      "summary": "局部需排雷 · 主锚PE分位 5.5%",
-      "detail": "主锚PE低估值安全垫(5年分位 6%)；板块亏损股占比较高(36.9%)；近期业绩预告偏暖(预喜 5/5家)"
+      "summary": "局部需排雷 · 主锚PE分位 7.2%",
+      "detail": "主锚PE低估值安全垫(5年分位 7%)；板块亏损股占比较高(36.9%)；近期业绩预告偏暖(预喜 5/5家)"
     },
     {
       "step": 3,
@@ -1079,7 +1079,7 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "pass",
-      "summary": "盈亏比 26.51:1（优质(≥3:1)） · 拥挤度 70.2%",
+      "summary": "盈亏比 26.51:1（优质(≥3:1)） · 拥挤度 65.7%",
       "detail": "量比 0.79，OBV站上20日均线，交易拥挤度属“常态”；上方空间 +91.2%（近60/120日阶段前高阻力）。"
     },
     {
@@ -1149,12 +1149,12 @@
     "big_down_count": 0,
     "limit_up_count": 3,
     "amount_yi": 792.4,
-    "amount_share_pct": 6.34,
-    "amount_share_ma20_pct": 7.16,
-    "amount_share_chg": -0.82,
-    "crowding_pctile_5y": 70.2,
+    "amount_share_pct": 6.07,
+    "amount_share_ma20_pct": 7.06,
+    "amount_share_chg": -0.99,
+    "crowding_pctile_5y": 65.7,
     "crowding_label": "常态",
-    "turnover_pct": 4.87,
+    "turnover_pct": 5.03,
     "top_gainers": [
       {
         "code": "688080",
@@ -1203,15 +1203,15 @@
     "label": "局部需排雷",
     "val_anchor": "PE",
     "dividend_focus": false,
-    "primary_val": 25.65,
-    "primary_val_pctile": 5.5,
-    "val_date": "2026-12-30",
-    "pe": 25.65,
-    "pe_pctile_5y": 5.5,
-    "pb": 3.08,
-    "pb_pctile_5y": 71.2,
-    "dividend_yield_pct": 0.96,
-    "div_bond_spread_pct": -0.6,
+    "primary_val": 25.95,
+    "primary_val_pctile": 7.2,
+    "val_date": "2026-12-31",
+    "pe": 25.95,
+    "pe_pctile_5y": 7.2,
+    "pb": 3.12,
+    "pb_pctile_5y": 71.6,
+    "dividend_yield_pct": 0.95,
+    "div_bond_spread_pct": -0.61,
     "loss_ratio_pct": 36.9,
     "st_count": 5,
     "st_ratio_pct": 4.1,
@@ -1226,7 +1226,7 @@
     "flags": [
       {
         "type": "safe",
-        "text": "主锚PE低估值安全垫(5年分位 6%)"
+        "text": "主锚PE低估值安全垫(5年分位 7%)"
       },
       {
         "type": "warn",
@@ -18875,7 +18875,7 @@
       "k": 40.6,
       "dv": 48.3,
       "j": 25.1,
-      "obv": 49099.8
+      "obv": 49099.7
     },
     {
       "d": "2025-12-05",
@@ -19050,7 +19050,7 @@
       "k": 86.2,
       "dv": 78.4,
       "j": 101.7,
-      "obv": 78461.8
+      "obv": 78461.7
     },
     {
       "d": "2026-01-23",
@@ -19125,7 +19125,7 @@
       "k": 72.5,
       "dv": 79.8,
       "j": 58.0,
-      "obv": 71304.6
+      "obv": 71304.5
     },
     {
       "d": "2026-02-13",
@@ -19275,7 +19275,7 @@
       "k": 66.8,
       "dv": 68.6,
       "j": 63.2,
-      "obv": 69037.0
+      "obv": 69036.9
     },
     {
       "d": "2026-04-03",
@@ -19500,7 +19500,7 @@
       "k": 88.2,
       "dv": 85.6,
       "j": 93.4,
-      "obv": 95758.2
+      "obv": 95758.1
     },
     {
       "d": "2026-06-05",
@@ -19525,7 +19525,7 @@
       "k": 86.4,
       "dv": 85.9,
       "j": 87.5,
-      "obv": 109104.1
+      "obv": 109104.0
     },
     {
       "d": "2026-06-12",

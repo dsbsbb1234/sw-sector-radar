@@ -11,18 +11,18 @@
     "pct_20d": 0.02,
     "regime": "弱势下跌",
     "action": {
-      "code": "avoid_risk",
-      "label": "空头破位回避",
-      "tone": "fail",
-      "radar_bucket": "avoid_risk",
+      "code": "neutral_wait",
+      "label": "中性观望",
+      "tone": "neutral",
+      "radar_bucket": "none",
       "position_scale": 0.0,
       "horizon": {
-        "tag": "短期～中短期回避 · 5–20交易日",
-        "window": "破位主跌段1–4周坚决空仓",
-        "basis": "v4切分实证：剔除超跌后破位回避池样本外20日显著跑输(-0.60%, p=0.0003)"
+        "tag": "全周期无效 · 1–60交易日",
+        "window": "无方向震荡区，建议空仓等待",
+        "basis": "实证1–60日全周期持续负超额(-0.02%~-0.35%, p=0.0001)"
       },
-      "one_liner": "处于周/日均线空头破位主跌段（乖离 -1.3%、四维分 45），尚未跌透出清，建议坚决空仓回避，等待深跌出清或重新站上 EMA20。",
-      "trigger_condition": "至少跌透出清出现底背离，或重新站稳 EMA20 后再观察",
+      "one_liner": "当前处于「弱势下跌」（四维分 48），缺乏明确买点与赔率优势，建议保持观望，避免在无方向震荡中频繁交易。",
+      "trigger_condition": "等待突破前高阻力 1549.10 或回落至低估/超卖支撑区",
       "constraints": [
         "大盘逆风(仓位系数×0.45)",
         "周线未站稳多头",
@@ -30,13 +30,13 @@
         "ETF跟踪偏离(r=0.12)"
       ]
     },
-    "total_score": 45,
+    "total_score": 48,
     "score_delta_5d": -18,
     "dim_scores": {
       "trend": 18,
       "momentum": 44,
-      "volume": 68,
-      "osc": 53
+      "volume": 77,
+      "osc": 51
     },
     "w_bull": false,
     "d_bull": false,
@@ -67,17 +67,17 @@
     "up_ratio_pct": 79.4,
     "big_up_count": 5,
     "limit_up_count": 1,
-    "amount_share_pct": 0.68,
-    "crowding_pctile_5y": 31.6,
+    "amount_share_pct": 0.6,
+    "crowding_pctile_5y": 16.5,
     "crowding_label": "常态",
-    "pe": 23.54,
-    "pe_pctile_5y": 55.5,
-    "pb": 1.62,
-    "pb_pctile_5y": 17.0,
-    "primary_val": 23.54,
-    "primary_val_pctile": 55.5,
-    "dividend_yield_pct": 3.06,
-    "div_bond_spread_pct": 1.5,
+    "pe": 23.8,
+    "pe_pctile_5y": 58.4,
+    "pb": 1.64,
+    "pb_pctile_5y": 21.3,
+    "primary_val": 23.8,
+    "primary_val_pctile": 58.4,
+    "dividend_yield_pct": 3.02,
+    "div_bond_spread_pct": 1.46,
     "loss_ratio_pct": 25.7,
     "st_count": 8,
     "st_ratio_pct": 7.6,
@@ -89,7 +89,7 @@
     "high_pledge_count": 4,
     "high_pledge_ratio_pct": 3.8,
     "pledge_date": "2026-12-25",
-    "val_date": "2026-12-30",
+    "val_date": "2026-12-31",
     "fund_flags": [
       {
         "type": "warn",
@@ -1017,8 +1017,8 @@
         "tone": "neutral"
       },
       "crowding": {
-        "val": 31.6,
-        "text": "32%(常态)",
+        "val": 16.5,
+        "text": "16%(常态)",
         "tone": "neutral"
       },
       "obv": {
@@ -1056,21 +1056,21 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "warn",
-      "summary": "局部需排雷 · 主锚PE分位 55.5%",
+      "summary": "局部需排雷 · 主锚PE分位 58.4%",
       "detail": "ST风险股偏多(8家/7.6%)"
     },
     {
       "step": 3,
       "name": "行情与指标匹配",
       "status": "fail",
-      "summary": "弱势下跌（四维分 45 · 5日Δ -18）",
+      "summary": "弱势下跌（四维分 48 · 5日Δ -18）",
       "detail": "启用：周/日EMA空头压制监控、极端负乖离(BIAS20)、低拥挤度出清观察 ｜ 屏蔽：KDJ/RSI普通超卖金叉(防下跌钝化接飞刀)、短周期反弹信号"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 5.64:1（优质(≥3:1)） · 拥挤度 31.6%",
+      "summary": "盈亏比 5.64:1（优质(≥3:1)） · 拥挤度 16.5%",
       "detail": "量比 0.79，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +9.1%（近60/120日阶段前高阻力）。"
     },
     {
@@ -1139,12 +1139,12 @@
     "big_down_count": 2,
     "limit_up_count": 1,
     "amount_yi": 77.8,
-    "amount_share_pct": 0.68,
-    "amount_share_ma20_pct": 0.71,
-    "amount_share_chg": -0.03,
-    "crowding_pctile_5y": 31.6,
+    "amount_share_pct": 0.6,
+    "amount_share_ma20_pct": 0.7,
+    "amount_share_chg": -0.1,
+    "crowding_pctile_5y": 16.5,
     "crowding_label": "常态",
-    "turnover_pct": 3.23,
+    "turnover_pct": 2.85,
     "top_gainers": [
       {
         "code": "300952",
@@ -1193,15 +1193,15 @@
     "label": "局部需排雷",
     "val_anchor": "PE",
     "dividend_focus": false,
-    "primary_val": 23.54,
-    "primary_val_pctile": 55.5,
-    "val_date": "2026-12-30",
-    "pe": 23.54,
-    "pe_pctile_5y": 55.5,
-    "pb": 1.62,
-    "pb_pctile_5y": 17.0,
-    "dividend_yield_pct": 3.06,
-    "div_bond_spread_pct": 1.5,
+    "primary_val": 23.8,
+    "primary_val_pctile": 58.4,
+    "val_date": "2026-12-31",
+    "pe": 23.8,
+    "pe_pctile_5y": 58.4,
+    "pb": 1.64,
+    "pb_pctile_5y": 21.3,
+    "dividend_yield_pct": 3.02,
+    "div_bond_spread_pct": 1.46,
     "loss_ratio_pct": 25.7,
     "st_count": 8,
     "st_ratio_pct": 7.6,

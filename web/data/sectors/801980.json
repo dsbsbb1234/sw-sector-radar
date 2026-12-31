@@ -21,7 +21,7 @@
         "window": "破位主跌段1–4周坚决空仓",
         "basis": "v4切分实证：剔除超跌后破位回避池样本外20日显著跑输(-0.60%, p=0.0003)"
       },
-      "one_liner": "处于周/日均线空头破位主跌段（乖离 -3.2%、四维分 44），尚未跌透出清，建议坚决空仓回避，等待深跌出清或重新站上 EMA20。",
+      "one_liner": "处于周/日均线空头破位主跌段（乖离 -3.2%、四维分 45），尚未跌透出清，建议坚决空仓回避，等待深跌出清或重新站上 EMA20。",
       "trigger_condition": "至少跌透出清出现底背离，或重新站稳 EMA20 后再观察",
       "constraints": [
         "大盘逆风(仓位系数×0.45)",
@@ -29,13 +29,13 @@
         "ETF跟踪偏离(r=0.38)"
       ]
     },
-    "total_score": 44,
+    "total_score": 45,
     "score_delta_5d": -14,
     "dim_scores": {
       "trend": 2,
       "momentum": 34,
-      "volume": 68,
-      "osc": 83
+      "volume": 70,
+      "osc": 82
     },
     "w_bull": false,
     "d_bull": false,
@@ -66,17 +66,17 @@
     "up_ratio_pct": 92.6,
     "big_up_count": 0,
     "limit_up_count": 0,
-    "amount_share_pct": 0.2,
-    "crowding_pctile_5y": 13.7,
+    "amount_share_pct": 0.18,
+    "crowding_pctile_5y": 9.6,
     "crowding_label": "冷门出清",
-    "pe": 24.84,
-    "pe_pctile_5y": 0.5,
-    "pb": 2.03,
-    "pb_pctile_5y": 0.2,
-    "primary_val": 24.84,
-    "primary_val_pctile": 0.5,
-    "dividend_yield_pct": 2.09,
-    "div_bond_spread_pct": 0.53,
+    "pe": 25.16,
+    "pe_pctile_5y": 1.2,
+    "pb": 2.06,
+    "pb_pctile_5y": 0.6,
+    "primary_val": 25.16,
+    "primary_val_pctile": 1.2,
+    "dividend_yield_pct": 2.07,
+    "div_bond_spread_pct": 0.51,
     "loss_ratio_pct": 21.4,
     "st_count": 1,
     "st_ratio_pct": 3.6,
@@ -88,11 +88,11 @@
     "high_pledge_count": 0,
     "high_pledge_ratio_pct": 0.0,
     "pledge_date": "2026-12-25",
-    "val_date": "2026-12-30",
+    "val_date": "2026-12-31",
     "fund_flags": [
       {
         "type": "safe",
-        "text": "主锚PE低估值安全垫(5年分位 0%)"
+        "text": "主锚PE低估值安全垫(5年分位 1%)"
       }
     ],
     "fund_status": "pass",
@@ -1016,8 +1016,8 @@
         "tone": "neutral"
       },
       "crowding": {
-        "val": 13.7,
-        "text": "14%(冷门)",
+        "val": 9.6,
+        "text": "10%(冷门)",
         "tone": "safe"
       },
       "obv": {
@@ -1055,21 +1055,21 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "pass",
-      "summary": "安全垫较厚 · 主锚PE分位 0.5%",
-      "detail": "主锚PE低估值安全垫(5年分位 0%)"
+      "summary": "安全垫较厚 · 主锚PE分位 1.2%",
+      "detail": "主锚PE低估值安全垫(5年分位 1%)"
     },
     {
       "step": 3,
       "name": "行情与指标匹配",
       "status": "fail",
-      "summary": "弱势下跌（四维分 44 · 5日Δ -14）",
+      "summary": "弱势下跌（四维分 45 · 5日Δ -14）",
       "detail": "启用：周/日EMA空头压制监控、极端负乖离(BIAS20)、低拥挤度出清观察 ｜ 屏蔽：KDJ/RSI普通超卖金叉(防下跌钝化接飞刀)、短周期反弹信号"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 10.28:1（优质(≥3:1)） · 拥挤度 13.7%",
+      "summary": "盈亏比 10.28:1（优质(≥3:1)） · 拥挤度 9.6%",
       "detail": "量比 0.68，OBV低于20日均线，交易拥挤度属“冷门出清”；上方空间 +19.2%（近60/120日阶段前高阻力）。"
     },
     {
@@ -1138,12 +1138,12 @@
     "big_down_count": 0,
     "limit_up_count": 0,
     "amount_yi": 23.1,
-    "amount_share_pct": 0.2,
+    "amount_share_pct": 0.18,
     "amount_share_ma20_pct": 0.24,
-    "amount_share_chg": -0.04,
-    "crowding_pctile_5y": 13.7,
+    "amount_share_chg": -0.06,
+    "crowding_pctile_5y": 9.6,
     "crowding_label": "冷门出清",
-    "turnover_pct": 3.04,
+    "turnover_pct": 2.74,
     "top_gainers": [
       {
         "code": "301108",
@@ -1192,15 +1192,15 @@
     "label": "安全垫较厚",
     "val_anchor": "PE",
     "dividend_focus": false,
-    "primary_val": 24.84,
-    "primary_val_pctile": 0.5,
-    "val_date": "2026-12-30",
-    "pe": 24.84,
-    "pe_pctile_5y": 0.5,
-    "pb": 2.03,
-    "pb_pctile_5y": 0.2,
-    "dividend_yield_pct": 2.09,
-    "div_bond_spread_pct": 0.53,
+    "primary_val": 25.16,
+    "primary_val_pctile": 1.2,
+    "val_date": "2026-12-31",
+    "pe": 25.16,
+    "pe_pctile_5y": 1.2,
+    "pb": 2.06,
+    "pb_pctile_5y": 0.6,
+    "dividend_yield_pct": 2.07,
+    "div_bond_spread_pct": 0.51,
     "loss_ratio_pct": 21.4,
     "st_count": 1,
     "st_ratio_pct": 3.6,
@@ -1215,7 +1215,7 @@
     "flags": [
       {
         "type": "safe",
-        "text": "主锚PE低估值安全垫(5年分位 0%)"
+        "text": "主锚PE低估值安全垫(5年分位 1%)"
       }
     ]
   },
@@ -17020,7 +17020,7 @@
       "k": 50.0,
       "dv": 50.0,
       "j": 50.0,
-      "obv": -83.5
+      "obv": -83.4
     },
     {
       "d": "2024-07-26",
@@ -18920,7 +18920,7 @@
       "k": 19.3,
       "dv": 16.5,
       "j": 25.0,
-      "obv": 10.2
+      "obv": 10.1
     },
     {
       "d": "2026-01-09",
@@ -19145,7 +19145,7 @@
       "k": 35.3,
       "dv": 43.1,
       "j": 19.7,
-      "obv": -215.1
+      "obv": -215.2
     },
     {
       "d": "2026-03-20",
@@ -19370,7 +19370,7 @@
       "k": 24.0,
       "dv": 25.3,
       "j": 21.5,
-      "obv": -447.5
+      "obv": -447.6
     },
     {
       "d": "2026-05-22",

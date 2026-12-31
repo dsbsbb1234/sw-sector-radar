@@ -30,13 +30,13 @@
         "对应ETF流动性偏低/缺失"
       ]
     },
-    "total_score": 51,
+    "total_score": 52,
     "score_delta_5d": 13,
     "dim_scores": {
       "trend": 2,
       "momentum": 62,
-      "volume": 73,
-      "osc": 80
+      "volume": 78,
+      "osc": 79
     },
     "w_bull": false,
     "d_bull": false,
@@ -69,17 +69,17 @@
     "up_ratio_pct": 58.1,
     "big_up_count": 2,
     "limit_up_count": 0,
-    "amount_share_pct": 0.5,
-    "crowding_pctile_5y": 25.9,
+    "amount_share_pct": 0.45,
+    "crowding_pctile_5y": 17.7,
     "crowding_label": "常态",
-    "pe": 32.97,
-    "pe_pctile_5y": 81.7,
-    "pb": 0.85,
-    "pb_pctile_5y": 7.8,
-    "primary_val": 0.85,
-    "primary_val_pctile": 7.8,
-    "dividend_yield_pct": 2.46,
-    "div_bond_spread_pct": 0.9,
+    "pe": 33.15,
+    "pe_pctile_5y": 82.4,
+    "pb": 0.86,
+    "pb_pctile_5y": 9.2,
+    "primary_val": 0.86,
+    "primary_val_pctile": 9.2,
+    "dividend_yield_pct": 2.45,
+    "div_bond_spread_pct": 0.89,
     "loss_ratio_pct": 40.9,
     "st_count": 1,
     "st_ratio_pct": 2.3,
@@ -91,11 +91,11 @@
     "high_pledge_count": 2,
     "high_pledge_ratio_pct": 4.5,
     "pledge_date": "2026-12-25",
-    "val_date": "2026-12-30",
+    "val_date": "2026-12-31",
     "fund_flags": [
       {
         "type": "safe",
-        "text": "主锚PB低估值安全垫(5年分位 8%)"
+        "text": "主锚PB低估值安全垫(5年分位 9%)"
       },
       {
         "type": "warn",
@@ -1023,8 +1023,8 @@
         "tone": "neutral"
       },
       "crowding": {
-        "val": 25.9,
-        "text": "26%(常态)",
+        "val": 17.7,
+        "text": "18%(常态)",
         "tone": "neutral"
       },
       "obv": {
@@ -1062,21 +1062,21 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "warn",
-      "summary": "局部需排雷 · 主锚PB分位 7.8%",
-      "detail": "主锚PB低估值安全垫(5年分位 8%)；板块亏损股占比较高(40.9%)"
+      "summary": "局部需排雷 · 主锚PB分位 9.2%",
+      "detail": "主锚PB低估值安全垫(5年分位 9%)；板块亏损股占比较高(40.9%)"
     },
     {
       "step": 3,
       "name": "行情与指标匹配",
       "status": "warn",
-      "summary": "底部筑底预警（四维分 51 · 5日Δ +13）",
+      "summary": "底部筑底预警（四维分 52 · 5日Δ +13）",
       "detail": "启用：MACD/RSI底背离、OBV率先抬升、冷门出清拥挤度 ｜ 屏蔽：滞后中长均线空头排列、单次背离即重仓(需等右侧站稳)"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "pass",
-      "summary": "盈亏比 7.27:1（优质(≥3:1)） · 拥挤度 25.9%",
+      "summary": "盈亏比 7.27:1（优质(≥3:1)） · 拥挤度 17.7%",
       "detail": "量比 1.13，OBV站上20日均线，交易拥挤度属“常态”；上方空间 +16.0%（近60/120日阶段前高阻力）。"
     },
     {
@@ -1146,12 +1146,12 @@
     "big_down_count": 2,
     "limit_up_count": 0,
     "amount_yi": 58.4,
-    "amount_share_pct": 0.5,
-    "amount_share_ma20_pct": 0.36,
-    "amount_share_chg": 0.14,
-    "crowding_pctile_5y": 25.9,
+    "amount_share_pct": 0.45,
+    "amount_share_ma20_pct": 0.37,
+    "amount_share_chg": 0.08,
+    "crowding_pctile_5y": 17.7,
     "crowding_label": "常态",
-    "turnover_pct": 2.64,
+    "turnover_pct": 2.36,
     "top_gainers": [
       {
         "code": "000923",
@@ -1200,15 +1200,15 @@
     "label": "局部需排雷",
     "val_anchor": "PB",
     "dividend_focus": false,
-    "primary_val": 0.85,
-    "primary_val_pctile": 7.8,
-    "val_date": "2026-12-30",
-    "pe": 32.97,
-    "pe_pctile_5y": 81.7,
-    "pb": 0.85,
-    "pb_pctile_5y": 7.8,
-    "dividend_yield_pct": 2.46,
-    "div_bond_spread_pct": 0.9,
+    "primary_val": 0.86,
+    "primary_val_pctile": 9.2,
+    "val_date": "2026-12-31",
+    "pe": 33.15,
+    "pe_pctile_5y": 82.4,
+    "pb": 0.86,
+    "pb_pctile_5y": 9.2,
+    "dividend_yield_pct": 2.45,
+    "div_bond_spread_pct": 0.89,
     "loss_ratio_pct": 40.9,
     "st_count": 1,
     "st_ratio_pct": 2.3,
@@ -1223,7 +1223,7 @@
     "flags": [
       {
         "type": "safe",
-        "text": "主锚PB低估值安全垫(5年分位 8%)"
+        "text": "主锚PB低估值安全垫(5年分位 9%)"
       },
       {
         "type": "warn",

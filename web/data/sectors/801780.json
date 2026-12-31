@@ -21,13 +21,12 @@
         "window": "20日内防深回撤，40–60日易出清跑输",
         "basis": "实证拥挤过热20日最大回撤中位-4.21%、60日超额转负-0.49%，收紧移动止盈较直接清仓样本外提升+3.3%"
       },
-      "one_liner": "触发「交易拥挤过热(90%分位)」，空仓严禁追高；已有持仓无需恐慌一键清仓，改为收紧移动止盈至 4440.92 (-2.0%) 锁定主升利润。",
+      "one_liner": "触发「交易拥挤过热(93%分位)」，空仓严禁追高；已有持仓无需恐慌一键清仓，改为收紧移动止盈至 4440.92 (-2.0%) 锁定主升利润。",
       "trigger_condition": "等待成交拥挤度回落至 75% 以下且缩量回踩 EMA20 企稳",
       "constraints": [
-        "交易拥挤过热(90%分位)",
+        "交易拥挤过热(93%分位)",
         "大盘逆风(仓位系数×0.45)",
-        "盈亏比不足(0.82:1<2:1)",
-        "主锚PB或局部需排雷"
+        "盈亏比不足(0.82:1<2:1)"
       ]
     },
     "total_score": 65,
@@ -35,8 +34,8 @@
     "dim_scores": {
       "trend": 98,
       "momentum": 76,
-      "volume": 43,
-      "osc": 39
+      "volume": 41,
+      "osc": 42
     },
     "w_bull": true,
     "d_bull": true,
@@ -48,7 +47,7 @@
         "code": "crowding_hot",
         "level": "danger",
         "label": "拥挤度过热",
-        "detail": "行业成交额占比处于近5年 90% 极高分位，警惕交易过热踩踏，严禁追高。"
+        "detail": "行业成交额占比处于近5年 93% 极高分位，警惕交易过热踩踏，严禁追高。"
       },
       {
         "code": "mkt_headwind",
@@ -57,7 +56,7 @@
         "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"
       }
     ],
-    "checklist_pass": 2,
+    "checklist_pass": 3,
     "rr_ratio": 0.82,
     "rr_grade": "不足(<2:1)",
     "stop_loss_pct": 2.18,
@@ -67,17 +66,17 @@
     "up_ratio_pct": 0.0,
     "big_up_count": 0,
     "limit_up_count": 0,
-    "amount_share_pct": 2.94,
-    "crowding_pctile_5y": 90.3,
+    "amount_share_pct": 3.12,
+    "crowding_pctile_5y": 93.1,
     "crowding_label": "过热拥挤",
-    "pe": 7.03,
-    "pe_pctile_5y": 99.3,
-    "pb": 0.56,
-    "pb_pctile_5y": 86.9,
-    "primary_val": 0.56,
-    "primary_val_pctile": 86.9,
-    "dividend_yield_pct": 4.2,
-    "div_bond_spread_pct": 2.64,
+    "pe": 6.92,
+    "pe_pctile_5y": 98.3,
+    "pb": 0.55,
+    "pb_pctile_5y": 82.5,
+    "primary_val": 0.55,
+    "primary_val_pctile": 82.5,
+    "dividend_yield_pct": 4.27,
+    "div_bond_spread_pct": 2.71,
     "loss_ratio_pct": 0.0,
     "st_count": 0,
     "st_ratio_pct": 0.0,
@@ -89,19 +88,15 @@
     "high_pledge_count": 0,
     "high_pledge_ratio_pct": 0.0,
     "pledge_date": "2026-12-25",
-    "val_date": "2026-12-30",
+    "val_date": "2026-12-31",
     "fund_flags": [
       {
-        "type": "warn",
-        "text": "主锚PB处于高位(5年分位 87%)，防范杀估值"
-      },
-      {
         "type": "safe",
-        "text": "红利高息保护(股息率 4.20%，较10Y国债利差 +2.64%)"
+        "text": "红利高息保护(股息率 4.27%，较10Y国债利差 +2.71%)"
       }
     ],
-    "fund_status": "warn",
-    "fund_label": "局部需排雷",
+    "fund_status": "pass",
+    "fund_label": "安全垫较厚",
     "rrg": {
       "rs_ratio": 97.79,
       "rs_momentum": 101.96,
@@ -1021,8 +1016,8 @@
         "tone": "neutral"
       },
       "crowding": {
-        "val": 90.3,
-        "text": "90%(过热)",
+        "val": 93.1,
+        "text": "93%(过热)",
         "tone": "warn"
       },
       "obv": {
@@ -1059,9 +1054,9 @@
     {
       "step": 2,
       "name": "基本面与排雷",
-      "status": "warn",
-      "summary": "局部需排雷 · 主锚PB分位 86.9%",
-      "detail": "主锚PB处于高位(5年分位 87%)，防范杀估值；红利高息保护(股息率 4.20%，较10Y国债利差 +2.64%)"
+      "status": "pass",
+      "summary": "安全垫较厚 · 主锚PB分位 82.5%",
+      "detail": "红利高息保护(股息率 4.27%，较10Y国债利差 +2.71%)"
     },
     {
       "step": 3,
@@ -1074,7 +1069,7 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "fail",
-      "summary": "盈亏比 0.82:1（不足(<2:1)） · 拥挤度 90.3%",
+      "summary": "盈亏比 0.82:1（不足(<2:1)） · 拥挤度 93.1%",
       "detail": "量比 1.24，OBV站上20日均线，交易拥挤度属“过热拥挤”；上方空间 +1.8%（近60/120日阶段前高阻力）。"
     },
     {
@@ -1121,7 +1116,7 @@
         "code": "crowding_hot",
         "level": "danger",
         "label": "拥挤度过热",
-        "detail": "行业成交额占比处于近5年 90% 极高分位，警惕交易过热踩踏，严禁追高。"
+        "detail": "行业成交额占比处于近5年 93% 极高分位，警惕交易过热踩踏，严禁追高。"
       },
       {
         "code": "mkt_headwind",
@@ -1143,12 +1138,12 @@
     "big_down_count": 0,
     "limit_up_count": 0,
     "amount_yi": 407.0,
-    "amount_share_pct": 2.94,
-    "amount_share_ma20_pct": 2.29,
-    "amount_share_chg": 0.65,
-    "crowding_pctile_5y": 90.3,
+    "amount_share_pct": 3.12,
+    "amount_share_ma20_pct": 2.36,
+    "amount_share_chg": 0.76,
+    "crowding_pctile_5y": 93.1,
     "crowding_label": "过热拥挤",
-    "turnover_pct": 1.45,
+    "turnover_pct": 1.61,
     "top_gainers": [
       {
         "code": "601528",
@@ -1193,19 +1188,19 @@
     ]
   },
   "fundamentals": {
-    "status": "warn",
-    "label": "局部需排雷",
+    "status": "pass",
+    "label": "安全垫较厚",
     "val_anchor": "PB",
     "dividend_focus": true,
-    "primary_val": 0.56,
-    "primary_val_pctile": 86.9,
-    "val_date": "2026-12-30",
-    "pe": 7.03,
-    "pe_pctile_5y": 99.3,
-    "pb": 0.56,
-    "pb_pctile_5y": 86.9,
-    "dividend_yield_pct": 4.2,
-    "div_bond_spread_pct": 2.64,
+    "primary_val": 0.55,
+    "primary_val_pctile": 82.5,
+    "val_date": "2026-12-31",
+    "pe": 6.92,
+    "pe_pctile_5y": 98.3,
+    "pb": 0.55,
+    "pb_pctile_5y": 82.5,
+    "dividend_yield_pct": 4.27,
+    "div_bond_spread_pct": 2.71,
     "loss_ratio_pct": 0.0,
     "st_count": 0,
     "st_ratio_pct": 0.0,
@@ -1219,12 +1214,8 @@
     "pledge_date": "2026-12-25",
     "flags": [
       {
-        "type": "warn",
-        "text": "主锚PB处于高位(5年分位 87%)，防范杀估值"
-      },
-      {
         "type": "safe",
-        "text": "红利高息保护(股息率 4.20%，较10Y国债利差 +2.64%)"
+        "text": "红利高息保护(股息率 4.27%，较10Y国债利差 +2.71%)"
       }
     ]
   },
@@ -17945,7 +17936,7 @@
       "k": 74.6,
       "dv": 71.6,
       "j": 80.7,
-      "obv": 2366.7
+      "obv": 2366.6
     },
     {
       "d": "2025-03-28",
@@ -19395,7 +19386,7 @@
       "k": 56.2,
       "dv": 57.9,
       "j": 52.7,
-      "obv": -1485.5
+      "obv": -1485.6
     },
     {
       "d": "2026-05-15",
@@ -19495,7 +19486,7 @@
       "k": 36.7,
       "dv": 40.1,
       "j": 29.8,
-      "obv": -1296.9
+      "obv": -1297.0
     },
     {
       "d": "2026-06-12",
@@ -19770,7 +19761,7 @@
       "k": 65.8,
       "dv": 58.2,
       "j": 81.1,
-      "obv": 1437.6
+      "obv": 1437.5
     },
     {
       "d": "2026-08-28",
@@ -20020,7 +20011,7 @@
       "k": 81.7,
       "dv": 78.0,
       "j": 89.1,
-      "obv": 7277.8
+      "obv": 7277.7
     },
     {
       "d": "2026-11-06",
@@ -20070,7 +20061,7 @@
       "k": 82.2,
       "dv": 79.1,
       "j": 88.4,
-      "obv": 6297.5
+      "obv": 6297.4
     },
     {
       "d": "2026-11-20",

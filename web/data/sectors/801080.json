@@ -33,8 +33,8 @@
     "dim_scores": {
       "trend": 2,
       "momentum": 34,
-      "volume": 13,
-      "osc": 58
+      "volume": 14,
+      "osc": 57
     },
     "w_bull": false,
     "d_bull": false,
@@ -59,17 +59,17 @@
     "up_ratio_pct": 90.3,
     "big_up_count": 33,
     "limit_up_count": 3,
-    "amount_share_pct": 18.1,
-    "crowding_pctile_5y": 72.4,
+    "amount_share_pct": 17.84,
+    "crowding_pctile_5y": 71.3,
     "crowding_label": "常态",
-    "pe": 34.27,
-    "pe_pctile_5y": 24.0,
-    "pb": 3.91,
-    "pb_pctile_5y": 68.1,
-    "primary_val": 34.27,
-    "primary_val_pctile": 24.0,
-    "dividend_yield_pct": 0.54,
-    "div_bond_spread_pct": -1.02,
+    "pe": 34.92,
+    "pe_pctile_5y": 25.3,
+    "pb": 3.98,
+    "pb_pctile_5y": 69.4,
+    "primary_val": 34.92,
+    "primary_val_pctile": 25.3,
+    "dividend_yield_pct": 0.53,
+    "div_bond_spread_pct": -1.03,
     "loss_ratio_pct": 27.4,
     "st_count": 10,
     "st_ratio_pct": 2.0,
@@ -81,12 +81,8 @@
     "high_pledge_count": 3,
     "high_pledge_ratio_pct": 0.6,
     "pledge_date": "2026-12-25",
-    "val_date": "2026-12-30",
+    "val_date": "2026-12-31",
     "fund_flags": [
-      {
-        "type": "safe",
-        "text": "主锚PE低估值安全垫(5年分位 24%)"
-      },
       {
         "type": "safe",
         "text": "近期业绩预告偏暖(预喜 45/49家)"
@@ -1013,8 +1009,8 @@
         "tone": "neutral"
       },
       "crowding": {
-        "val": 72.4,
-        "text": "72%(常态)",
+        "val": 71.3,
+        "text": "71%(常态)",
         "tone": "neutral"
       },
       "obv": {
@@ -1052,8 +1048,8 @@
       "step": 2,
       "name": "基本面与排雷",
       "status": "pass",
-      "summary": "安全垫较厚 · 主锚PE分位 24.0%",
-      "detail": "主锚PE低估值安全垫(5年分位 24%)；近期业绩预告偏暖(预喜 45/49家)"
+      "summary": "安全垫较厚 · 主锚PE分位 25.3%",
+      "detail": "近期业绩预告偏暖(预喜 45/49家)"
     },
     {
       "step": 3,
@@ -1066,7 +1062,7 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 16.46:1（优质(≥3:1)） · 拥挤度 72.4%",
+      "summary": "盈亏比 16.46:1（优质(≥3:1)） · 拥挤度 71.3%",
       "detail": "量比 0.71，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +58.0%（近60/120日阶段前高阻力）。"
     },
     {
@@ -1129,12 +1125,12 @@
     "big_down_count": 1,
     "limit_up_count": 3,
     "amount_yi": 2324.5,
-    "amount_share_pct": 18.1,
-    "amount_share_ma20_pct": 23.3,
-    "amount_share_chg": -5.2,
-    "crowding_pctile_5y": 72.4,
+    "amount_share_pct": 17.84,
+    "amount_share_ma20_pct": 22.91,
+    "amount_share_chg": -5.07,
+    "crowding_pctile_5y": 71.3,
     "crowding_label": "常态",
-    "turnover_pct": 3.46,
+    "turnover_pct": 3.26,
     "top_gainers": [
       {
         "code": "688262",
@@ -1183,15 +1179,15 @@
     "label": "安全垫较厚",
     "val_anchor": "PE",
     "dividend_focus": false,
-    "primary_val": 34.27,
-    "primary_val_pctile": 24.0,
-    "val_date": "2026-12-30",
-    "pe": 34.27,
-    "pe_pctile_5y": 24.0,
-    "pb": 3.91,
-    "pb_pctile_5y": 68.1,
-    "dividend_yield_pct": 0.54,
-    "div_bond_spread_pct": -1.02,
+    "primary_val": 34.92,
+    "primary_val_pctile": 25.3,
+    "val_date": "2026-12-31",
+    "pe": 34.92,
+    "pe_pctile_5y": 25.3,
+    "pb": 3.98,
+    "pb_pctile_5y": 69.4,
+    "dividend_yield_pct": 0.53,
+    "div_bond_spread_pct": -1.03,
     "loss_ratio_pct": 27.4,
     "st_count": 10,
     "st_ratio_pct": 2.0,
@@ -1204,10 +1200,6 @@
     "high_pledge_ratio_pct": 0.6,
     "pledge_date": "2026-12-25",
     "flags": [
-      {
-        "type": "safe",
-        "text": "主锚PE低估值安全垫(5年分位 24%)"
-      },
       {
         "type": "safe",
         "text": "近期业绩预告偏暖(预喜 45/49家)"
@@ -17416,7 +17408,7 @@
       "k": 81.2,
       "dv": 69.7,
       "j": 104.1,
-      "obv": 20066.1
+      "obv": 20066.0
     },
     {
       "d": "2024-11-15",
@@ -19641,7 +19633,7 @@
       "k": 28.3,
       "dv": 48.8,
       "j": -12.7,
-      "obv": 91897.2
+      "obv": 91897.3
     },
     {
       "d": "2026-08-07",
