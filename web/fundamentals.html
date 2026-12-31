@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>基本面排雷 · 申万行业投研终端</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232962ff'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='26'%3ESW%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="./vendor/echarts.min.js"></script>
 </head>
@@ -13,7 +13,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="./index.html" class="brand">
-        <span class="brand-badge">SW</span>
+        <img src="./icon.png" class="brand-icon-img" alt="SW" />
         <span class="brand-title">申万行业终端</span>
         <span class="brand-sub">估值日更 · 质押周更 · 预告随公告</span>
       </a>
@@ -164,24 +164,34 @@
         <div class="inner-card">
           <div class="chart-toolbar">
             <div class="seg-group" id="kline-period-group">
-              <button class="seg-btn active" data-period="daily">指数日线</button>
-              <button class="seg-btn" data-period="weekly">指数周线</button>
-              <button class="seg-btn" data-period="etf" id="btn-period-etf">主力ETF</button>
+              <button class="seg-btn" data-period="min1" id="btn-period-min1">分时</button>
+              <button class="seg-btn" data-period="min5" id="btn-period-min5">五日</button>
+              <button class="seg-btn active" data-period="daily">日K</button>
+              <button class="seg-btn" data-period="weekly">周K</button>
+              <button class="seg-btn" data-period="etf" id="btn-period-etf">ETF日K</button>
             </div>
-            <div class="overlay-toggles">
-              <label class="chk-inline"><input type="checkbox" id="chk-ema" checked /> EMA20/60</label>
+            <div class="overlay-toggles" id="kline-overlay-toggles">
+              <label class="chk-inline"><input type="checkbox" id="chk-ma" checked /> MA均线</label>
+              <label class="chk-inline"><input type="checkbox" id="chk-ema" /> EMA20/60</label>
               <label class="chk-inline"><input type="checkbox" id="chk-boll" /> 布林</label>
               <label class="chk-inline"><input type="checkbox" id="chk-levels" checked /> 止损阻力</label>
               <label class="chk-inline"><input type="checkbox" id="chk-markers" checked /> 买点</label>
             </div>
             <div class="seg-group" id="subchart-group">
-              <button class="seg-btn active" data-sub="vol">量+OBV</button>
+              <button class="seg-btn active" data-sub="vol">成交量</button>
               <button class="seg-btn" data-sub="macd">MACD</button>
-              <button class="seg-btn" data-sub="rsi">RSI</button>
               <button class="seg-btn" data-sub="kdj">KDJ</button>
+              <button class="seg-btn" data-sub="rsi">RSI</button>
+              <button class="seg-btn" data-sub="obv">OBV</button>
             </div>
           </div>
+          <div id="chart-meta-bar" class="chart-meta-bar"></div>
           <div id="detail-kline-chart" class="detail-kline-chart"></div>
+        </div>
+
+        <div id="index-metrics-panel" class="inner-card hidden">
+          <div class="sub-head"><h3>核心均线与技术指标快照</h3><span class="muted-text" id="idx-trend-sub">--</span></div>
+          <div id="index-metrics-grid" class="index-metrics-grid"></div>
         </div>
 
         <div class="detail-tabs-nav" id="detail-tabs-nav">

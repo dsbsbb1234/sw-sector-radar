@@ -15,10 +15,11 @@ if SRC_DIR not in sys.path:
 from fetch_data import BASE_DIR, DATA_DIR, fetch_all_raw, save_json
 from indicators import compute_core_indicators, records_to_df, resample_weekly
 from backtest_stats import compute_backtest_for_sector, summarize_market_backtest
-from signal_engine import analyze_market_environment, analyze_sector
+from signal_engine import analyze_market_environment, analyze_sector, pack_index_detail
 
 WEB_DATA_DIR = os.path.join(BASE_DIR, "web", "data")
 SECTORS_DIR = os.path.join(WEB_DATA_DIR, "sectors")
+INDICES_DIR = os.path.join(WEB_DATA_DIR, "indices")
 
 
 def merge_sw_current_if_newer(recs, cur_item, bench_latest_date, sector_amt_yi=None):
@@ -176,6 +177,7 @@ def build_daily_brief(trade_date, market_env, style_groups, summaries, radar):
 def build_all(force_constituents=False):
     t_start = time.time()
     os.makedirs(SECTORS_DIR, exist_ok=True)
+    os.makedirs(INDICES_DIR, exist_ok=True)
     raw = fetch_all_raw(force_constituents=force_constituents)
     params = raw["params"]
     ind_params = params.get("indicator_params", {})
@@ -228,6 +230,28 @@ def build_all(force_constituents=False):
     rps_map = compute_cross_sector_rps(sw_dfs)
     market_env = analyze_market_environment(raw, bench_dfs, sw_dfs, params)
 
+    # 打包 6 大宽基指数完整 K 线与 MA/EMA/MACD/KDJ/RSI/OBV 数据（供点击指数查看详情与分时）
+    sym_by_code = {"000001": "sh000001", "399001": "sz399001", "399006": "sz399006", "000688": "sh000688", "000985": "sh000985", "000300": "sh000300"}
+    for idx_state in market_env.get("indices", []):
+        ic = idx_state.get("code")
+        sym = sym_by_code.get(ic)
+        if sym and sym in bench_dfs:
+            idx_state["symbol"] = sym
+            save_json(
+                os.path.join(INDICES_DIR, f"{ic}.json"),
+                pack_index_detail(sym, idx_state, bench_dfs[sym]["d"], bench_dfs[sym]["w"]),
+            )
+
+    # 计算 31 行业截面波动率排名 (ATR% 越低越稳健，v4低波因子)
+    atr_vals = {}
+    for c_k, pair in sw_dfs.items():
+        if not pair["d"].empty and "atr_pct" in pair["d"].columns:
+            v = pair["d"]["atr_pct"].iloc[-1]
+            if v == v:
+                atr_vals[c_k] = float(v)
+    atr_arr = np.array(list(atr_vals.values()), dtype=float) if atr_vals else np.array([2.0])
+    atr_rank_map = {k: round(float(np.mean(atr_arr <= v) * 100.0), 1) for k, v in atr_vals.items()}
+
     print("[计算 2/3] 执行近 2 年（500交易日）大盘顺/逆风条件胜率统计...", flush=True)
     bt_by_sector = {}
     all_bt_events = []
@@ -262,6 +286,7 @@ def build_all(force_constituents=False):
             bt_res=bt_by_sector.get(code, {}),
             market_bt=market_bt,
             params=params,
+            atr_rank_pct=atr_rank_map.get(code, 50.0),
         )
         summaries.append(summary)
         save_json(os.path.join(SECTORS_DIR, f"{code}.json"), detail)
@@ -288,7 +313,7 @@ def build_all(force_constituents=False):
     overview = {
         "meta": {
             "title": "A股申万一级行业技术分析与ETF择时看板",
-            "version": "2.1.0",
+            "version": "4.0.0",
             "trade_date": latest_trade_date,
             "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_sec": total_elapsed,

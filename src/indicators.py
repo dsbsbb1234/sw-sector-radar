@@ -87,6 +87,10 @@ def compute_core_indicators(df, params=None):
     v = out["amount"].where(out["amount"] > 0, out["volume"]).fillna(0.0)
 
     # 1. 趋势类：EMA / ADX / Supertrend
+    out["ma5"] = c.rolling(5, min_periods=1).mean()
+    out["ma10"] = c.rolling(10, min_periods=1).mean()
+    out["ma20"] = c.rolling(20, min_periods=1).mean()
+    out["ma60"] = c.rolling(60, min_periods=5).mean()
     out["ema5"] = _ema(c, ema_fast)
     out["ema10"] = _ema(c, ema_mid)
     out["ema20"] = _ema(c, ema_short)

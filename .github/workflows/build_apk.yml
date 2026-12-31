@@ -48,22 +48,22 @@ jobs:
       - name: 6. 校验并整理成品 APK
         run: |
           mkdir -p dist
-          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-jin10-v3.0.3.apk
-          ls -lh dist/sw-sector-radar-jin10-v3.0.3.apk
+          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-jin10-v4.0.0.apk
+          ls -lh dist/sw-sector-radar-jin10-v4.0.0.apk
 
       - name: 7. 上传构建产物 Artifact
         uses: actions/upload-artifact@v4
         with:
           name: sw-sector-radar-jin10-apk
-          path: dist/sw-sector-radar-jin10-v3.0.3.apk
+          path: dist/sw-sector-radar-jin10-v4.0.0.apk
 
       - name: 8. 发布到 GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="apk-v3.0.3"
+          TAG="apk-v4.0.0"
           gh release delete "$TAG" --yes 2>/dev/null || true
           git push origin ":refs/tags/$TAG" 2>/dev/null || true
-          gh release create "$TAG" dist/sw-sector-radar-jin10-v3.0.3.apk \
-            --title "申万行业终端 Android 金十风格全量质检版 (v3.0.3)" \
-            --notes "移动端12屏全量质检修复版：1) 修复详情页4分段Tab被压扁问题并实现吸顶；2) 移动端复盘页实装「15列红绿灯矩阵」双视图切换；3) 根治移动端ECharts悬浮框穿透详情页与象限图边缘裁切；4) 详情页顶栏压缩为2行，首屏直出建议卡+K线+4分段Tab。"
+          gh release create "$TAG" dist/sw-sector-radar-jin10-v4.0.0.apk \
+            --title "申万行业终端 Android v4.0.0（实证规则重构 + 分时K线全交互 + 新图标）" \
+            --notes "重磅升级 v4.0.0：1) 6大宽基指数全面可点击，与31个申万一级行业均支持实时分时/五日分时/日K/周K，主图支持MA(5/10/20/60)/EMA/布林切换，副图支持成交量/MACD/KDJ/RSI/OBV；2) 合入经IS/OOS样本内外回测验证大胜的v4规则重构（买方四维评分+拥挤移动止盈+空头破位/超跌出清切分+ETF corr≥0.85过滤+每条建议明确时间维度与判断依据）；3) 启用全新高清玻璃液态金K线App图标！"

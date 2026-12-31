@@ -22,6 +22,11 @@
     activeDataBase: "./data",
     liveUniverse: null,
     sectorCache: {},
+    indexCache: {},
+    minuteCache: {},
+    detailMode: "sector", // sector | index
+    lastOpenedMode: "sector",
+    currentIndexDetail: null,
     viewMode: "decision", // decision | matrix
     styleFilter: "all",
     sortKey: PAGE === "live" ? "pct_chg" : PAGE === "fundamentals" ? "primary_val_pctile" : "total_score",
@@ -346,7 +351,7 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v3.0.3`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.0.0`;
     }
   }
 
@@ -389,10 +394,13 @@
       .map((idx) => {
         const dotCls = idx.w_bull && idx.d_bull ? "bull" : !idx.w_bull && !idx.d_bull ? "bear" : "warn";
         return `
-          <div class="ticker-cell" title="${esc(idx.name)}(${idx.code}) · ${esc(idx.trend_label)} ｜ 5日 ${fmtPct(idx.pct_5d, 1)} ｜ 20日 ${fmtPct(idx.pct_20d, 1)} ｜ RSI ${fmtNum(idx.rsi, 0)}">
+          <div class="ticker-cell" data-idx-code="${idx.code}" role="button" tabindex="0" title="点击查看 ${esc(idx.name)}(${idx.code}) 分时走势、K线与技术指标 ｜ ${esc(idx.trend_label)}">
             <div class="ticker-top">
               <span class="ticker-name">${esc(idx.name)}</span>
-              <span class="ticker-dot ${dotCls}" title="${esc(idx.trend_label)}"></span>
+              <span class="ticker-right-meta">
+                <span class="ticker-dot ${dotCls}" title="${esc(idx.trend_label)}"></span>
+                <span class="ticker-hint-arrow">›</span>
+              </span>
             </div>
             <div class="ticker-nums ${pctClass(idx.pct_chg)}">
               <span class="ticker-price">${fmtNum(idx.close, 2)}</span>
@@ -401,6 +409,9 @@
           </div>`;
       })
       .join("");
+    wrap.querySelectorAll(".ticker-cell[data-idx-code]").forEach((el) => {
+      el.addEventListener("click", () => openIndexDetail(el.dataset.idxCode));
+    });
   }
 
   function renderLiveSideSummary() {
@@ -638,12 +649,14 @@
         const delta = item.score_delta_5d || 0;
         const bud = calcSectorBudget(item.stop_loss_pct, act.position_scale ?? 0);
         const capHint = (act.position_scale ?? 0) > 0 ? `<strong class="text-info">建议上限 ${fmtMoney(bud.money)} (${bud.pct.toFixed(1)}%)</strong>` : `<span>盈亏 ${fmtNum(item.rr_ratio, 1)}:1</span>`;
+        const hTag = act.horizon?.tag ? `<span class="horizon-pill" style="padding:1px 6px;font-size:10.5px">⏱ ${esc(act.horizon.tag)}</span>` : "";
         return `
           <div class="radar-feed-item" data-code="${item.code}" title="${esc(act.one_liner)}">
             <div class="rf-top">
               <span class="rf-name">${esc(item.name)} <span class="tag-mini ${actionTagClass(act)}">${esc(act.label)}</span></span>
               <span class="${pctClass(item.pct_chg)}" style="font-weight:700">${fmtPct(item.pct_chg)}</span>
             </div>
+            ${hTag ? `<div style="margin-top:2px">${hTag}</div>` : ""}
             <div class="rf-cond">${esc(act.trigger_condition || act.one_liner.slice(0, 44))}</div>
             <div class="rf-meta">
               <span>分 ${item.total_score}(${delta >= 0 ? "+" : ""}${delta}) · 体检 ${item.checklist_pass}/5</span>
@@ -1278,10 +1291,103 @@
     try { state.klineChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
   }
 
+  function setDetailViewMode(mode) {
+    state.detailMode = mode;
+    const isIdx = mode === "index";
+    $("d-star-btn")?.classList.toggle("hidden", isIdx);
+    $("d-advice-banner")?.classList.toggle("hidden", isIdx);
+    $("d-warnings-row")?.classList.toggle("hidden", isIdx);
+    $("detail-tabs-nav")?.classList.toggle("hidden", isIdx);
+    document.querySelectorAll(".detail-tab-pane").forEach((p) => {
+      if (isIdx) p.classList.add("hidden");
+      else p.classList.remove("hidden");
+    });
+    $("index-metrics-panel")?.classList.toggle("hidden", !isIdx);
+    $("btn-period-etf")?.classList.toggle("hidden", isIdx);
+    const mkLbl = $("chk-markers")?.closest("label");
+    if (mkLbl) mkLbl.classList.toggle("hidden", isIdx);
+  }
+
+  function syncPeriodButtons() {
+    $("kline-period-group")?.querySelectorAll(".seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.period === state.klinePeriod);
+    });
+  }
+
+  async function openIndexDetail(idxCode) {
+    hideAllChartTooltips();
+    $("detail-overlay").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    setDetailViewMode("index");
+    try {
+      let det = state.indexCache[idxCode];
+      if (!det) {
+        let resp = await fetch(`${state.activeDataBase}/indices/${idxCode}.json?t=${Date.now()}`);
+        if (!resp.ok && state.activeDataBase !== "./data") resp = await fetch(`./data/indices/${idxCode}.json?t=${Date.now()}`);
+        if (!resp.ok) throw new Error("指数详情数据读取失败");
+        det = await resp.json();
+        state.indexCache[idxCode] = det;
+      }
+      const liveIdx = (state.overview?.market_env?.indices || []).find((x) => x.code === idxCode);
+      if (liveIdx) {
+        det.summary = { ...det.summary, ...liveIdx };
+        if (det.daily_kline?.length && liveIdx.close > 0) {
+          const lb = det.daily_kline[det.daily_kline.length - 1];
+          if (!liveIdx.date || liveIdx.date === lb.d) {
+            lb.c = liveIdx.close;
+            lb.h = Math.max(lb.h, liveIdx.close);
+            lb.l = Math.min(lb.l, liveIdx.close);
+            lb.p = liveIdx.pct_chg ?? lb.p;
+          }
+        }
+      }
+      state.currentIndexDetail = det;
+      if (state.lastOpenedMode !== "index" || state.klinePeriod === "etf") {
+        state.klinePeriod = "min1";
+        state.lastOpenedMode = "index";
+      }
+      syncPeriodButtons();
+      syncKlineControlStates();
+      renderIndexDetail(det);
+    } catch (e) {
+      showToast("加载指数行情失败：" + e.message);
+    }
+  }
+
+  function renderIndexDetail(det) {
+    const s = det.summary || {};
+    const ind = det.indicators || {};
+    $("d-code").textContent = det.code || s.code || "";
+    $("d-name").textContent = det.name || s.name || "";
+    $("d-regime").textContent = s.trend_label || "宽基指数";
+    const pctEl = $("d-pct");
+    pctEl.textContent = `${fmtNum(s.close, 2)} (${fmtPct(s.pct_chg)})`;
+    pctEl.className = "pct-big " + pctClass(s.pct_chg);
+    if ($("idx-trend-sub")) {
+      $("idx-trend-sub").textContent = `5日 ${fmtPct(s.pct_5d, 1)} · 20日 ${fmtPct(s.pct_20d, 1)} · 量比 ${fmtNum(ind.vol_ratio, 2)}`;
+    }
+    const grid = $("index-metrics-grid");
+    if (grid) {
+      const items = [
+        ["MA5 / MA10", `${fmtNum(ind.ma5, 2)} / ${fmtNum(ind.ma10, 2)}`],
+        ["MA20 / MA60", `${fmtNum(ind.ma20, 2)} / ${fmtNum(ind.ma60, 2)}`],
+        ["EMA20 / EMA60", `${fmtNum(ind.ema20, 2)} / ${fmtNum(ind.ema60, 2)}`],
+        ["MACD (DIF/DEA)", `${fmtNum(ind.dif, 2)} / ${fmtNum(ind.dea, 2)}`],
+        ["KDJ (K/D/J)", `${fmtNum(ind.k, 1)} / ${fmtNum(ind.d, 1)} / ${fmtNum(ind.j, 1)}`],
+        ["RSI(14) / ADX", `${fmtNum(ind.rsi, 1)} / ${fmtNum(ind.adx, 1)}`],
+        ["参考支撑位", `<span class="text-down">${fmtNum(ind.support, 2)}</span>`],
+        ["参考阻力位", `<span class="text-up">${fmtNum(ind.resistance, 2)}</span>`],
+      ];
+      grid.innerHTML = items.map(([k, v]) => `<div class="idx-m-card"><span class="idx-m-k">${k}</span><span class="idx-m-v">${v}</span></div>`).join("");
+    }
+    renderKlineChart();
+  }
+
   async function openDetail(code) {
     hideAllChartTooltips();
     $("detail-overlay").classList.remove("hidden");
     document.body.style.overflow = "hidden";
+    setDetailViewMode("sector");
     try {
       let detail = state.sectorCache[code];
       if (!detail) {
@@ -1293,12 +1399,16 @@
         state.sectorCache[code] = detail;
       }
       state.currentDetail = detail;
+      if (state.lastOpenedMode === "index") {
+        state.klinePeriod = "daily";
+        state.lastOpenedMode = "sector";
+      }
       const hasEtfKline = Array.isArray(detail.primary_etf_kline) && detail.primary_etf_kline.length >= 20;
       $("btn-period-etf").disabled = !hasEtfKline;
       if (state.klinePeriod === "etf" && !hasEtfKline) {
         state.klinePeriod = "daily";
-        $("kline-period-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.period === "daily"));
       }
+      syncPeriodButtons();
       syncKlineControlStates();
       renderDetail(detail);
     } catch (e) {
@@ -1307,9 +1417,12 @@
   }
 
   function syncKlineControlStates() {
+    const isMin = state.klinePeriod === "min1" || state.klinePeriod === "min5";
+    $("kline-overlay-toggles")?.classList.toggle("hidden", isMin);
+    $("subchart-group")?.classList.toggle("hidden", isMin);
     const mk = $("chk-markers");
     if (!mk) return;
-    const isDaily = state.klinePeriod === "daily";
+    const isDaily = state.klinePeriod === "daily" && state.detailMode === "sector";
     mk.disabled = !isDaily;
     const lbl = mk.closest("label");
     if (lbl) {
@@ -1319,6 +1432,14 @@
   }
 
   function stepDetail(offset) {
+    if (state.detailMode === "index") {
+      const inds = (state.overview?.market_env?.indices || []).map((x) => x.code);
+      const cur = state.currentIndexDetail?.code;
+      const idx = inds.indexOf(cur);
+      if (idx === -1 || !inds.length) return;
+      openIndexDetail(inds[(idx + offset + inds.length) % inds.length]);
+      return;
+    }
     if (!state.currentDetail) return;
     const list = state.filteredCodes.length ? state.filteredCodes : (state.overview?.sectors || []).map((x) => x.code);
     const idx = list.indexOf(state.currentDetail.summary.code);
@@ -1345,7 +1466,7 @@
 
     const delta = s.score_delta_5d || 0;
     if ($("d-score-line")) {
-      $("d-score-line").textContent = `四维分 ${s.total_score}（5日Δ ${delta >= 0 ? "+" : ""}${delta} · 趋${s.dim_scores.trend}/动${s.dim_scores.momentum}/量${s.dim_scores.volume}/摆${s.dim_scores.osc}）`;
+      $("d-score-line").textContent = `v4四维分 ${s.total_score}（5日Δ ${delta >= 0 ? "+" : ""}${delta} · 趋${s.dim_scores.trend}/动${s.dim_scores.momentum}/拥低波${s.dim_scores.volume}/估值${s.dim_scores.osc}）`;
     }
 
     // 首屏 1：💡 综合决策建议参谋卡
@@ -1369,10 +1490,12 @@
         <div class="advice-main">
           <div class="advice-top">
             <span class="advice-rating-pill tone-${act.tone || "neutral"}">💡 ${esc(act.label)}</span>
+            ${act.horizon?.tag ? `<span class="horizon-pill">⏱ ${esc(act.horizon.tag)}</span>` : ""}
             ${(act.constraints || []).slice(0, 3).map((c) => `<span class="tag-mini tag-warn">${esc(c)}</span>`).join("")}
           </div>
           <p class="advice-text">${esc(act.one_liner)}</p>
           <div class="advice-trigger"><strong>关键触发/防守：</strong>${esc(act.trigger_condition)}</div>
+          ${act.horizon?.basis ? `<div class="advice-horizon-basis"><strong>适用期与依据：</strong>${esc(act.horizon.window || "")}（${esc(act.horizon.basis)}）</div>` : ""}
         </div>
         <div class="advice-pos-box">
           <div class="muted-label">结合你账户资金建议上限</div>
@@ -1544,25 +1667,255 @@
       <div class="muted-text" style="margin-top:6px">口径：近 ${detail.backtest.lookback_days} 交易日无未来函数统计；“赔”=均盈÷均亏。</div>`;
   }
 
+  // 生成标准 A 股 242 分钟交易时间轴 (09:30~11:30, 13:00~15:00)
+  function buildAsharesMinuteSlots() {
+    const slots = [];
+    const pushRange = (h1, m1, h2, m2) => {
+      for (let t = h1 * 60 + m1; t <= h2 * 60 + m2; t++) {
+        const hh = String(Math.floor(t / 60)).padStart(2, "0");
+        const mm = String(t % 60).padStart(2, "0");
+        slots.push(`${hh}:${mm}`);
+      }
+    };
+    pushRange(9, 30, 11, 30);
+    pushRange(13, 0, 15, 0);
+    return slots;
+  }
+  const ASHARE_MINUTE_SLOTS = buildAsharesMinuteSlots();
+
+  function getMinuteTargetMeta() {
+    if (state.detailMode === "index" && state.currentIndexDetail) {
+      const d = state.currentIndexDetail;
+      return { sym: d.symbol, label: `${d.name}(${d.code})`, digits: 2, isIndex: true, corrNote: "官方指数实时逐分钟分时" };
+    }
+    const d = state.currentDetail;
+    const pe = d?.etfs?.items?.[0];
+    if (pe?.symbol) {
+      const corrTxt = pe.corr_60d != null ? `60日相关性 r=${pe.corr_60d}` : (d.etfs?.has_pure_etf ? "行业代表ETF" : "宽基参考ETF");
+      return { sym: pe.symbol, label: `${pe.alias || pe.name}(${pe.code})`, digits: 3, isIndex: false, corrNote: `分时标的：${pe.alias || pe.name} · ${corrTxt}` };
+    }
+    return { sym: "sh000985", label: "中证全指(参考)", digits: 2, isIndex: true, corrNote: "无纯正ETF，参考中证全指分时" };
+  }
+
+  async function fetchQqMinuteData(sym, mode) {
+    const key = `${sym}_${mode}`;
+    const cached = state.minuteCache[key];
+    if (cached && Date.now() - cached.ts < 20000) return cached.data;
+    const endpoint = mode === "min5"
+      ? `https://web.ifzq.gtimg.cn/appstock/app/day/query?code=${sym}&_=${Date.now()}`
+      : `https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=${sym}&_=${Date.now()}`;
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => ctrl.abort(), 7000);
+    try {
+      const r = await fetch(endpoint, { signal: ctrl.signal, cache: "no-store" });
+      clearTimeout(tm);
+      if (!r.ok) throw new Error("分时接口响应异常");
+      const j = await r.json();
+      const node = j?.data?.[sym];
+      if (!node) throw new Error("暂无分时数据");
+      const qt = node.qt?.[sym] || [];
+      let preClose = Number(qt[4]) || 0;
+      let parsed;
+      if (mode === "min5") {
+        const daysArr = [...(node.data || [])].reverse();
+        const times = [], prices = [], avgs = [], vols = [], colors = [];
+        if (daysArr.length && Number(daysArr[0].prec) > 0) preClose = Number(daysArr[0].prec);
+        let prevPrice = preClose;
+        daysArr.forEach((dayObj) => {
+          const dtStr = String(dayObj.date || "");
+          const md = dtStr.length === 8 ? `${dtStr.slice(4, 6)}-${dtStr.slice(6, 8)}` : dtStr;
+          let prevCumVol = 0, runSum = 0, runCnt = 0;
+          (dayObj.data || []).forEach((line, idx) => {
+            const p = String(line).trim().split(/\s+/);
+            if (p.length < 3) return;
+            const hhmm = `${p[0].slice(0, 2)}:${p[0].slice(2, 4)}`;
+            const pr = Number(p[1]), cVol = Number(p[2]) || 0, cAmt = Number(p[3]) || 0;
+            const dVol = Math.max(0, cVol - prevCumVol);
+            prevCumVol = cVol;
+            runSum += pr; runCnt++;
+            let avgP = runSum / runCnt;
+            if (cAmt > 0 && cVol > 0) {
+              const rawAvg = cAmt / (cVol * 100);
+              if (rawAvg > pr * 0.85 && rawAvg < pr * 1.15) avgP = rawAvg;
+            }
+            if (idx % 2 === 0 || idx === (dayObj.data.length - 1)) {
+              times.push(`${md} ${hhmm}`);
+              prices.push(pr);
+              avgs.push(Number(avgP.toFixed(4)));
+              vols.push(dVol);
+              colors.push(pr >= prevPrice ? "rgba(232,69,69,0.65)" : "rgba(22,163,74,0.65)");
+            }
+            prevPrice = pr;
+          });
+        });
+        parsed = { mode: "min5", date: daysArr.length ? `${daysArr[0].date}~${daysArr[daysArr.length - 1].date}` : "", preClose, times, prices, avgs, vols, colors, lastPrice: prices[prices.length - 1], lastAvg: avgs[avgs.length - 1] };
+      } else {
+        const rawPts = node.data?.data || [];
+        const dtStr = String(node.data?.date || "");
+        const bySlot = new Map();
+        let prevCumVol = 0, runSum = 0, runCnt = 0, prevP = preClose;
+        rawPts.forEach((line) => {
+          const p = String(line).trim().split(/\s+/);
+          if (p.length < 3) return;
+          const hhmm = `${p[0].slice(0, 2)}:${p[0].slice(2, 4)}`;
+          const pr = Number(p[1]), cVol = Number(p[2]) || 0, cAmt = Number(p[3]) || 0;
+          const dVol = Math.max(0, cVol - prevCumVol);
+          prevCumVol = cVol;
+          runSum += pr; runCnt++;
+          let avgP = runSum / runCnt;
+          if (cAmt > 0 && cVol > 0) {
+            const rawAvg = cAmt / (cVol * 100);
+            if (rawAvg > pr * 0.85 && rawAvg < pr * 1.15) avgP = rawAvg;
+          }
+          bySlot.set(hhmm, { pr, avg: Number(avgP.toFixed(4)), vol: dVol, col: pr >= prevP ? "rgba(232,69,69,0.65)" : "rgba(22,163,74,0.65)" });
+          prevP = pr;
+        });
+        const prices = [], avgs = [], vols = [], colors = [];
+        let lastPrice = null, lastAvg = null, lastTime = "";
+        ASHARE_MINUTE_SLOTS.forEach((sl) => {
+          const hit = bySlot.get(sl);
+          if (hit) {
+            prices.push(hit.pr); avgs.push(hit.avg); vols.push(hit.vol); colors.push(hit.col);
+            lastPrice = hit.pr; lastAvg = hit.avg; lastTime = sl;
+          } else {
+            prices.push(null); avgs.push(null); vols.push(null); colors.push("transparent");
+          }
+        });
+        if (!preClose && lastPrice) preClose = lastPrice;
+        parsed = { mode: "min1", date: dtStr.length === 8 ? `${dtStr.slice(0, 4)}-${dtStr.slice(4, 6)}-${dtStr.slice(6, 8)}` : dtStr, lastTime, preClose, times: ASHARE_MINUTE_SLOTS, prices, avgs, vols, colors, lastPrice, lastAvg };
+      }
+      state.minuteCache[key] = { ts: Date.now(), data: parsed };
+      return parsed;
+    } finally {
+      clearTimeout(tm);
+    }
+  }
+
+  async function renderMinuteChart(mode) {
+    if (!$("detail-kline-chart")) return;
+    if (!state.klineChart) {
+      state.klineChart = echarts.init($("detail-kline-chart"));
+      window.addEventListener("resize", () => state.klineChart && state.klineChart.resize());
+    }
+    const meta = getMinuteTargetMeta();
+    const bar = $("chart-meta-bar");
+    if (bar) bar.innerHTML = `<span class="cm-item">正在加载 <strong>${esc(meta.label)}</strong> 实时${mode === "min5" ? "五日" : ""}分时数据...</span>`;
+    try {
+      const d = await fetchQqMinuteData(meta.sym, mode);
+      if (state.klinePeriod !== mode) return;
+      const validP = d.prices.filter((x) => x != null && Number.isFinite(x));
+      if (!validP.length) throw new Error("当前时段暂无分时点位");
+      const pre = d.preClose || validP[0];
+      let maxDiff = 0;
+      validP.forEach((v) => { maxDiff = Math.max(maxDiff, Math.abs(v - pre)); });
+      const pad = Math.max(pre * 0.005, maxDiff * 1.15);
+      const yMin = Number((pre - pad).toFixed(meta.digits));
+      const yMax = Number((pre + pad).toFixed(meta.digits));
+      const pctNow = pre > 0 && d.lastPrice != null ? ((d.lastPrice / pre - 1) * 100) : 0;
+      if (state.detailMode === "index" && d.lastPrice != null && $("d-pct")) {
+        $("d-pct").textContent = `${fmtNum(d.lastPrice, meta.digits)} (${fmtPct(pctNow)})`;
+        $("d-pct").className = "pct-big " + pctClass(pctNow);
+      }
+      if (bar) {
+        bar.innerHTML = `
+          <span class="cm-item"><strong>${esc(meta.label)}</strong></span>
+          <span class="cm-item ${pctClass(pctNow)}">现价 <strong>${fmtNum(d.lastPrice, meta.digits)}</strong> (${fmtPct(pctNow)})</span>
+          <span class="cm-item" style="color:#d97706">均价 <strong>${fmtNum(d.lastAvg, meta.digits)}</strong></span>
+          <span class="cm-item">昨收 ${fmtNum(pre, meta.digits)}</span>
+          <span class="cm-item muted-text">${esc(meta.corrNote)}${d.date ? ` · ${d.date}${d.lastTime ? " " + d.lastTime : ""}` : ""}</span>`;
+      }
+      const volData = d.vols.map((v, i) => (v == null ? null : { value: v, itemStyle: { color: d.colors[i] } }));
+      state.klineChart.setOption({
+        animation: false,
+        tooltip: {
+          trigger: "axis", confine: true, extraCssText: "z-index: 95; pointer-events: none;", axisPointer: { type: "cross" },
+          formatter: (ps) => {
+            const p0 = ps.find((x) => x.seriesName === "分时价");
+            if (!p0 || p0.value == null) return "";
+            const pAvg = ps.find((x) => x.seriesName === "均价");
+            const pVol = ps.find((x) => x.seriesName === "成交量");
+            const chg = pre > 0 ? ((p0.value / pre - 1) * 100) : 0;
+            return `<div style="font-weight:700;margin-bottom:3px">${esc(p0.axisValue)}</div>
+              <div>分时价：<b class="${pctClass(chg)}">${fmtNum(p0.value, meta.digits)} (${fmtPct(chg)})</b></div>
+              ${pAvg?.value != null ? `<div>分时均价：<b style="color:#d97706">${fmtNum(pAvg.value, meta.digits)}</b></div>` : ""}
+              ${pVol?.value != null ? `<div>分钟量：<b>${Math.round(pVol.value).toLocaleString()}</b></div>` : ""}`;
+          },
+        },
+        axisPointer: { link: [{ xAxisIndex: "all" }] },
+        grid: [{ left: 54, right: 48, top: 14, height: "62%" }, { left: 54, right: 48, top: "80%", height: "16%" }],
+        xAxis: [
+          { type: "category", data: d.times, boundaryGap: false, axisLine: { lineStyle: { color: "#d8e0ec" } }, axisLabel: { fontSize: 10.5, color: "#64748b", interval: mode === "min1" ? 59 : Math.max(20, Math.floor(d.times.length / 5)) } },
+          { type: "category", gridIndex: 1, data: d.times, boundaryGap: false, axisLabel: { show: false }, axisLine: { lineStyle: { color: "#d8e0ec" } } },
+        ],
+        yAxis: [
+          { min: yMin, max: yMax, splitNumber: 4, axisLabel: { fontSize: 10.5, formatter: (v) => v.toFixed(meta.digits) }, splitLine: { lineStyle: { color: "#f1f4f9" } } },
+          { min: yMin, max: yMax, splitNumber: 4, position: "right", splitLine: { show: false }, axisLabel: { fontSize: 10.5, color: (v) => (v > pre ? "#e84545" : v < pre ? "#16a34a" : "#64748b"), formatter: (v) => `${((v / pre - 1) * 100 >= 0 ? "+" : "")}${((v / pre - 1) * 100).toFixed(2)}%` } },
+          { gridIndex: 1, scale: true, splitNumber: 2, axisLabel: { show: false }, splitLine: { lineStyle: { color: "#f1f4f9" } } },
+        ],
+        series: [
+          {
+            name: "分时价", type: "line", data: d.prices, showSymbol: false, connectNulls: false,
+            lineStyle: { width: 1.7, color: "#2962ff" },
+            areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: "rgba(41,98,255,0.18)" }, { offset: 1, color: "rgba(41,98,255,0.01)" }]) },
+            markLine: { silent: true, symbol: "none", lineStyle: { color: "#94a3b8", type: "dashed", width: 1 }, label: { show: false }, data: [{ yAxis: pre }] },
+          },
+          { name: "均价", type: "line", data: d.avgs, showSymbol: false, connectNulls: false, lineStyle: { width: 1.2, color: "#f59e0b" } },
+          { name: "成交量", type: "bar", xAxisIndex: 1, yAxisIndex: 2, data: volData, barMaxWidth: 4 },
+        ],
+      }, true);
+      setTimeout(() => state.klineChart && state.klineChart.resize(), 40);
+    } catch (e) {
+      if (bar) bar.innerHTML = `<span class="cm-item text-warn">分时加载失败（${esc(e.message)}），可点击「日K」查看离线完整K线</span>`;
+    }
+  }
+
   function renderKlineChart() {
-    const detail = state.currentDetail;
-    if (!detail || !$("detail-kline-chart")) return;
-    let bars = detail.daily_kline, isEtfMode = false;
+    if (!$("detail-kline-chart")) return;
+    if (state.klinePeriod === "min1" || state.klinePeriod === "min5") {
+      renderMinuteChart(state.klinePeriod);
+      return;
+    }
+    const isIdx = state.detailMode === "index";
+    const detail = isIdx ? state.currentIndexDetail : state.currentDetail;
+    if (!detail) return;
+    let bars = detail.daily_kline, isEtfMode = false, digits = 2;
     if (state.klinePeriod === "weekly") bars = detail.weekly_kline;
-    else if (state.klinePeriod === "etf" && detail.primary_etf_kline?.length) { bars = detail.primary_etf_kline; isEtfMode = true; }
+    else if (!isIdx && state.klinePeriod === "etf" && detail.primary_etf_kline?.length) { bars = detail.primary_etf_kline; isEtfMode = true; digits = 3; }
     if (!bars || !bars.length) return;
     if (!state.klineChart) {
       state.klineChart = echarts.init($("detail-kline-chart"));
       window.addEventListener("resize", () => state.klineChart && state.klineChart.resize());
     }
 
+    const lastB = bars[bars.length - 1];
+    const bar = $("chart-meta-bar");
+    if (bar && lastB) {
+      bar.innerHTML = `
+        <span class="cm-item"><strong>${esc(lastB.d)}</strong></span>
+        <span class="cm-item" style="color:#2962ff">MA5 <b>${fmtNum(lastB.m5, digits)}</b></span>
+        <span class="cm-item" style="color:#f59e0b">MA10 <b>${fmtNum(lastB.m10, digits)}</b></span>
+        <span class="cm-item" style="color:#9333ea">MA20 <b>${fmtNum(lastB.m20, digits)}</b></span>
+        <span class="cm-item" style="color:#0d9488">MA60 <b>${fmtNum(lastB.m60, digits)}</b></span>
+        <span class="cm-item muted-text">MACD ${fmtNum(lastB.dif, 2)}/${fmtNum(lastB.dea, 2)} · KDJ ${fmtNum(lastB.k, 0)}/${fmtNum(lastB.dv, 0)}/${fmtNum(lastB.j, 0)}</span>`;
+    }
+
     const dates = bars.map((b) => b.d);
     const ohlc = bars.map((b) => [b.o, b.c, b.l, b.h]);
-    const showEma = $("chk-ema").checked, showBoll = $("chk-boll").checked, showLevels = $("chk-levels").checked, showMarkers = $("chk-markers").checked && state.klinePeriod === "daily";
+    const showMa = $("chk-ma")?.checked ?? true;
+    const showEma = $("chk-ema")?.checked ?? false;
+    const showBoll = $("chk-boll")?.checked ?? false;
+    const showLevels = $("chk-levels")?.checked ?? true;
+    const showMarkers = !isIdx && ($("chk-markers")?.checked ?? false) && state.klinePeriod === "daily";
     const series = [{ name: isEtfMode ? "主力ETF" : "指数", type: "candlestick", data: ohlc, itemStyle: { color: "#e84545", color0: "#16a34a", borderColor: "#e84545", borderColor0: "#16a34a" } }];
 
     if (showLevels) {
-      if (isEtfMode) {
+      if (isIdx) {
+        const ind = detail.indicators || {};
+        const ml = [];
+        if (ind.resistance) ml.push({ yAxis: ind.resistance, lineStyle: { color: "#e84545", type: "dashed", width: 1.2 }, label: { formatter: `阻力 ${ind.resistance}`, color: "#e84545" } });
+        if (ind.support) ml.push({ yAxis: ind.support, lineStyle: { color: "#16a34a", type: "dashed", width: 1.4 }, label: { formatter: `支撑 ${ind.support}`, color: "#16a34a" } });
+        if (ml.length) series[0].markLine = { symbol: ["none", "none"], label: { position: "insideStartTop", fontSize: 10.5, backgroundColor: "rgba(255,255,255,0.88)", padding: [1, 4], borderRadius: 3 }, data: ml };
+      } else if (isEtfMode) {
         const pe = detail.etfs?.items?.[0];
         if (pe?.atr_stop) series[0].markLine = { symbol: ["none", "none"], label: { position: "insideStartTop", fontSize: 10.5, backgroundColor: "rgba(255,255,255,0.88)", padding: [1, 4], borderRadius: 3 }, data: [{ yAxis: pe.atr_stop, lineStyle: { color: "#16a34a", type: "dashed", width: 1.4 }, label: { formatter: `ETF止损 ¥${pe.atr_stop}`, color: "#16a34a" } }] };
       } else {
@@ -1574,8 +1927,16 @@
       const dateSet = new Set(dates);
       series[0].markPoint = { symbol: "pin", symbolSize: 24, label: { fontSize: 8.5, color: "#fff" }, data: (detail.backtest?.markers || []).filter((m) => dateSet.has(m.date)).map((m) => ({ name: m.signal, coord: [m.date, m.price], value: m.signal.slice(0, 2), itemStyle: { color: m.signal.includes("底") || m.signal.includes("超跌") ? "#16a34a" : "#2962ff" } })) };
     }
+    if (showMa) {
+      series.push(
+        { name: "MA5", type: "line", data: bars.map((b) => b.m5), showSymbol: false, lineStyle: { width: 1.15, color: "#2962ff" } },
+        { name: "MA10", type: "line", data: bars.map((b) => b.m10), showSymbol: false, lineStyle: { width: 1.15, color: "#f59e0b" } },
+        { name: "MA20", type: "line", data: bars.map((b) => b.m20), showSymbol: false, lineStyle: { width: 1.25, color: "#9333ea" } },
+        { name: "MA60", type: "line", data: bars.map((b) => b.m60), showSymbol: false, lineStyle: { width: 1.25, color: "#0d9488" } }
+      );
+    }
     if (showEma) {
-      series.push({ name: "EMA20", type: "line", data: bars.map((b) => b.e20), showSymbol: false, lineStyle: { width: 1.4, color: "#2962ff" } }, { name: "EMA60", type: "line", data: bars.map((b) => b.e60), showSymbol: false, lineStyle: { width: 1.4, color: "#d97706" } });
+      series.push({ name: "EMA20", type: "line", data: bars.map((b) => b.e20), showSymbol: false, lineStyle: { width: 1.4, type: "dashed", color: "#1d4ed8" } }, { name: "EMA60", type: "line", data: bars.map((b) => b.e60), showSymbol: false, lineStyle: { width: 1.4, type: "dashed", color: "#d97706" } });
     }
     if (showBoll) {
       series.push({ name: "BOLL上", type: "line", data: bars.map((b) => b.bu), showSymbol: false, lineStyle: { width: 1, type: "dotted", color: "#94a3b8" } }, { name: "BOLL下", type: "line", data: bars.map((b) => b.bl), showSymbol: false, lineStyle: { width: 1, type: "dotted", color: "#94a3b8" } });
@@ -1584,8 +1945,9 @@
     const subType = state.subChartType;
     const yAxes = [{ scale: true, splitLine: { lineStyle: { color: "#f1f4f9" } } }, { gridIndex: 1, scale: true, splitNumber: 3, splitLine: { lineStyle: { color: "#f1f4f9" } } }];
     if (subType === "vol") {
-      yAxes.push({ gridIndex: 1, scale: true, show: false });
-      series.push({ name: isEtfMode ? "成交额(万)" : "成交额(亿)", type: "bar", xAxisIndex: 1, yAxisIndex: 1, data: bars.map((b) => ({ value: b.v, itemStyle: { color: b.c >= b.o ? "rgba(232,69,69,0.55)" : "rgba(22,163,74,0.55)" } })) }, { name: "OBV", type: "line", xAxisIndex: 1, yAxisIndex: 2, showSymbol: false, data: bars.map((b) => b.obv), lineStyle: { width: 1.3, color: "#151922" } });
+      series.push({ name: isEtfMode ? "成交额(万)" : isIdx ? "成交量" : "成交额(亿)", type: "bar", xAxisIndex: 1, yAxisIndex: 1, data: bars.map((b) => ({ value: b.v, itemStyle: { color: b.c >= b.o ? "rgba(232,69,69,0.62)" : "rgba(22,163,74,0.62)" } })) });
+    } else if (subType === "obv") {
+      series.push({ name: "OBV能量潮", type: "line", xAxisIndex: 1, yAxisIndex: 1, showSymbol: false, data: bars.map((b) => b.obv), lineStyle: { width: 1.5, color: "#151922" } });
     } else if (subType === "macd") {
       series.push({ name: "MACD柱", type: "bar", xAxisIndex: 1, yAxisIndex: 1, data: bars.map((b) => ({ value: b.hist, itemStyle: { color: (b.hist || 0) >= 0 ? "#e84545" : "#16a34a" } })) }, { name: "DIF", type: "line", xAxisIndex: 1, yAxisIndex: 1, showSymbol: false, data: bars.map((b) => b.dif), lineStyle: { width: 1.2, color: "#2962ff" } }, { name: "DEA", type: "line", xAxisIndex: 1, yAxisIndex: 1, showSymbol: false, data: bars.map((b) => b.dea), lineStyle: { width: 1.2, color: "#d97706" } });
     } else if (subType === "rsi") {
@@ -1879,7 +2241,7 @@
       state.subChartType = btn.dataset.sub;
       renderKlineChart();
     });
-    ["chk-ema", "chk-boll", "chk-levels", "chk-markers"].forEach((id) => on(id, "change", renderKlineChart));
+    ["chk-ma", "chk-ema", "chk-boll", "chk-levels", "chk-markers"].forEach((id) => on(id, "change", renderKlineChart));
     on("bt-regime-group", "click", (e) => {
       const btn = e.target.closest(".seg-btn");
       if (!btn) return;

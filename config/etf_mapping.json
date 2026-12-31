@@ -115,8 +115,10 @@
   },
   "801230": {
     "has_pure_etf": false,
-    "note": "综合行业成分分散，市场无对应纯正行业ETF",
-    "etfs": []
+    "note": "综合行业成分分散，市场无对应纯正行业ETF，仅以中证1000ETF作为分时参考",
+    "etfs": [
+      {"code": "512100", "market": "sh", "name": "中证1000ETF(参考)", "role": "参考"}
+    ]
   },
   "801710": {
     "has_pure_etf": true,

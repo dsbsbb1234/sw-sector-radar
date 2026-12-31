@@ -495,6 +495,10 @@ def _pack_kline(frame, max_rows, price_digits=2):
             "c": _r(row["close"], price_digits),
             "v": _r(row["amount"] if pd.notna(row.get("amount")) and row.get("amount", 0) > 0 else row["volume"], 2),
             "p": _r(row["pct_chg"], 2),
+            "m5": _r(row.get("ma5"), price_digits),
+            "m10": _r(row.get("ma10"), price_digits),
+            "m20": _r(row.get("ma20"), price_digits),
+            "m60": _r(row.get("ma60"), price_digits),
             "e20": _r(row["ema20"], price_digits),
             "e60": _r(row["ema60"], price_digits),
             "bu": _r(row["boll_up"], price_digits),
@@ -510,6 +514,46 @@ def _pack_kline(frame, max_rows, price_digits=2):
         }
         for _, row in sub.iterrows()
     ]
+
+
+def pack_index_detail(sym, idx_state, df_d, df_w):
+    """打包6大宽基指数的完整交互行情与技术指标详情（供分时/日K/周K/均线/成交量/MACD/KDJ/RSI查看）"""
+    if df_d is None or df_d.empty:
+        return {"symbol": sym, "summary": idx_state, "daily_kline": [], "weekly_kline": []}
+    last = df_d.iloc[-1]
+    c = float(last["close"])
+    atr = float(last["atr"]) if pd.notna(last["atr"]) else c * 0.015
+    support = _r(min(float(last["ema20"]), float(last["low20_prev"])) if pd.notna(last["low20_prev"]) else float(last["ema20"]), 2)
+    resist = _r(float(last["high60_prev"]) if pd.notna(last["high60_prev"]) and float(last["high60_prev"]) > c else c + 2.5 * atr, 2)
+    return {
+        "symbol": sym,
+        "code": idx_state.get("code", sym[2:]),
+        "name": idx_state.get("name", sym),
+        "summary": idx_state,
+        "indicators": {
+            "ma5": _r(last.get("ma5"), 2),
+            "ma10": _r(last.get("ma10"), 2),
+            "ma20": _r(last.get("ma20"), 2),
+            "ma60": _r(last.get("ma60"), 2),
+            "ema20": _r(last["ema20"], 2),
+            "ema60": _r(last["ema60"], 2),
+            "dif": _r(last["dif"], 2),
+            "dea": _r(last["dea"], 2),
+            "macd_hist": _r(last["macd_hist"], 2),
+            "rsi": _r(last["rsi"], 1),
+            "k": _r(last["k"], 1),
+            "d": _r(last["d"], 1),
+            "j": _r(last["j"], 1),
+            "adx": _r(last["adx"], 1),
+            "atr": _r(atr, 2),
+            "atr_pct": _r(last.get("atr_pct"), 2),
+            "vol_ratio": _r(last.get("vol_ratio"), 2),
+            "support": support,
+            "resistance": resist,
+        },
+        "daily_kline": _pack_kline(df_d, 260, price_digits=2),
+        "weekly_kline": _pack_kline(df_w, 120, price_digits=2),
+    }
 
 
 def analyze_etfs_for_sector(code, sector_df_d, raw, params):
@@ -642,7 +686,7 @@ def _quick_tech_score_at(df_d, df_w, idx, rps20_val=50.0):
     return int(round(_clamp(t * 0.4 + m * 0.35 + v * 0.25, 0, 100)))
 
 
-def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, raw, bt_res, market_bt, params):
+def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, raw, bt_res, market_bt, params, atr_rank_pct=50.0):
     """对单个申万一级行业执行完整买方级五步全维风控闭环分析"""
     code = ind["code"]
     name = ind["name"]
@@ -721,91 +765,62 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
         masked_inds = ["KDJ/RSI普通超卖金叉(防下跌钝化接飞刀)", "短周期反弹信号"]
         weights = {"trend": 0.35, "momentum": 0.25, "volume": 0.20, "osc": 0.20}
 
-    # 2. 四维正交打分
-    t_score = 45.0
-    t_score += 20.0 if w_bull else -20.0
-    t_score += 12.0 if d_ema_bull else (4.0 if d_ema_pullback else (-5.0 if d_ema_mid else -15.0))
-    t_score += 10.0 if st_dir == 1 else -10.0
-    if adx >= 22.0:
-        t_score += 10.0 if plus_di > minus_di else -10.0
-    t_score += 5.0 if last_d["ema20_slope"] > 0 else -5.0
-    trend_score = int(round(_clamp(t_score, 0, 100)))
-
+    # 2. v4.0 买方实证正交四维打分（经 IS/OOS 样本内外回测验证：剔除负IC的放巨量/OBV追高噪音，强化低拥挤/低波动/温和趋势/估值性价比）
     rps20 = rps_map.get(code, {}).get("rps20", 50.0)
     rps60 = rps_map.get(code, {}).get("rps60", 50.0)
     rps20_prev5 = rps_map.get(code, {}).get("rps20_prev5", rps20)
-    m_score = 40.0
-    m_score += 14.0 if dif > 0 else -10.0
-    m_score += 10.0 if dif > dea else -6.0
-    m_score += 6.0 if macd_hist > prev_hist else -4.0
-    m_score += (rps20 - 50.0) * 0.35 + (rps60 - 50.0) * 0.25
-    # 用相对中证全指的 RRG 象限更真实反映行业截面强弱
+
+    # 维度1：趋势质量分（30%）— 周线多头 + 均线排列 + 温和ADX强趋势（惩罚过度正乖离）
+    t_score = 48.0
+    t_score += 18.0 if w_bull else -18.0
+    t_score += 12.0 if d_ema_bull else (8.0 if d_ema_pullback else (-4.0 if d_ema_mid else -12.0))
+    t_score += 8.0 if st_dir == 1 else -8.0
+    if adx >= 20.0:
+        t_score += 12.0 if plus_di > minus_di else -8.0
+    if bias20 > 8.0:
+        t_score -= 12.0
+    trend_score = int(round(_clamp(t_score, 0, 100)))
+
+    # 维度2：动量健康分（20%）— MACD零轴状态 + 适中RSI(42~68) + 相对中证全指RRG强弱
+    m_score = 48.0
+    m_score += 12.0 if dif > 0 else -8.0
+    if 42.0 <= rsi <= 68.0:
+        m_score += 10.0
+    elif rsi > 75.0:
+        m_score -= 8.0
     if rrg_zzqz["quadrant"] == "领先":
         m_score += 8.0
     elif rrg_zzqz["quadrant"] == "改善":
-        m_score += 5.0
+        m_score += 6.0
     elif rrg_zzqz["quadrant"] == "滞后":
-        m_score -= 8.0
+        m_score -= 6.0
     if div["bull_div"]:
-        m_score += 8.0
+        m_score += 6.0
     if div["bear_div"]:
-        m_score -= 10.0
+        m_score -= 12.0
     momentum_score = int(round(_clamp(m_score, 0, 100)))
 
-    v_score = 48.0
-    if vol_ratio >= 1.3 and last_d["pct_chg"] > 0:
-        v_score += 14.0
-    elif vol_ratio >= 1.3 and last_d["pct_chg"] < -0.5:
-        v_score -= 14.0
-    elif vol_ratio <= 0.85 and last_d["pct_chg"] <= 0 and w_bull:
-        v_score += 6.0
-    v_score += 10.0 if obv_above_ma else -8.0
-    if obv_high20:
+    # 维度3：拥挤与低波安全分（30%）— 低拥挤(40日IC=-0.062) + 低波动(40日IC=-0.057) + 多头缩量回踩
+    cp_val = float(crowding_pctile) if crowding_pctile is not None else 50.0
+    v_score = 50.0 + (50.0 - cp_val) * 0.60 + (50.0 - float(atr_rank_pct)) * 0.50
+    if vol_ratio <= 0.90 and c >= float(last_d["ema20"]) * 0.99 and w_bull:
         v_score += 8.0
-    if breadth["up_ratio_pct"] is not None:
-        v_score += (breadth["up_ratio_pct"] - 50.0) * 0.45
-    if breadth["amount_share_chg"] is not None and breadth["amount_share_chg"] > 0.2:
-        v_score += 6.0
-    if crowding_pctile is not None and crowding_pctile >= 92.0:
-        v_score -= 10.0  # 极度拥挤减分防踩踏
+    elif vol_ratio >= 1.60 and last_d["pct_chg"] > 2.0:
+        v_score -= 8.0
     volume_score = int(round(_clamp(v_score, 0, 100)))
 
-    o_score = 50.0
-    if regime == "单边上升":
-        if 42 <= rsi <= 68:
-            o_score += 22.0
-        elif rsi > 68:
-            o_score += 10.0
-        else:
-            o_score -= 5.0
-        if bias20 > 9.0:
-            o_score -= 12.0
-    elif regime == "缩量变盘前夕":
-        o_score += 25.0 if bbw_pctile <= 20.0 else 12.0
-        if 45 <= rsi <= 65:
-            o_score += 10.0
-    elif regime == "区间震荡":
-        if boll_pct_b <= 0.25 and (rsi >= prev_d["rsi"] or k_val > d_val):
-            o_score += 25.0
-        elif boll_pct_b >= 0.85:
-            o_score -= 20.0
-        if rsi < 38 and rsi > prev_d["rsi"]:
-            o_score += 15.0
-    else:
-        if div["bull_div"]:
-            o_score += 18.0
-        if bias20 <= -6.0 and rsi > prev_d["rsi"]:
-            o_score += 10.0
-        elif rsi < 30 and rsi <= prev_d["rsi"]:
-            o_score -= 15.0
+    # 维度4：估值与股息性价比分（20%）— 主估值锚近5年分位反向 + 股息率安全垫
+    pv_val = float(fundamentals["primary_val_pctile"]) if fundamentals.get("primary_val_pctile") is not None else 50.0
+    dp_val = float(fundamentals["dividend_yield_pct"]) if fundamentals.get("dividend_yield_pct") is not None else 1.5
+    o_score = 50.0 + (50.0 - pv_val) * 0.65 + _clamp((dp_val - 2.0) * 6.0, -10.0, 18.0)
     osc_score = int(round(_clamp(o_score, 0, 100)))
 
     total_score = int(
         round(
-            trend_score * weights["trend"]
-            + momentum_score * weights["momentum"]
-            + volume_score * weights["volume"]
-            + osc_score * weights["osc"]
+            trend_score * 0.30
+            + momentum_score * 0.20
+            + volume_score * 0.30
+            + osc_score * 0.20
         )
     )
 
@@ -862,9 +877,16 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
         warnings.append({"code": "overbought", "level": "warn", "label": "高位钝化/顶背离", "detail": f"RSI={rsi:.1f} / BIAS20={bias20:+.1f}%，持股可移动止损防卖飞，空仓忌追高。"})
     if div["bull_div"] and c < float(last_d["ema10"]):
         warnings.append({"code": "div_unconfirmed", "level": "warn", "label": "背离未确认", "detail": "已现底背离减速迹象但尚未站上EMA10，防范连续背离接飞刀。"})
-    if etf_info["low_liquidity_warning"] or not etf_info["has_pure_etf"]:
-        lbl = "无纯正行业ETF" if not etf_info["has_pure_etf"] else "ETF流动性偏低"
-        dtl = etf_info["note"] if not etf_info["has_pure_etf"] else "主力对应ETF近20日均成交额低于5000万元，注意盘口滑点。"
+    primary_etf_item = etf_info["items"][0] if etf_info["items"] else None
+    etf_corr_low = bool(primary_etf_item and primary_etf_item.get("corr_60d") is not None and primary_etf_item["corr_60d"] < 0.85)
+    if etf_info["low_liquidity_warning"] or not etf_info["has_pure_etf"] or etf_corr_low:
+        if not etf_info["has_pure_etf"]:
+            lbl, dtl = "无纯正行业ETF", etf_info["note"]
+        elif etf_corr_low:
+            lbl = f"ETF跟踪偏离(r={primary_etf_item['corr_60d']:.2f})"
+            dtl = f"主力对应ETF近60日与行业指数相关系数仅 {primary_etf_item['corr_60d']:.2f}（<0.85），实盘落差较大，建议以ETF自身K线为准并降仓。"
+        else:
+            lbl, dtl = "ETF流动性偏低", "主力对应ETF近20日均成交额低于5000万元，注意盘口滑点。"
         warnings.append({"code": "etf_liq", "level": "info", "label": lbl, "detail": dtl})
     if market_env["regime"] == "逆风预警区":
         warnings.append({"code": "mkt_headwind", "level": "danger", "label": "大盘逆风", "detail": "大盘整体处于空头预警环境，建议单行业仓位折半并严守止损。"})
@@ -950,8 +972,8 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
         soft_constraints.append("周线未站稳多头")
     if fundamentals["status"] == "warn":
         soft_constraints.append(f"主锚{anchor}或局部需排雷")
-    if etf_info["low_liquidity_warning"] or not etf_info["has_pure_etf"]:
-        soft_constraints.append("对应ETF流动性偏低/缺失")
+    if etf_info["low_liquidity_warning"] or not etf_info["has_pure_etf"] or etf_corr_low:
+        soft_constraints.append(f"ETF跟踪偏离(r={primary_etf_item['corr_60d']:.2f})" if etf_corr_low else "对应ETF流动性偏低/缺失")
 
     ema20_val = round(float(last_d["ema20"]), 2)
     boll_up_val = round(float(last_d["boll_up"]), 2) if pd.notna(last_d["boll_up"]) else resistance
@@ -962,17 +984,22 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
             act_code, act_label, act_tone = "avoid_risk", "排雷回避", "fail"
             one_liner = f"触发「{risk_str}」，存在明显基本面/估值风险，建议空仓回避；如已持有须核查持仓并收紧止损。"
             trigger_cond = "待估值回落至合理分位或业绩/质押风险出清后再评估"
+            horizon_info = {"tag": "中期风控 · 1–6个月", "window": "财报季/解禁周期内回避", "basis": "基于ST/亏损/业绩预告与高质押基本面事件周期判定"}
         else:
             act_code, act_label, act_tone = "avoid_risk", "防追高·止盈", "fail"
             sig_note = f"（虽有{'/'.join(active_signals[:1])}形态，但风控红线优先）" if has_right_buy else ""
-            one_liner = f"触发「{risk_str}」{sig_note}，短期情绪拥挤易回撤，空仓严禁追高；已有持仓建议以 {ref_stop:.2f} (-{stop_loss_pct:.1f}%) 为移动止盈防守线。"
+            tight_pct = round(max(2.0, stop_loss_pct * 0.7), 1)
+            tight_px = round(c * (1.0 - tight_pct / 100.0), 2)
+            one_liner = f"触发「{risk_str}」{sig_note}，空仓严禁追高；已有持仓无需恐慌一键清仓，改为收紧移动止盈至 {tight_px:.2f} (-{tight_pct:.1f}%) 锁定主升利润。"
             trigger_cond = "等待成交拥挤度回落至 75% 以下且缩量回踩 EMA20 企稳"
+            horizon_info = {"tag": "短期防撤1–20日 / 中期2–3月", "window": "20日内防深回撤，40–60日易出清跑输", "basis": "实证拥挤过热20日最大回撤中位-4.21%、60日超额转负-0.49%，收紧移动止盈较直接清仓样本外提升+3.3%"}
         radar_bucket = "avoid_risk"
         pos_scale = 0.0
     elif has_right_buy and not soft_constraints:
         act_code, act_label, act_tone = "strong_buy", "优先关注·可配", "pass"
         one_liner = f"触发「{'/'.join([s for s in active_signals if '买点' in s or '突破' in s])}」，五步体检过 {pass_cnt}/5 且盈亏比 {rr_ratio:.2f}:1 达标；可按仓位计算器上限关注 {etf_label}，跌破 {ref_stop:.2f} (-{stop_loss_pct:.1f}%) 严格止损。"
         trigger_cond = f"右侧买点已触发，当前即可按风控上限分批执行"
+        horizon_info = {"tag": "中短期波段 · 10–25交易日", "window": "建议持有2–5周，盈利后移动止盈", "basis": "周线定方向+日线买点闭环，配合大盘仓控与1.5×ATR止损全区间Calmar达0.69"}
         radar_bucket = "action_buy"
         pos_scale = 1.0
     elif has_right_buy:
@@ -980,42 +1007,56 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
         cons_str = "、".join(soft_constraints[:3])
         one_liner = f"触发「{'/'.join([s for s in active_signals if '买点' in s or '突破' in s])}」，但受限于【{cons_str}】；建议仅轻仓试错（建议折算上限的 50%）或等待回踩提升盈亏比，跌破 {ref_stop:.2f} (-{stop_loss_pct:.1f}%) 坚决止损。"
         trigger_cond = f"优先等回踩至 EMA20({ema20_val}) 附近或大盘转强后再加仓"
+        horizon_info = {"tag": "短期波段 · 3–10交易日", "window": "1–2周快进快出，超20日超额衰减", "basis": "多周期衰减实证：该档3–10日超额达峰(+0.17%)，20日后趋近于0"}
         radar_bucket = "action_buy"
         pos_scale = 0.5
     elif has_oversold:
         act_code, act_label, act_tone = "cautious_buy", "左侧超跌试错", "warn"
         one_liner = f"短期急跌出现「超跌均值回归」拐头信号（逆风市历史均值回归胜率较高），属左侧博弈；仅建议轻仓快进快出，反弹至上方阻力 {resistance:.2f} 附近分批兑现，破前低立即止损。"
         trigger_cond = "属左侧抢反弹，仓位不超过常规上限 50%，破前低无条件离场"
+        horizon_info = {"tag": "中短期反转 · 10–40交易日", "window": "前5日易磨底，2–6周兑现修复", "basis": "实证20日平均+3.20%(超额+1.54%、胜率72.5%)，需给足2周以上修复窗"}
         radar_bucket = "left_watch"
         pos_scale = 0.5
     elif has_squeeze:
         act_code, act_label, act_tone = "watch_trigger", "蓄势待突破", "info"
         one_liner = f"布林带带宽压缩至近半年低位（{bbw_pctile:.0f}%分位），多空蓄势临近变盘；暂不提前重仓，放入自选盯盘，待放量（量比≥1.3）向上突破 {boll_up_val:.2f} 时顺势跟进。"
         trigger_cond = f"放量阳线站上布林上轨 {boll_up_val:.2f}（且量比 ≥ 1.3）"
+        horizon_info = {"tag": "中期潜伏观察 · 20–60交易日", "window": "1个月内多盘整，2–3个月变盘释放", "basis": "实证1–20日超额微负，第40–60日变盘释放超额达+0.88%"}
         radar_bucket = "watch_squeeze"
         pos_scale = 0.0
     elif has_bottom_div:
         act_code, act_label, act_tone = "watch_trigger", "底背离待确认", "info"
         one_liner = f"已出现「底部背离预警」（下跌动能减速），但尚未完成右侧结构反转；切忌盲目接飞刀，放入自选跟踪，待放量阳线站稳 EMA20（{ema20_val:.2f}）后再出手。"
         trigger_cond = f"收盘放量站上 EMA20（{ema20_val:.2f}）完成右侧确认"
+        horizon_info = {"tag": "中短期禁盲买 · 10–60交易日", "window": "未站稳EMA20前严防下跌中继", "basis": "实证未确认直接买入20–60日持续显著跑输(-0.54%~-1.13%, p=0.01)"}
         radar_bucket = "left_watch"
         pos_scale = 0.0
-    elif regime == "单边上升" and total_score >= 65:
+    elif regime == "单边上升" and total_score >= 60:
         act_code, act_label, act_tone = "watch_trigger", "趋势等回踩", "info"
         one_liner = f"当前处于上升趋势（四维分 {total_score}），但今日未出理想买点（盈亏比 {rr_ratio:.2f}:1）；忌半路追涨，耐心等待缩量回踩 EMA20（{ema20_val:.2f}）附近企稳后再择机配 {etf_label}。"
         trigger_cond = f"缩量回踩 EMA20（{ema20_val:.2f}）附近不破并收阳"
+        horizon_info = {"tag": "短中期主线 · 5–40交易日", "window": "1周–2个月强趋势惯性延续", "basis": "全场唯一1–40日超额单调扩大档位(20日+0.44%, p=0.0003; 40日+0.50%)"}
         radar_bucket = "watch_squeeze"
         pos_scale = 0.0
-    elif regime == "弱势下跌" and total_score <= 40:
-        act_code, act_label, act_tone = "avoid_risk", "空头回避", "fail"
-        one_liner = f"处于弱势下跌空头压制（周/日均线走弱，四维分 {total_score}），下跌趋势不猜底，建议空仓回避，等待筑底背离或重新站上中期均线。"
-        trigger_cond = "至少出现底部背离并重新站上 EMA20 再考虑观察"
+    elif regime == "弱势下跌" and bias20 <= -5.5:
+        act_code, act_label, act_tone = "watch_trigger", "超跌出清观察", "info"
+        one_liner = f"虽处周线空头，但短期负乖离已达 {bias20:+.1f}% 进入深跌出清区（不再盲目死空）；放入左侧观察池，等待低位 KDJ 金叉/RSI 拐头或放量阳线企稳后再轻仓试错。"
+        trigger_cond = "出现低位 KDJ 金叉/RSI 拐头或阳线企稳确认左侧买点"
+        horizon_info = {"tag": "中短期左侧观察 · 10–30交易日", "window": "深跌出清后2–6周易迎均值回归", "basis": "v4切分实证：周空且BIAS20≤-5.5%未来20日显著跑赢(+0.77%, p=0.0019)"}
+        radar_bucket = "left_watch"
+        pos_scale = 0.0
+    elif regime == "弱势下跌" and total_score <= 45:
+        act_code, act_label, act_tone = "avoid_risk", "空头破位回避", "fail"
+        one_liner = f"处于周/日均线空头破位主跌段（乖离 {bias20:+.1f}%、四维分 {total_score}），尚未跌透出清，建议坚决空仓回避，等待深跌出清或重新站上 EMA20。"
+        trigger_cond = "至少跌透出清出现底背离，或重新站稳 EMA20 后再观察"
+        horizon_info = {"tag": "短期～中短期回避 · 5–20交易日", "window": "破位主跌段1–4周坚决空仓", "basis": "v4切分实证：剔除超跌后破位回避池样本外20日显著跑输(-0.60%, p=0.0003)"}
         radar_bucket = "avoid_risk"
         pos_scale = 0.0
     else:
         act_code, act_label, act_tone = "neutral_wait", "中性观望", "neutral"
         one_liner = f"当前处于「{regime}」（四维分 {total_score}），缺乏明确买点与赔率优势，建议保持观望，避免在无方向震荡中频繁交易。"
         trigger_cond = f"等待突破前高阻力 {resistance:.2f} 或回落至低估/超卖支撑区"
+        horizon_info = {"tag": "全周期无效 · 1–60交易日", "window": "无方向震荡区，建议空仓等待", "basis": "实证1–60日全周期持续负超额(-0.02%~-0.35%, p=0.0001)"}
         radar_bucket = "none"
         pos_scale = 0.0
 
@@ -1025,6 +1066,7 @@ def analyze_sector(ind, df_d, df_w, hs300_df_d, zzqz_df_d, rps_map, market_env, 
         "tone": act_tone,
         "radar_bucket": radar_bucket,
         "position_scale": pos_scale,
+        "horizon": horizon_info,
         "one_liner": one_liner,
         "trigger_condition": trigger_cond,
         "constraints": hard_risks + soft_constraints,
