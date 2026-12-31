@@ -26,6 +26,20 @@ DATA_DIR = os.path.join(BASE_DIR, "data")
 CACHE_DIR = os.path.join(DATA_DIR, "cache")
 
 SSL_CTX = ssl._create_unverified_context()
+
+# 10 只中央汇金/国家队核心重仓宽基 ETF（三梯队：大盘权重 / 中小盘扩散 / 双创弹性）
+BROAD_ETF_SPECS = [
+    {"symbol": "sh510300", "code": "510300", "name": "沪深300ETF华泰", "tier": "big", "tier_name": "300/50蓝筹"},
+    {"symbol": "sh510310", "code": "510310", "name": "沪深300ETF易方达", "tier": "big", "tier_name": "300/50蓝筹"},
+    {"symbol": "sh510330", "code": "510330", "name": "沪深300ETF华夏", "tier": "big", "tier_name": "300/50蓝筹"},
+    {"symbol": "sz159919", "code": "159919", "name": "沪深300ETF嘉实", "tier": "big", "tier_name": "300/50蓝筹"},
+    {"symbol": "sh510050", "code": "510050", "name": "上证50ETF", "tier": "big", "tier_name": "300/50蓝筹"},
+    {"symbol": "sh510500", "code": "510500", "name": "中证500ETF南方", "tier": "mid", "tier_name": "500/1000中小"},
+    {"symbol": "sh512100", "code": "512100", "name": "中证1000ETF南方", "tier": "mid", "tier_name": "500/1000中小"},
+    {"symbol": "sz159845", "code": "159845", "name": "中证1000ETF华夏", "tier": "mid", "tier_name": "500/1000中小"},
+    {"symbol": "sz159915", "code": "159915", "name": "创业板ETF易方达", "tier": "gem", "tier_name": "双创弹性"},
+    {"symbol": "sh588000", "code": "588000", "name": "科创50ETF华夏", "tier": "gem", "tier_name": "双创弹性"},
+]
 DEFAULT_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept-Language": "zh-CN,zh;q=0.9",
@@ -515,13 +529,13 @@ def fetch_em_high_pledge(threshold=30.0):
 
 
 def fetch_em_macro_liquidity():
-    """拉取宏观流动性参考：两融余额(近30日) + 10年期中债国债收益率(近30日)"""
+    """拉取宏观流动性参考：两融余额与融资买入活跃度(近60日，T-1披露) + 10年期中债国债收益率(近30日)"""
     cache_path = os.path.join(CACHE_DIR, "em_macro.json")
     out = {"rzrq": [], "bond10y": [], "status": {}}
     try:
         r1 = http_get_json(
             "https://datacenter-web.eastmoney.com/api/data/v1/get"
-            "?reportName=RPTA_RZRQ_LSHJ&columns=DIM_DATE,RZYE,RQYE,RZRQYE&pageSize=30&sortColumns=DIM_DATE&sortTypes=-1",
+            "?reportName=RPTA_RZRQ_LSHJ&columns=DIM_DATE,RZYE,RQYE,RZRQYE,RZMRE,RZJME&pageSize=60&sortColumns=DIM_DATE&sortTypes=-1",
             timeout=12,
         )
         rows = (r1.get("result") or {}).get("data") or []
@@ -530,6 +544,8 @@ def fetch_em_macro_liquidity():
                 "date": str(x.get("DIM_DATE", ""))[:10],
                 "rzye_yi": round(safe_float(x.get("RZYE"), 0.0) / 1e8, 2),
                 "rzrqye_yi": round(safe_float(x.get("RZRQYE"), 0.0) / 1e8, 2),
+                "rzmre_yi": round(safe_float(x.get("RZMRE"), 0.0) / 1e8, 2),
+                "rzjme_yi": round(safe_float(x.get("RZJME"), 0.0) / 1e8, 2),
             }
             for x in reversed(rows)
             if x.get("DIM_DATE")
@@ -656,6 +672,8 @@ def fetch_all_raw(force_constituents=False):
         for e in cfg.get("etfs", []):
             sym = f"{e['market']}{e['code']}"
             unique_etfs[sym] = e
+    for b in BROAD_ETF_SPECS:
+        unique_etfs[b["symbol"]] = b
     etf_klines = {}
     etf_ok = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
@@ -696,6 +714,7 @@ def fetch_all_raw(force_constituents=False):
         "constituents": const_map,
         "benchmarks": benchmarks,
         "etf_klines": etf_klines,
+        "broad_etf_specs": BROAD_ETF_SPECS,
         "quotes": quotes,
         "forecast": forecast_pkg,
         "pledge": pledge_pkg,

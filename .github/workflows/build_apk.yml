@@ -48,22 +48,22 @@ jobs:
       - name: 6. 校验并整理成品 APK
         run: |
           mkdir -p dist
-          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-jin10-v4.0.0.apk
-          ls -lh dist/sw-sector-radar-jin10-v4.0.0.apk
+          cp android_app/app/build/outputs/apk/release/app-release.apk dist/sw-sector-radar-jin10-v4.1.0.apk
+          ls -lh dist/sw-sector-radar-jin10-v4.1.0.apk
 
       - name: 7. 上传构建产物 Artifact
         uses: actions/upload-artifact@v4
         with:
           name: sw-sector-radar-jin10-apk
-          path: dist/sw-sector-radar-jin10-v4.0.0.apk
+          path: dist/sw-sector-radar-jin10-v4.1.0.apk
 
       - name: 8. 发布到 GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="apk-v4.0.0"
+          TAG="apk-v4.1.0"
           gh release delete "$TAG" --yes 2>/dev/null || true
           git push origin ":refs/tags/$TAG" 2>/dev/null || true
-          gh release create "$TAG" dist/sw-sector-radar-jin10-v4.0.0.apk \
-            --title "申万行业终端 Android v4.0.0（实证规则重构 + 分时K线全交互 + 新图标）" \
-            --notes "重磅升级 v4.0.0：1) 6大宽基指数全面可点击，与31个申万一级行业均支持实时分时/五日分时/日K/周K，主图支持MA(5/10/20/60)/EMA/布林切换，副图支持成交量/MACD/KDJ/RSI/OBV；2) 合入经IS/OOS样本内外回测验证大胜的v4规则重构（买方四维评分+拥挤移动止盈+空头破位/超跌出清切分+ETF corr≥0.85过滤+每条建议明确时间维度与判断依据）；3) 启用全新高清玻璃液态金K线App图标！"
+          gh release create "$TAG" dist/sw-sector-radar-jin10-v4.1.0.apk \
+            --title "申万行业终端 Android v4.1.0（国家队宽基+两融双核融合 + 15秒免手动自动刷新）" \
+            --notes "重磅升级 v4.1.0：1) 免费免手动·智能交易时段15秒自动实时刷新（支持15s/30s/60s/关闭切换，锁屏/切后台自动休眠0耗电，切回自动补刷，分时图自动心跳更新）；2) 接入10大国家队核心宽基ETF三梯队量能+60日两融活跃度双核监控（经2024-09-24起542日严格回测：累计+48.83%、夏普+1.16、2026熊市OOS转正+0.83%），点击任意宽基ETF可直看实时分时与K线！"

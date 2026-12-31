@@ -8,6 +8,8 @@
   const GH_TOKEN_KEY = "sw_sector_radar_gh_token_v1";
   const CACHED_OV_KEY = "sw_sector_radar_cached_overview_v1";
   const LAST_LIVE_KEY = "sw_sector_radar_last_live_v1";
+  const AUTO_REFRESH_KEY = "sw_sector_radar_auto_refresh_sec_v1";
+  const AUTO_REFRESH_STEPS = [15, 30, 60, 0];
   const REMOTE_DATA_MIRRORS = [
     "https://dsbsbb1234.github.io/sw-sector-radar/data",
     "https://gcore.jsdelivr.net/gh/dsbsbb1234/sw-sector-radar@main/web/data",
@@ -27,6 +29,10 @@
     detailMode: "sector", // sector | index
     lastOpenedMode: "sector",
     currentIndexDetail: null,
+    autoRefreshSec: 15,
+    autoTimerId: null,
+    isRefreshing: false,
+    cfExpanded: false,
     viewMode: "decision", // decision | matrix
     styleFilter: "all",
     sortKey: PAGE === "live" ? "pct_chg" : PAGE === "fundamentals" ? "primary_val_pctile" : "total_score",
@@ -219,8 +225,10 @@
   // ---------------- 初始化（0ms本地缓存瞬出 + 严格单调不回退） ----------------
   async function init() {
     state.stars = loadStars();
+    state.autoRefreshSec = loadAutoRefreshSec();
     bindCommonEvents();
     bindPageEvents();
+    updateAutoRefreshChip();
 
     let instantRendered = false;
     try {
@@ -250,6 +258,7 @@
         renderAll();
       }
       syncNewerDailySnapshotInBackground();
+      setupAutoRefreshEngine();
 
       if (window.location.hash === "#setup-token") {
         openSettingsModal();
@@ -296,10 +305,12 @@
     if (state.page === "live") {
       renderTickerStrip();
       renderLiveSideSummary();
+      renderCapitalFlowPanel();
       renderLiveSideFeed();
       renderLiveTable();
     } else if (state.page === "review") {
       renderReviewMarketEnv();
+      renderCapitalFlowPanel();
       renderDailyBrief();
       renderRadarTabs();
       renderRRG();
@@ -351,7 +362,73 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.0.0`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.1.0`;
+    }
+  }
+
+  // ---------------- v4.1 国家队10大宽基ETF + 两融温度面板 ----------------
+  function renderCapitalFlowPanel() {
+    const cf = state.overview?.market_env?.capital_flow;
+    const panel = $("capital-flow-panel");
+    if (!panel || !cf) return;
+    const badge = $("cf-signal-badge");
+    if (badge) {
+      badge.textContent = cf.signal_label || "常态";
+      const cls = cf.signal_tone === "pass" ? "tag-pass" : cf.signal_tone === "warn" ? "tag-warn" : cf.signal_tone === "fail" ? "tag-fail" : cf.signal_tone === "info" ? "tag-info" : "tag-neutral";
+      badge.className = `tag-mini ${cls}`;
+    }
+    const grid = $("cf-tiers-grid");
+    if (grid && cf.tiers) {
+      const order = ["big", "mid", "gem"];
+      grid.innerHTML = order
+        .map((k) => {
+          const t = cf.tiers[k];
+          if (!t) return "";
+          const vr = Number(t.vr || 1);
+          const cardCls = vr >= 1.6 ? "hot" : vr <= 0.7 ? "cold" : "";
+          const vrCls = vr >= 1.6 ? "text-up" : vr <= 0.7 ? "text-down" : "";
+          return `
+            <div class="cap-tier-card ${cardCls}" title="${esc(t.name)}：当日 ${fmtNum(t.amount_yi, 1)}亿 / 前20日均 ${fmtNum(t.ma20_yi, 1)}亿 (Z=${fmtNum(t.zscore, 2)})">
+              <span class="cap-tier-name">${esc(t.name)}</span>
+              <span class="cap-tier-vr ${vrCls}">${fmtNum(vr, 2)}x</span>
+              <span class="cap-tier-amt">${fmtNum(t.amount_yi, 0)}亿</span>
+            </div>`;
+        })
+        .join("");
+    }
+    const mbar = $("cf-margin-bar");
+    const mg = cf.margin || {};
+    if (mbar) {
+      const chgTxt = mg.chg_5d_yi != null ? `<strong class="${mg.chg_5d_yi >= 0 ? "text-up" : "text-down"}">${mg.chg_5d_yi >= 0 ? "+" : ""}${Math.round(mg.chg_5d_yi)}亿</strong>` : "--";
+      const buyTxt = mg.rz_buy_yi != null ? `<strong>${Math.round(mg.rz_buy_yi)}亿</strong>(${fmtNum(mg.rz_buy_vr20, 2)}x)` : "--";
+      const dtSub = mg.date ? mg.date.slice(5) : "T-1";
+      mbar.innerHTML = `
+        <span>两融 <strong>${mg.rzrq_yi != null ? Math.round(mg.rzrq_yi).toLocaleString() : "--"}亿</strong> (5日 ${chgTxt})</span>
+        <span>融资买 ${buyTxt} · <span class="muted-text">${dtSub}</span></span>`;
+    }
+    if ($("cf-signal-note")) {
+      const modeTag = cf._is_intraday_est ? "【盘中折算量比】" : "";
+      $("cf-signal-note").textContent = `${modeTag}${cf.signal_note || ""}`;
+    }
+    const listEl = $("cf-etf-list");
+    if (listEl) {
+      listEl.classList.toggle("hidden", !state.cfExpanded);
+      if (state.cfExpanded) {
+        listEl.innerHTML = (cf.etfs || [])
+          .map((e) => {
+            const vrCls = e.vol_ratio >= 1.6 ? "text-up" : e.vol_ratio <= 0.7 ? "text-down" : "";
+            return `
+              <div class="cap-etf-row" data-broad-code="${e.code}" title="点击查看 ${esc(e.name)}(${e.code}) 实时分时与K线">
+                <span><strong>${esc(e.name)}</strong> <span class="muted-text">${e.code}</span></span>
+                <span class="${pctClass(e.pct_chg)}" style="font-weight:700">${fmtPct(e.pct_chg)}</span>
+                <span><strong>${fmtNum(e.amount_yi, 1)}亿</strong> · <strong class="${vrCls}">${fmtNum(e.vol_ratio, 2)}x</strong></span>
+              </div>`;
+          })
+          .join("");
+        listEl.querySelectorAll(".cap-etf-row[data-broad-code]").forEach((row) => {
+          row.addEventListener("click", () => openIndexDetail(row.dataset.broadCode));
+        });
+      }
     }
   }
 
@@ -1686,7 +1763,8 @@
   function getMinuteTargetMeta() {
     if (state.detailMode === "index" && state.currentIndexDetail) {
       const d = state.currentIndexDetail;
-      return { sym: d.symbol, label: `${d.name}(${d.code})`, digits: 2, isIndex: true, corrNote: "官方指数实时逐分钟分时" };
+      const isEtfSym = /^(sh5|sz15)/.test(d.symbol || "");
+      return { sym: d.symbol, label: `${d.name}(${d.code})`, digits: isEtfSym ? 3 : 2, isIndex: !isEtfSym, corrNote: isEtfSym ? "国家队核心宽基ETF实时逐分钟分时" : "官方指数实时逐分钟分时" };
     }
     const d = state.currentDetail;
     const pe = d?.etfs?.items?.[0];
@@ -1997,15 +2075,16 @@
     const uni = state.liveUniverse;
     const allCore = [];
     Object.values(uni.sector_core_stocks || {}).forEach((arr) => arr.forEach((pair) => allCore.push(Array.isArray(pair) ? pair[0] : pair)));
-    const uniqueSyms = Array.from(new Set([...(uni.benchmarks || []), ...(uni.etfs || []), ...allCore]));
+    const uniqueSyms = Array.from(new Set([...(uni.benchmarks || []), ...(uni.etfs || []), ...(uni.broad_etfs || []), ...allCore]));
     const chunks = [];
     for (let i = 0; i < uniqueSyms.length; i += 140) chunks.push(uniqueSyms.slice(i, i + 140));
     await Promise.all(chunks.map((ch) => loadQqBatchScript(ch)));
 
-    const indices = {}, etfs = {};
+    const indices = {}, etfs = {}, broadEtfs = {};
     let latestDate = "";
     (uni.benchmarks || []).forEach((sym) => { const q = parseQqVar(sym); if (q && q.price > 0) { indices[sym] = q; if (q.date > latestDate) latestDate = q.date; } });
     (uni.etfs || []).forEach((sym) => { const q = parseQqVar(sym); if (q && q.price > 0) etfs[sym] = q; });
+    (uni.broad_etfs || []).forEach((sym) => { const q = parseQqVar(sym); if (q && q.price > 0) broadEtfs[sym] = q; });
 
     const swCurrent = {}, sectorBreadth = {};
     let mktValid = 0, mktUp = 0, mktDown = 0, mktBigUp = 0, mktBigDown = 0;
@@ -2039,7 +2118,7 @@
     return {
       ok: true, mode: "direct_browser_live", trade_date: latestDate,
       updated_at: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,
-      elapsed_ms: Date.now() - t0, sw_ok: Object.keys(swCurrent).length, indices, etfs, sw_current: swCurrent, sector_breadth: sectorBreadth,
+      elapsed_ms: Date.now() - t0, sw_ok: Object.keys(swCurrent).length, indices, etfs, broad_etfs: broadEtfs, sw_current: swCurrent, sector_breadth: sectorBreadth,
       market_breadth_core: { sample_size: mktValid, up_count: mktUp, down_count: mktDown, up_ratio_pct: mktValid > 0 ? Number(((mktUp / mktValid) * 100).toFixed(1)) : null, big_up_count: mktBigUp, big_down_count: mktBigDown, sw_total_amount_yi: indices.sh000985?.amount_wan ? Math.round(indices.sh000985.amount_wan / 10000) : null },
     };
   }
@@ -2108,6 +2187,46 @@
     }
 
     const swCur = live.sw_current || {}, sbMap = live.sector_breadth || {}, etfQuotes = live.etfs || {};
+    // 同步刷新 10 只国家队核心宽基 ETF 实时成交额与盘中折算量比
+    const broadQuotes = live.broad_etfs || {};
+    const cf = ov.market_env?.capital_flow;
+    if (cf && Array.isArray(cf.etfs) && Object.keys(broadQuotes).length >= 5) {
+      const prog = calcIntradayProgressFactor();
+      const tierSum = { big: 0, mid: 0, gem: 0 };
+      const tierMa = { big: 0, mid: 0, gem: 0 };
+      cf.etfs.forEach((e) => {
+        const q = broadQuotes[e.symbol];
+        if (q && q.price > 0) {
+          e.price = Number(q.price.toFixed(3));
+          e.pct_chg = Number((q.pct_chg ?? e.pct_chg).toFixed(2));
+          if (q.amount_wan > 0) e.amount_yi = Number((q.amount_wan / 10000).toFixed(2));
+        }
+        const effMa = (e.ma20_amount_yi || 0) * prog;
+        e.vol_ratio = effMa > 0.05 ? Number((e.amount_yi / effMa).toFixed(2)) : e.vol_ratio;
+        if (tierSum[e.tier] != null) {
+          tierSum[e.tier] += e.amount_yi || 0;
+          tierMa[e.tier] += e.ma20_amount_yi || 0;
+        }
+      });
+      let totAmt = 0, totMa = 0;
+      ["big", "mid", "gem"].forEach((k) => {
+        if (cf.tiers?.[k]) {
+          cf.tiers[k].amount_yi = Number(tierSum[k].toFixed(1));
+          const eff = tierMa[k] * prog;
+          cf.tiers[k].vr = eff > 0.1 ? Number((tierSum[k] / eff).toFixed(2)) : cf.tiers[k].vr;
+        }
+        totAmt += tierSum[k]; totMa += tierMa[k];
+      });
+      cf.total_amount_yi = Number(totAmt.toFixed(1));
+      cf.total_vr = totMa * prog > 0.1 ? Number((totAmt / (totMa * prog)).toFixed(2)) : cf.total_vr;
+      cf._is_intraday_est = prog < 0.99;
+      const vb = cf.tiers?.big?.vr || 1, vm = cf.tiers?.mid?.vr || 1;
+      cf.blue_only = vb >= 1.6 && vm < 1.3;
+      if (cf.blue_only && !cf.rescue_active) {
+        cf.signal_label = "蓝筹单边护盘(防抽血)"; cf.signal_tone = "warn";
+        cf.signal_note = `300/50蓝筹宽基放量(${vb.toFixed(2)}x)但500/1000缩量(${vm.toFixed(2)}x)，属护指数抽血中小创结构；短期(5–10日)宜偏红利/金融防御，忌盲抄小盘。`;
+      }
+    }
     (ov.sectors || []).forEach((s) => {
       if (!s._base_prev_close && s.close > 0) s._base_prev_close = s.pct_chg != null ? s.close / (1 + s.pct_chg / 100) : s.close;
       const cur = swCur[s.code];
@@ -2311,34 +2430,20 @@
       state.liveSideTab = btn.dataset.sideTab;
       renderLiveSideFeed();
     });
-    on("btn-refresh-data", "click", async () => {
-      const btn = $("btn-refresh-data");
-      btn.disabled = true; btn.textContent = "秒刷中...";
-      const host = window.location.hostname || "";
-      const tryEdgeApi = !host.endsWith("github.io") && host !== "appassets.androidplatform.net";
-      if (tryEdgeApi) {
-        try {
-          const liveResp = await fetch("./api/live?t=" + Date.now(), { cache: "no-store" });
-          const ctype = liveResp.headers.get("content-type") || "";
-          if (liveResp.ok && ctype.includes("application/json")) {
-            const live = await liveResp.json();
-            if (live && live.ok) {
-              applyLiveSnapshot(live);
-              showToast(`⚡ 实时行情已刷新（${((live.elapsed_ms || 0) / 1000).toFixed(1)}s）`, 3600);
-              btn.disabled = false; btn.textContent = "↻ 立即更新";
-              return;
-            }
-          }
-        } catch (_) {}
-      }
-      try {
-        const directLive = await fetchDirectBrowserLive();
-        if (directLive?.ok) {
-          applyLiveSnapshot(directLive);
-          showToast(`⚡ 国内直连实时行情已刷新（${((directLive.elapsed_ms || 0) / 1000).toFixed(1)}s）`, 3600);
-        }
-      } catch (e) { showToast("实时刷新失败：" + e.message, 4500); }
-      btn.disabled = false; btn.textContent = "↻ 立即更新";
+    on("btn-refresh-data", "click", () => runLiveRefresh({ silent: false }));
+    on("btn-auto-refresh", "click", () => {
+      const idx = AUTO_REFRESH_STEPS.indexOf(state.autoRefreshSec);
+      state.autoRefreshSec = AUTO_REFRESH_STEPS[(idx + 1) % AUTO_REFRESH_STEPS.length];
+      saveAutoRefreshSec(state.autoRefreshSec);
+      updateAutoRefreshChip();
+      restartAutoRefreshTimer();
+      showToast(state.autoRefreshSec > 0 ? `已设为盘中每 ${state.autoRefreshSec} 秒自动静默刷新` : "已暂停自动刷新（仍可随时手动点更新）", 2600);
+    });
+    on("btn-toggle-cf-etfs", "click", () => {
+      state.cfExpanded = !state.cfExpanded;
+      const btn = $("btn-toggle-cf-etfs");
+      if (btn) btn.textContent = state.cfExpanded ? "收起 ▴" : "明细 ▾";
+      renderCapitalFlowPanel();
     });
 
     // 盘后复盘页
@@ -2415,4 +2520,116 @@
   }
 
   document.addEventListener("DOMContentLoaded", init);
+
+  // =========================================================================
+  // v4.1 免手动 · 智能交易时段自动实时刷新引擎（默认 15s + 切后台休眠 + 分时心跳）
+  // =========================================================================
+  function loadAutoRefreshSec() {
+    try {
+      const raw = localStorage.getItem(AUTO_REFRESH_KEY);
+      if (raw !== null) {
+        const v = Number(raw);
+        if (AUTO_REFRESH_STEPS.includes(v)) return v;
+      }
+    } catch (_) {}
+    return 15;
+  }
+  function saveAutoRefreshSec(sec) {
+    try { localStorage.setItem(AUTO_REFRESH_KEY, String(sec)); } catch (_) {}
+  }
+  function getBeijingClock() {
+    const now = new Date();
+    const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    return new Date(utcMs + 8 * 3600000);
+  }
+  function isAshareTradingNow() {
+    const bj = getBeijingClock();
+    const wd = bj.getDay();
+    if (wd === 0 || wd === 6) return false;
+    const mins = bj.getHours() * 60 + bj.getMinutes();
+    return (mins >= 9 * 60 + 25 && mins <= 11 * 60 + 32) || (mins >= 12 * 60 + 58 && mins <= 15 * 60 + 2);
+  }
+  function calcIntradayProgressFactor() {
+    const bj = getBeijingClock();
+    const wd = bj.getDay();
+    if (wd === 0 || wd === 6) return 1.0;
+    const m = bj.getHours() * 60 + bj.getMinutes();
+    if (m < 9 * 60 + 30 || m >= 15 * 60) return 1.0;
+    let elapsed = 0;
+    if (m <= 11 * 60 + 30) elapsed = Math.max(5, m - (9 * 60 + 30));
+    else if (m < 13 * 60) elapsed = 120;
+    else elapsed = 120 + (m - 13 * 60);
+    const linear = Math.min(1.0, Math.max(0.08, elapsed / 240));
+    return Number(Math.min(1.0, Math.pow(linear, 0.85)).toFixed(3));
+  }
+  function updateAutoRefreshChip() {
+    const btn = $("btn-auto-refresh");
+    const lbl = $("auto-refresh-label");
+    if (!btn || !lbl) return;
+    const sec = state.autoRefreshSec;
+    const trading = isAshareTradingNow();
+    btn.classList.toggle("paused", sec === 0);
+    btn.classList.toggle("idle", sec > 0 && !trading);
+    if (sec === 0) lbl.textContent = "自动关";
+    else lbl.textContent = trading ? `自动 ${sec}s` : `休眠 ${sec}s`;
+  }
+  async function runLiveRefresh({ silent = false } = {}) {
+    if (state.isRefreshing) return;
+    state.isRefreshing = true;
+    const btn = $("btn-refresh-data");
+    if (!silent && btn) { btn.disabled = true; btn.textContent = "秒刷中..."; }
+    try {
+      const host = window.location.hostname || "";
+      const tryEdgeApi = !host.endsWith("github.io") && host !== "appassets.androidplatform.net";
+      let live = null;
+      if (tryEdgeApi) {
+        try {
+          const liveResp = await fetch("./api/live?t=" + Date.now(), { cache: "no-store" });
+          const ctype = liveResp.headers.get("content-type") || "";
+          if (liveResp.ok && ctype.includes("application/json")) {
+            const j = await liveResp.json();
+            if (j && j.ok) live = j;
+          }
+        } catch (_) {}
+      }
+      if (!live) live = await fetchDirectBrowserLive();
+      if (live?.ok) {
+        applyLiveSnapshot(live);
+        if (!silent) showToast(`⚡ 国内直连实时行情已刷新（${((live.elapsed_ms || 0) / 1000).toFixed(1)}s）`, 3200);
+      }
+      if ($("detail-overlay") && !$("detail-overlay").classList.contains("hidden") && state.klinePeriod === "min1") {
+        const meta = getMinuteTargetMeta();
+        delete state.minuteCache[`${meta.sym}_min1`];
+        renderMinuteChart("min1");
+      }
+    } catch (e) {
+      if (!silent) showToast("实时刷新失败：" + e.message, 4500);
+    } finally {
+      state.isRefreshing = false;
+      if (!silent && btn) { btn.disabled = false; btn.textContent = "↻ 立即更新"; }
+      updateAutoRefreshChip();
+    }
+  }
+  function restartAutoRefreshTimer() {
+    if (state.autoTimerId) { clearInterval(state.autoTimerId); state.autoTimerId = null; }
+    if (state.autoRefreshSec <= 0) return;
+    state.autoTimerId = setInterval(() => {
+      updateAutoRefreshChip();
+      if (document.hidden) return;
+      if (isAshareTradingNow()) runLiveRefresh({ silent: true });
+    }, state.autoRefreshSec * 1000);
+  }
+  function setupAutoRefreshEngine() {
+    updateAutoRefreshChip();
+    restartAutoRefreshTimer();
+    if (state.autoRefreshSec > 0 && state.page === "live") {
+      setTimeout(() => { if (!document.hidden) runLiveRefresh({ silent: true }); }, 900);
+    }
+    document.addEventListener("visibilitychange", () => {
+      updateAutoRefreshChip();
+      if (!document.hidden && state.autoRefreshSec > 0 && state.page === "live") {
+        runLiveRefresh({ silent: true });
+      }
+    });
+  }
 })();

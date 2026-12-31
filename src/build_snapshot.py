@@ -12,7 +12,7 @@ SRC_DIR = os.path.dirname(os.path.abspath(__file__))
 if SRC_DIR not in sys.path:
     sys.path.insert(0, SRC_DIR)
 
-from fetch_data import BASE_DIR, DATA_DIR, fetch_all_raw, save_json
+from fetch_data import BASE_DIR, CONFIG_DIR, DATA_DIR, fetch_all_raw, load_json, save_json
 from indicators import compute_core_indicators, records_to_df, resample_weekly
 from backtest_stats import compute_backtest_for_sector, summarize_market_backtest
 from signal_engine import analyze_market_environment, analyze_sector, pack_index_detail
@@ -242,6 +242,36 @@ def build_all(force_constituents=False):
                 pack_index_detail(sym, idx_state, bench_dfs[sym]["d"], bench_dfs[sym]["w"]),
             )
 
+    # 同步打包 10 只国家队核心宽基 ETF 详情与 K 线到 web/data/indices/{code}.json（支持点击直接看分时/五日/日K/周K）
+    for betf in market_env.get("capital_flow", {}).get("etfs", []):
+        bsym = betf["symbol"]
+        brecs = raw["etf_klines"].get(bsym, [])
+        bd = compute_core_indicators(records_to_df(brecs), ind_params)
+        bw = compute_core_indicators(resample_weekly(bd), ind_params) if not bd.empty else bd
+        if not bd.empty:
+            b_state = {
+                "code": betf["code"],
+                "name": betf["name"],
+                "symbol": bsym,
+                "close": betf["price"],
+                "pct_chg": betf["pct_chg"],
+                "trend_label": f"{betf['tier_name']} · 量比 {betf['vol_ratio']}x",
+                "pct_5d": round(float((bd["close"].iloc[-1] / bd["close"].iloc[-6] - 1.0) * 100.0), 2) if len(bd) >= 6 else None,
+                "pct_20d": round(float((bd["close"].iloc[-1] / bd["close"].iloc[-21] - 1.0) * 100.0), 2) if len(bd) >= 21 else None,
+            }
+            save_json(
+                os.path.join(INDICES_DIR, f"{betf['code']}.json"),
+                pack_index_detail(bsym, b_state, bd, bw),
+            )
+
+    # 同步将 10 只宽基 ETF 写入 live_universe.json（供前端每15秒自动直连刷价并折算实时量比）
+    broad_syms = [b["symbol"] for b in raw.get("broad_etf_specs", [])]
+    for uni_path in (os.path.join(CONFIG_DIR, "live_universe.json"), os.path.join(WEB_DATA_DIR, "live_universe.json")):
+        uni = load_json(uni_path)
+        if isinstance(uni, dict):
+            uni["broad_etfs"] = broad_syms
+            save_json(uni_path, uni)
+
     # 计算 31 行业截面波动率排名 (ATR% 越低越稳健，v4低波因子)
     atr_vals = {}
     for c_k, pair in sw_dfs.items():
@@ -313,7 +343,7 @@ def build_all(force_constituents=False):
     overview = {
         "meta": {
             "title": "A股申万一级行业技术分析与ETF择时看板",
-            "version": "4.0.0",
+            "version": "4.1.0",
             "trade_date": latest_trade_date,
             "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_sec": total_elapsed,

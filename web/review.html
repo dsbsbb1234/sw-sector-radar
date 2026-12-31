@@ -164,6 +164,26 @@
         </div>
       </section>
 
+      <!-- v4.1 国家队10大核心宽基ETF量能 + 两融活跃度温度面板 -->
+      <section class="panel" id="capital-flow-panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar"></span>
+            <h2>国家队宽基与两融</h2>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:6px">
+            <span class="tag-mini tag-neutral" id="cf-signal-badge">--</span>
+            <button type="button" class="btn btn-outline btn-xs" id="btn-toggle-cf-etfs">明细 ▾</button>
+          </div>
+        </div>
+        <div class="panel-body temp-compact" id="capital-flow-body">
+          <div class="cap-flow-tiers" id="cf-tiers-grid"></div>
+          <div class="cap-margin-bar" id="cf-margin-bar"></div>
+          <div class="muted-text" id="cf-signal-note" style="line-height:1.45;color:var(--text-sub)"></div>
+          <div class="cap-etf-list hidden" id="cf-etf-list"></div>
+        </div>
+      </section>
+
       <!-- 金十时间轴标红 30 秒盘后快讯简报 -->
       <section class="panel" id="daily-brief-section">
         <div class="panel-head">
