@@ -377,7 +377,168 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.2`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.3`;
+    }
+  }
+
+  // ---------------- 克制单行用途提示条（默认1行不撑版面，点一下就地展开详情） ----------------
+  function setHintStrip(id, shortText, fullText) {
+    const el = $(id);
+    if (!el) return;
+    el.dataset.short = shortText || "";
+    el.dataset.full = fullText || shortText || "";
+    const expanded = el.classList.contains("expanded");
+    const txt = expanded ? el.dataset.full : el.dataset.short;
+    if (!txt) { el.innerHTML = ""; return; }
+    const hasMore = el.dataset.full && el.dataset.full !== el.dataset.short;
+    el.innerHTML = `<span class="hint-text">💡 ${esc(txt)}</span>${hasMore ? `<span class="hint-toggle">${expanded ? "收起 ▴" : "说明 ▾"}</span>` : ""}`;
+  }
+
+  // ---------------- 全站统一风格自定义浮动下拉菜单（彻底替换丑陋的原生 select 弹窗） ----------------
+  const SELECT_OPTION_HINTS = {
+    "cf-tier-filter": {
+      all: "对比三梯队全部宽基与A500对照，全局看资金流向",
+      big: "国家队护盘第一主阵地，放量优先看是否托底",
+      mid: "检验护盘是否扩散至中小盘（A500作对照）",
+      gem: "高弹性成长温度计，放量代表风险偏好回升",
+    },
+    "live-filter-special": {
+      all: "展示全部31个申万一级行业实时行情",
+      starred: "仅盯盘你点击星标收藏的重点行业",
+      action_buy: "直出已触发右侧买点或政策底超跌的建议行业",
+      up_only: "只看当前翻红走强板块，快速聚焦领涨主线",
+      rr_ok: "上方阻力空间 ≥ 2倍下方止损，赔率达标才出手",
+      pure_etf: "剔除无纯正ETF行业，确保场内一键可买",
+    },
+    "filter-regime": {
+      all: "不限趋势状态，浏览全部31个行业",
+      "单边上升": "周日均线多头排列，适合等缩量回踩低吸",
+      "缩量变盘前夕": "布林带极度压缩蓄势，放入自选盯放量突破",
+      "区间震荡": "无单边趋势，仅看箱体下轨低吸/上轨兑现",
+      "底部筑底预警": "下跌动能减速现底背离，须等站稳EMA20确认",
+      "弱势下跌": "周日空头压制，破位段回避、跌透出清转观察",
+    },
+    "filter-special": {
+      all: "显示所有行业",
+      starred: "仅查看自选星标行业",
+      action_buy: "优先关注可配或轻仓试错（唯一可建仓池）",
+      watch_only: "蓄势待突破/底背离/趋势等回踩/超跌观察池",
+      no_avoid: "过滤掉过热追高、排雷警示与空头破位行业",
+      pass4: "五步体检通过 ≥4项，趋势/估值/赔率均较健康",
+      rr2: "盈亏比 ≥2:1，具备良好风险收益比",
+      low_crowd: "成交额占比处于5年30%低位，冷门筹码干净",
+      pure_etf: "具备纯正行业ETF，减少实盘跟踪误差",
+    },
+    "fund-filter-special": {
+      all: "展示全部31个行业估值与排雷全景",
+      starred: "仅查看自选星标行业",
+      low_val: "主估值锚处于近5年25%以下低位，安全垫厚",
+      golden_zone: "低估值(≤35%)且低拥挤(≤35%)的冷门黄金区",
+      high_div: "股息率≥3.5%，具备较强红利防守保护",
+      fund_risk: "触发估值过热/ST/预亏/高质押红黄灯，需规避",
+    },
+    "fund-filter-anchor": {
+      all: "按行业属性自动匹配最佳主估值锚",
+      PB: "周期与金融重资产看PB+股息，防底部高PE误判",
+      PE: "消费/科技/医药盈利驱动看PE历史分位",
+    },
+    "bt-signal-select": {
+      "主升回踩买点": "上升趋势缩量回踩EMA20企稳收阳（右侧主流）",
+      "放量突破买点": "放量站上近20日高点（需警惕次日冲高回落）",
+      "缩量变盘突破": "布林带极度压缩后放量突破上轨",
+      "底部背离预警": "价格新低但MACD/RSI抬升（须等右侧站稳）",
+      "超跌均值回归": "BIAS20≤-6%急跌低位拐头（2-6周反转高胜率）",
+    },
+  };
+
+  let activeCSelect = null;
+  function closeAllCSelects() {
+    if (!activeCSelect) return;
+    activeCSelect.wrap.classList.remove("open");
+    activeCSelect.menu.classList.remove("open");
+    activeCSelect = null;
+  }
+  function syncCustomSelect(sel) {
+    if (!sel || !sel._cs) return;
+    const { labelEl, menu } = sel._cs;
+    const opts = Array.from(sel.options);
+    const cur = opts.find((o) => o.value === sel.value) || opts[0];
+    if (labelEl) labelEl.textContent = cur ? cur.textContent : "--";
+    const hintDict = SELECT_OPTION_HINTS[sel.id] || {};
+    menu.innerHTML = opts
+      .map((o) => {
+        const desc = o.dataset.desc || hintDict[o.value] || "";
+        const isSel = o.value === sel.value;
+        return `<button type="button" class="cselect-opt ${isSel ? "selected" : ""}" data-val="${esc(o.value)}">
+          <span class="cselect-opt-main">
+            <span class="cselect-opt-title">${esc(o.textContent)}</span>
+            ${desc ? `<span class="cselect-opt-desc">${esc(desc)}</span>` : ""}
+          </span>
+          ${isSel ? `<span class="cselect-opt-check">✓</span>` : ""}
+        </button>`;
+      })
+      .join("");
+    menu.querySelectorAll(".cselect-opt").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const nv = btn.dataset.val;
+        if (sel.value !== nv) {
+          sel.value = nv;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        syncCustomSelect(sel);
+        closeAllCSelects();
+      });
+    });
+  }
+  function initCustomSelects() {
+    document.querySelectorAll("select.select-ctrl").forEach((sel) => {
+      if (sel._cs) { syncCustomSelect(sel); return; }
+      const wrap = document.createElement("div");
+      wrap.className = "cselect-wrap" + (sel.classList.contains("full") ? " full" : "");
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.appendChild(sel);
+      sel.classList.add("cselect-native");
+      sel.tabIndex = -1;
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "cselect-trigger";
+      trigger.innerHTML = `<span class="cselect-label">--</span><svg class="cselect-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+      wrap.appendChild(trigger);
+
+      const menu = document.createElement("div");
+      menu.className = "cselect-menu";
+      document.body.appendChild(menu);
+
+      sel._cs = { wrap, trigger, labelEl: trigger.querySelector(".cselect-label"), menu };
+      syncCustomSelect(sel);
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = wrap.classList.contains("open");
+        closeAllCSelects();
+        if (wasOpen) return;
+        syncCustomSelect(sel);
+        const rect = trigger.getBoundingClientRect();
+        menu.classList.add("open");
+        wrap.classList.add("open");
+        const mw = Math.max(rect.width, 224);
+        const left = Math.min(window.innerWidth - mw - 10, Math.max(8, rect.left));
+        const mh = Math.min(menu.scrollHeight || 240, 290);
+        const spaceBelow = window.innerHeight - rect.bottom - 12;
+        const top = spaceBelow >= mh || spaceBelow >= rect.top ? rect.bottom + 4 : Math.max(8, rect.top - mh - 4);
+        menu.style.width = `${mw}px`;
+        menu.style.left = `${left}px`;
+        menu.style.top = `${top}px`;
+        activeCSelect = { wrap, menu };
+      });
+    });
+    if (!window.__SW_CS_BOUND__) {
+      window.__SW_CS_BOUND__ = true;
+      document.addEventListener("click", closeAllCSelects);
+      window.addEventListener("scroll", closeAllCSelects, true);
+      window.addEventListener("resize", closeAllCSelects);
     }
   }
 
@@ -539,12 +700,13 @@
     syncCapitalDateInputs();
     const mode = state.cfBroadMode;
     const broadDescMap = {
-      share: "<strong>💡 份额真量用途：</strong>剔除日内换手噪音，直看上交所官方 T-1 真实留存筹码。份额大涨+指数磨底 = 国家队低位建仓；持续净赎回 = 警惕主力派发。",
-      amt: "<strong>💡 成交额用途：</strong>直观对比「300/50蓝筹、500/1000中小、双创」三大梯队绝对成交体量，判断当日资金集中在权重托底还是全面扩散。",
-      vr: "<strong>💡 量比VR用途：</strong>当日成交额 ÷ 前20日均额（≥1.6x 显著放量，≤0.7x 显著缩量）。弱势放巨量多为托底承接，高位持续缩量警惕上涨失血。",
-      spread: "<strong>💡 剪刀差用途：</strong>计算「300/50蓝筹量比 − 500/1000中小量比」。突破 +0.45 警戒线 = 蓝筹单边护盘抽血中小创，短期(5–10日)宜偏红利防御、忌盲抄小盘。",
+      share: ["份额真量：看T-1真实筹码留存，分辨建仓还是派发", "份额真量（上交所官方T-1）：剔除日内换手噪音，直看真实留存筹码。份额大涨+指数磨底 = 国家队低位吃货；持续净赎回 = 警惕主力派发。"],
+      amt: ["成交额：对比蓝筹/中小/双创三梯队资金体量", "三梯队成交额：对比「300/50蓝筹、500/1000中小、双创」绝对体量，直观识别当日资金在权重托底还是全面扩散。"],
+      vr: ["量比VR：相对20日均额，识别弱势托底与高位缩量", "量比VR（当日额÷前20日均额）：≥1.6x为显著放量，≤0.7x为缩量。弱势放巨量=托底承接；高位持续缩量=警惕上涨失血。"],
+      spread: ["剪刀差：300/50减500/1000量比，防蓝筹独护抽血", "蓝筹-中小剪刀差：突破+0.45警戒线 = 蓝筹单边护盘抽血中小创，短期(5–10日)宜偏红利/金融防御、忌盲抄小盘。"],
     };
-    if ($("cf-broad-mode-desc")) $("cf-broad-mode-desc").innerHTML = broadDescMap[mode] || "";
+    const bd = broadDescMap[mode] || ["", ""];
+    setHintStrip("cf-broad-mode-desc", bd[0], bd[1]);
     if (mode === "share" && shRaw.length) {
       const subS = filterSeriesByRange(shRaw, state.cfWindow, state.cfStartDate, state.cfEndDate);
       const datesS = subS.map((x) => x.d.slice(5));
@@ -654,10 +816,11 @@
     const dates = sub.map((x) => x.d.slice(5));
     const mode = state.cfMarginMode;
     const marginDescMap = {
-      bal: "<strong>💡 余额+净买入用途：</strong>跟踪全市场两融杠杆存量趋势与单日净流入（T-1披露）。连续5日净流出≥300亿说明杠杆收缩，非顺风期应压紧仓位防踩踏。",
-      vr: "<strong>💡 融资买入量比用途：</strong>捕捉杠杆情绪极端拐点（当日融资买入 ÷ 前20日均额）。≥1.4x 激增 = 短期(5日)进攻信号；≤0.65x 冰点 = 杠杆出清、20日底部反转高胜率。",
+      bal: ["余额+净买入：跟踪杠杆资金存量趋势与连续净流出", "余额+净买入（T-1披露）：跟踪全市场杠杆水位。若连续5日净流出≥300亿说明杠杆收缩，非顺风期自动压紧仓位防踩踏。"],
+      vr: ["融资买入量比：≥1.4x短线进攻，≤0.65x底部冰点", "融资买入量比（当日买入÷前20日均额）：≥1.4x激增 = 短期(5日)风险偏好进攻；≤0.65x冰点 = 杠杆出清，20日底部反转胜率高。"],
     };
-    if ($("cf-margin-mode-desc")) $("cf-margin-mode-desc").innerHTML = marginDescMap[mode] || "";
+    const md = marginDescMap[mode] || ["", ""];
+    setHintStrip("cf-margin-mode-desc", md[0], md[1]);
     let series = [], yLeftName = "两融余额(亿)", legendData = [];
 
     if (mode === "bal") {
@@ -873,6 +1036,16 @@
     const thead = $("live-thead"), tbody = $("live-tbody"), mList = $("live-mobile-list");
     if (!thead || !tbody) return;
     const specialF = $("live-filter-special")?.value || "all";
+    const liveHints = {
+      all: ["全部31行业实时监控，点击任意行看分时/K线与建议上限", "盘中实时监控全部31个申万一级行业：按涨跌幅、上涨占比与实时盈亏比排序，点击任意行可查看分时图、K线与仓位计算器。"],
+      starred: ["自选盯盘池：仅跟踪你星标收藏的重点行业", "自选关注模式：集中盯盘你点亮星标的行业，减少31行信息干扰。"],
+      action_buy: ["可配/轻仓池：直出今日已触发买点的行动候选", "仅展示触发右侧买点或政策底超跌的行业，配合单行业安全上限执行。"],
+      up_only: ["仅看上涨：快速锁定当日盘面走强的领涨主线", "过滤掉下跌行业，便于盘中观察资金主攻方向与领涨龙头风格。"],
+      rr_ok: ["盈亏比≥2:1：只看上方空间≥2倍止损的高赔率行业", "盈亏比过滤：保证每笔潜在盈利空间至少为下方止损幅度的2倍，过滤追高鸡肋单。"],
+      pure_etf: ["纯正行业ETF：屏蔽无对应纯ETF板块，方便场内落地", "剔除无纯正对应ETF的行业，减少指数与实盘交易载体之间的跟踪偏离。"],
+    };
+    const lh = liveHints[specialF] || liveHints.all;
+    setHintStrip("live-filter-desc", lh[0], lh[1]);
     const kw = ($("live-search")?.value || "").trim().toLowerCase();
 
     let rows = [...(state.overview.sectors || [])];
@@ -1123,6 +1296,9 @@
       $("rrg-focus-label").textContent =
         state.rrgFreq === "daily" ? `轨迹聚焦（点击散点或行业名高亮近 ${state.rrgTailLen} 个交易日路径）` : `轨迹聚焦（点击散点或行业名高亮近 ${state.rrgTailLen} 周路径）`;
     }
+    const rrgShort = `${state.rrgFreq === "daily" ? "日频抓短期拐点" : "周频定中期轮动"} · 相对${benchName}看四象限顺时针轮动`;
+    const rrgFull = `RRG相对旋转图用途：横轴>100跑赢${benchName}、纵轴>100动量加速。行业通常按「左下滞后→左上改善(潜伏)→右上领先(主升)→右下走弱(止盈)」顺时针轮动；周频定中期方向，日频抓短线拐点，可自由调整轨迹尾长。`;
+    setHintStrip("rrg-usage-desc", rrgShort, rrgFull);
 
     const series = [];
     visible.forEach((s) => {
@@ -1227,6 +1403,13 @@
     if (!thead || !tbody) return;
     const regimeF = $("filter-regime")?.value || "all";
     const specialF = $("filter-special")?.value || "all";
+    const revShort = state.viewMode === "matrix"
+      ? "15列红绿灯矩阵：逐项核验趋势/均线/MACD/RSI/拥挤度客观状态"
+      : "精简决策视图：直看唯一操作建议、v4四维分、体检与盈亏比";
+    const revFull = state.viewMode === "matrix"
+      ? "15列客观红绿灯矩阵用途：剥离综合打分，让你直接核验每个行业的周线多空、均线排列、ADX、MACD、RPS20、量比、拥挤度、OBV、RSI、KDJ与布林压缩原始信号。"
+      : "精简决策视图用途：将五步风控浓缩为唯一不矛盾的「综合建议」与实证正交四维分（趋势30%+动量20%+低拥挤低波30%+估值20%），适合快速筛出次日执行清单。";
+    setHintStrip("review-mode-desc", revShort, revFull);
     const kw = ($("search-sector")?.value || "").trim().toLowerCase();
 
     let rows = [...(state.overview.sectors || [])];
@@ -1552,6 +1735,13 @@
     if (!thead || !tbody) return;
     const specialF = $("fund-filter-special")?.value || "all";
     const anchorF = $("fund-filter-anchor")?.value || "all";
+    const fShort = anchorF === "PB"
+      ? "PB主锚：周期/金融重资产按市净率+股息评估，防底部高PE误判"
+      : anchorF === "PE"
+        ? "PE主锚：消费/科技/医药按盈利估值5年分位评估"
+        : "排雷与估值：左下方低估低拥挤安全垫厚，右上方过热防杀估值";
+    const fFull = "基本面排雷用途：按行业专属主估值锚（周期金融看PB+股息利差，消费科技看PE）叠加ST占比、亏损率、近150日业绩预亏与≥30%高质押筛查雷区，避免在基本面暴雷或拥挤过热板块踩坑。";
+    setHintStrip("fund-filter-desc", fShort, fFull);
     const kw = ($("fund-search")?.value || "").trim().toLowerCase();
 
     let rows = [...(state.overview.sectors || [])];
@@ -1949,6 +2139,7 @@
     opts.push({ val: "index", label: `${detail.summary.name}指数口径 · 止损-${detail.risk_panel.stop_loss_pct}%`, price: null, stopPct: detail.risk_panel.stop_loss_pct, isEtf: false });
     sel._opts = opts;
     sel.innerHTML = opts.map((o) => `<option value="${o.val}">${esc(o.label)}</option>`).join("");
+    syncCustomSelect(sel);
     $("calc-capital").value = state.riskCfg.total_capital;
     $("calc-risk-pct").value = state.riskCfg.max_risk_per_trade_pct;
     $("calc-sector-cap").value = state.riskCfg.max_single_sector_pct;
@@ -2204,6 +2395,13 @@
     }
     const meta = getMinuteTargetMeta();
     const bar = $("chart-meta-bar");
+    setHintStrip(
+      "kline-ind-desc",
+      mode === "min5" ? "五日分时：观察近5日连续盘口重心与强弱延续" : "分时走势：蓝线现价、黄线均价，回踩均价不破偏强",
+      mode === "min5"
+        ? "五日分时用途：拼接近5个交易日盘中走势，直观识别短期支撑位、连续放量时段与重心是在抬升还是下移。"
+        : "分时走势用途：蓝线为实时成交价、黄线为当日分时均价(VWAP)、虚线为昨收。价格回踩黄线不破偏强，尾盘14:45后突放巨量多为权重护盘脉冲。"
+    );
     if (bar) bar.innerHTML = `<span class="cm-item">正在加载 <strong>${esc(meta.label)}</strong> 实时${mode === "min5" ? "五日" : ""}分时数据...</span>`;
     try {
       const d = await fetchQqMinuteData(meta.sym, mode);
@@ -2360,6 +2558,15 @@
     }
 
     const subType = state.subChartType;
+    const indHints = {
+      vol: ["成交量：突破须放量确认，上升趋势回踩宜缩量", "成交量用途：放量阳线突破阻力位更可靠；上升趋势回踩均线时缩量代表抛压轻；高位放巨量滞涨则警惕主力派发。"],
+      macd: ["MACD：零轴上金叉主升强，底/顶背离提示动能拐点", "MACD用途：DIF/DEA在零轴上方代表中期多头，零上金叉顺势偏强；价格创新高但DIF走低为顶背离警示，反之底背离提示下跌减速。"],
+      kdj: ["KDJ：震荡市低位(<30)金叉找低吸，强趋势防高位钝化", "KDJ用途：短线灵敏摆动指标，在震荡市或超跌反弹中D<30低位金叉胜率高；但在单边主升趋势中易高位>80钝化，忌单凭KDJ超买过早卖飞。"],
+      rsi: ["RSI(14)：45-68健康偏强，>75过热防追高，<32超卖观察", "RSI强弱指标用途：50为多空分水岭，上升趋势45–68最稳健；>75叠加高乖离易短线回撤；<32拐头可配合超跌信号观察反弹。"],
+      obv: ["OBV能量潮：量在价先，观察资金是否先于价格创新高", "OBV用途：累计涨跌成交量轨迹。若价格横盘但OBV率先创20日新高提示资金暗中吸筹；价格新高而OBV走低则警惕无量虚涨。"],
+    };
+    const ih = indHints[subType] || indHints.vol;
+    setHintStrip("kline-ind-desc", ih[0], ih[1]);
     const yAxes = [{ scale: true, splitLine: { lineStyle: { color: "#f1f4f9" } } }, { gridIndex: 1, scale: true, splitNumber: 3, splitLine: { lineStyle: { color: "#f1f4f9" } } }];
     if (subType === "vol") {
       series.push({ name: isEtfMode ? "成交额(万)" : isIdx ? "成交量" : "成交额(亿)", type: "bar", xAxisIndex: 1, yAxisIndex: 1, data: bars.map((b) => ({ value: b.v, itemStyle: { color: b.c >= b.o ? "rgba(232,69,69,0.62)" : "rgba(22,163,74,0.62)" } })) });
@@ -2637,6 +2844,13 @@
   }
 
   function bindCommonEvents() {
+    initCustomSelects();
+    document.addEventListener("click", (e) => {
+      const strip = e.target.closest(".hint-strip-line");
+      if (!strip || !strip.dataset.full || strip.dataset.full === strip.dataset.short) return;
+      strip.classList.toggle("expanded");
+      setHintStrip(strip.id, strip.dataset.short, strip.dataset.full);
+    });
     on("meta-health", "click", () => {
       const m = state.overview?.meta;
       if (!m) return;

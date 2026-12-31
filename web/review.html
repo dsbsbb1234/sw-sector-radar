@@ -65,6 +65,7 @@
           </div>
         </div>
         <div class="rrg-box">
+          <div id="rrg-usage-desc" class="hint-strip-line tight" role="button" tabindex="0"></div>
           <div id="rrg-chart" class="rrg-chart"></div>
           <!-- 四象限空间完全对齐：左上改善 / 右上领先 / 左下滞后 / 右下走弱 -->
           <div class="rrg-quad-strip" id="rrg-quad-summary"></div>
@@ -89,6 +90,7 @@
         </div>
 
         <div class="style-chips-bar" id="style-strip"></div>
+        <div id="review-mode-desc" class="hint-strip-line" role="button" tabindex="0"></div>
 
         <div class="toolbar">
           <div class="toolbar-left">
@@ -216,11 +218,11 @@
 
   <!-- 手机端底部固定原生 TabBar -->
   <nav class="mobile-tabbar" aria-label="移动端底部导航">
-    <a href="./index.html" class="m-tab-item"><span class="m-tab-icon">⚡</span><span>实时</span></a>
-    <a href="./review.html" class="m-tab-item active"><span class="m-tab-icon">🌙</span><span>复盘</span></a>
-    <a href="./capital.html" class="m-tab-item"><span class="m-tab-icon">🏛</span><span>资金</span></a>
-    <a href="./fundamentals.html" class="m-tab-item"><span class="m-tab-icon">📅</span><span>排雷</span></a>
-    <button type="button" class="m-tab-item" id="btn-mobile-settings"><span class="m-tab-icon">⚙</span><span>风控</span></button>
+    <a href="./index.html" class="m-tab-item"><span class="m-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 20 9 4 6 12 2 12"/></svg></span><span>实时</span></a>
+    <a href="./review.html" class="m-tab-item active"><span class="m-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span>复盘</span></a>
+    <a href="./capital.html" class="m-tab-item"><span class="m-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span>资金</span></a>
+    <a href="./fundamentals.html" class="m-tab-item"><span class="m-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span><span>排雷</span></a>
+    <button type="button" class="m-tab-item" id="btn-mobile-settings"><span class="m-tab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span>风控</span></button>
   </nav>
 
   <!-- 共享组件：单行业详情页 -->
@@ -287,6 +289,7 @@
             </div>
           </div>
           <div id="chart-meta-bar" class="chart-meta-bar"></div>
+          <div id="kline-ind-desc" class="hint-strip-line tight" role="button" tabindex="0"></div>
           <div id="detail-kline-chart" class="detail-kline-chart"></div>
         </div>
 
