@@ -5,10 +5,10 @@
     "group": "消费",
     "val_anchor": "PE",
     "date": "2026-12-31",
-    "close": 15626.58,
-    "pct_chg": -0.17,
-    "pct_5d": 1.37,
-    "pct_20d": 5.87,
+    "close": 15591.48,
+    "pct_chg": -0.39,
+    "pct_5d": 1.14,
+    "pct_20d": 5.63,
     "regime": "单边上升",
     "action": {
       "code": "watch_trigger",
@@ -21,20 +21,20 @@
         "window": "1周–2个月强趋势惯性延续",
         "basis": "全场唯一1–40日超额单调扩大档位(20日+0.44%, p=0.0003; 40日+0.50%)"
       },
-      "one_liner": "当前处于上升趋势（四维分 78），但今日未出理想买点（盈亏比 1.46:1）；忌半路追涨，耐心等待缩量回踩 EMA20（15376.58）附近企稳后再择机配 酒ETF(512690)。",
-      "trigger_condition": "缩量回踩 EMA20（15376.58）附近不破并收阳",
+      "one_liner": "当前处于上升趋势（四维分 78），但今日未出理想买点（盈亏比 1.15:1）；忌半路追涨，耐心等待缩量回踩 EMA20（15373.24）附近企稳后再择机配 酒ETF(512690)。",
+      "trigger_condition": "缩量回踩 EMA20（15373.24）附近不破并收阳",
       "constraints": [
         "大盘逆风(仓位系数×0.5)",
-        "盈亏比不足(1.46:1<2:1)",
+        "盈亏比不足(1.15:1<2:1)",
         "主锚PE或局部需排雷"
       ]
     },
     "total_score": 78,
-    "score_delta_5d": 5,
+    "score_delta_5d": 4,
     "dim_scores": {
       "trend": 98,
-      "momentum": 70,
-      "volume": 80,
+      "momentum": 64,
+      "volume": 82,
       "osc": 54
     },
     "w_bull": true,
@@ -53,13 +53,13 @@
       }
     ],
     "checklist_pass": 2,
-    "rr_ratio": 1.46,
+    "rr_ratio": 1.15,
     "rr_grade": "不足(<2:1)",
-    "stop_loss_pct": 1.6,
-    "ref_stop": 15376.58,
+    "stop_loss_pct": 2.23,
+    "ref_stop": 15243.56,
     "resistance": 15991.26,
-    "upside_pct": 2.33,
-    "up_ratio_pct": 23.0,
+    "upside_pct": 2.56,
+    "up_ratio_pct": 44.2,
     "big_up_count": 1,
     "limit_up_count": 0,
     "amount_share_pct": 2.23,
@@ -94,8 +94,8 @@
     "fund_status": "warn",
     "fund_label": "局部需排雷",
     "rrg": {
-      "rs_ratio": 99.82,
-      "rs_momentum": 97.89,
+      "rs_ratio": 99.72,
+      "rs_momentum": 97.85,
       "quadrant": "滞后",
       "prev_quadrant": "走弱",
       "quad_shift": "走弱→滞后",
@@ -127,8 +127,8 @@
         },
         {
           "date": "2026-12-31",
-          "rs_ratio": 99.82,
-          "rs_momentum": 97.89
+          "rs_ratio": 99.72,
+          "rs_momentum": 97.85
         }
       ],
       "daily_tail": [
@@ -179,17 +179,17 @@
         },
         {
           "date": "2026-12-31",
-          "rs_ratio": 99.82,
-          "rs_momentum": 97.89
+          "rs_ratio": 99.72,
+          "rs_momentum": 97.85
         }
       ]
     },
     "rrg_zzqz": {
-      "rs_ratio": 100.03,
-      "rs_momentum": 98.08,
-      "quadrant": "走弱",
+      "rs_ratio": 99.92,
+      "rs_momentum": 98.04,
+      "quadrant": "滞后",
       "prev_quadrant": "走弱",
-      "quad_shift": "",
+      "quad_shift": "走弱→滞后",
       "tail": [
         {
           "date": "2026-11-27",
@@ -218,8 +218,8 @@
         },
         {
           "date": "2026-12-31",
-          "rs_ratio": 100.03,
-          "rs_momentum": 98.08
+          "rs_ratio": 99.92,
+          "rs_momentum": 98.04
         }
       ],
       "daily_tail": [
@@ -270,17 +270,17 @@
         },
         {
           "date": "2026-12-31",
-          "rs_ratio": 100.03,
-          "rs_momentum": 98.08
+          "rs_ratio": 99.92,
+          "rs_momentum": 98.04
         }
       ]
     },
-    "rps20": 100.0,
+    "rps20": 96.8,
     "rps60": 100.0,
     "primary_etf": {
       "code": "512690",
       "name": "酒ETF",
-      "pct_chg": -0.21,
+      "pct_chg": -0.42,
       "liquidity_grade": "高",
       "corr_60d": 0.93,
       "has_pure_etf": true
@@ -304,11 +304,11 @@
         "tone": "neutral"
       },
       "rps20": {
-        "val": 100.0,
+        "val": 97.0,
         "tone": "bull"
       },
       "vol_ratio": {
-        "val": 0.32,
+        "val": 0.36,
         "tone": "neutral"
       },
       "crowding": {
@@ -321,11 +321,11 @@
         "tone": "bull"
       },
       "rsi": {
-        "val": 61.5,
+        "val": 60.3,
         "tone": "bull"
       },
       "kdj": {
-        "val": "64/50",
+        "val": "62/50",
         "tone": "bull"
       },
       "bbw_pctile": {
@@ -334,7 +334,7 @@
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 1.6,
+        "val": 2.23,
         "tone": "neutral"
       }
     }
@@ -358,22 +358,22 @@
       "step": 3,
       "name": "行情与指标匹配",
       "status": "pass",
-      "summary": "单边上升（四维分 78 · 5日Δ +5）",
+      "summary": "单边上升（四维分 78 · 5日Δ +4）",
       "detail": "启用：周/日EMA20&60多头排列、MACD零轴上动能、RS/RPS相对强度 ｜ 屏蔽：RSI>70与KDJ>80超买卖出信号(防强趋势钝化卖飞)"
     },
     {
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "fail",
-      "summary": "盈亏比 1.46:1（不足(<2:1)） · 拥挤度 33.5%",
-      "detail": "量比 0.32，OBV站上20日均线，交易拥挤度属“常态”；上方空间 +2.3%（近60/120日阶段前高阻力）。"
+      "summary": "盈亏比 1.15:1（不足(<2:1)） · 拥挤度 33.5%",
+      "detail": "量比 0.36，OBV站上20日均线，交易拥挤度属“常态”；上方空间 +2.6%（近60/120日阶段前高阻力）。"
     },
     {
       "step": 5,
       "name": "止损与仓位闭环",
       "status": "pass",
-      "summary": "参考止损 15376.58（幅度 -1.6%）",
-      "detail": "结构支撑 15376.58 ｜ 1.5×ATR止损 15278.66；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
+      "summary": "参考止损 15243.56（幅度 -2.2%）",
+      "detail": "结构支撑 15373.24 ｜ 1.5×ATR止损 15243.56；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.5)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -395,17 +395,17 @@
     ]
   },
   "risk_panel": {
-    "close": 15626.58,
+    "close": 15591.48,
     "atr": 231.95,
-    "atr_pct": 1.48,
-    "atr_stop": 15278.66,
-    "struct_stop": 15376.58,
-    "ref_stop": 15376.58,
-    "stop_loss_pct": 1.6,
+    "atr_pct": 1.49,
+    "atr_stop": 15243.56,
+    "struct_stop": 15373.24,
+    "ref_stop": 15243.56,
+    "stop_loss_pct": 2.23,
     "resistance": 15991.26,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 2.33,
-    "rr_ratio": 1.46,
+    "upside_pct": 2.56,
+    "rr_ratio": 1.15,
     "rr_grade": "不足(<2:1)",
     "warnings": [
       {
@@ -421,13 +421,13 @@
     "valid_non_st": 113,
     "st_count": 9,
     "st_ratio_pct": 7.4,
-    "up_count": 26,
-    "down_count": 83,
-    "up_ratio_pct": 23.0,
+    "up_count": 50,
+    "down_count": 58,
+    "up_ratio_pct": 44.2,
     "big_up_count": 1,
     "big_down_count": 1,
     "limit_up_count": 0,
-    "amount_yi": 98.3,
+    "amount_yi": 111.4,
     "amount_share_pct": 2.23,
     "amount_share_ma20_pct": 2.3,
     "amount_share_chg": -0.07,
@@ -438,42 +438,42 @@
       {
         "code": "000729",
         "name": "燕京啤酒",
-        "price": 13.6,
-        "pct_chg": 7.68,
-        "amount_yi": 6.32,
-        "turnover": 1.84
+        "price": 13.59,
+        "pct_chg": 7.6,
+        "amount_yi": 6.62,
+        "turnover": 1.93
       },
       {
         "code": "603777",
         "name": "来伊份",
-        "price": 12.16,
-        "pct_chg": 2.27,
-        "amount_yi": 0.85,
-        "turnover": 2.1
+        "price": 12.29,
+        "pct_chg": 3.36,
+        "amount_yi": 0.92,
+        "turnover": 2.25
+      },
+      {
+        "code": "600186",
+        "name": "莲花控股",
+        "price": 8.28,
+        "pct_chg": 1.97,
+        "amount_yi": 2.22,
+        "turnover": 1.51
       },
       {
         "code": "600702",
         "name": "舍得酒业",
-        "price": 31.32,
-        "pct_chg": 2.05,
-        "amount_yi": 0.98,
-        "turnover": 0.95
+        "price": 31.28,
+        "pct_chg": 1.92,
+        "amount_yi": 1.09,
+        "turnover": 1.06
       },
       {
         "code": "600573",
         "name": "惠泉啤酒",
-        "price": 10.79,
-        "pct_chg": 1.7,
-        "amount_yi": 0.63,
-        "turnover": 2.31
-      },
-      {
-        "code": "603919",
-        "name": "金徽酒",
-        "price": 16.17,
-        "pct_chg": 1.38,
-        "amount_yi": 0.74,
-        "turnover": 0.9
+        "price": 10.8,
+        "pct_chg": 1.79,
+        "amount_yi": 0.66,
+        "turnover": 2.43
       }
     ]
   },
@@ -520,19 +520,19 @@
         "name": "酒ETF鹏华",
         "alias": "酒ETF",
         "role": "主力",
-        "price": 0.478,
-        "pct_chg": -0.21,
-        "ret_20d": 9.63,
-        "tracking_diff_20d": 3.76,
+        "price": 0.477,
+        "pct_chg": -0.42,
+        "ret_20d": 9.4,
+        "tracking_diff_20d": 3.77,
         "corr_60d": 0.93,
-        "today_amount_wan": 18456.0,
-        "ma20_amount_wan": 68521.1,
+        "today_amount_wan": 20767.0,
+        "ma20_amount_wan": 68636.6,
         "liquidity_grade": "高",
         "d_bull": true,
         "w_bull": true,
         "trend_label": "周日多头",
         "ema20": 0.468,
-        "atr_stop": 0.463,
+        "atr_stop": 0.462,
         "atr_stop_pct": 3.14
       },
       {
@@ -541,19 +541,19 @@
         "name": "食品饮料ETF华夏",
         "alias": "食品饮料ETF",
         "role": "备选",
-        "price": 0.514,
-        "pct_chg": -0.58,
-        "ret_20d": 6.2,
-        "tracking_diff_20d": 0.33,
+        "price": 0.513,
+        "pct_chg": -0.77,
+        "ret_20d": 5.99,
+        "tracking_diff_20d": 0.36,
         "corr_60d": 0.96,
-        "today_amount_wan": 3327.0,
-        "ma20_amount_wan": 11899.6,
+        "today_amount_wan": 4295.0,
+        "ma20_amount_wan": 11948.0,
         "liquidity_grade": "中",
         "d_bull": true,
         "w_bull": true,
         "trend_label": "周日多头",
         "ema20": 0.509,
-        "atr_stop": 0.501,
+        "atr_stop": 0.5,
         "atr_stop_pct": 2.53
       }
     ]
@@ -7911,25 +7911,25 @@
       "o": 15647.62,
       "h": 15711.55,
       "l": 15570.0,
-      "c": 15626.58,
-      "v": 98.34,
-      "p": -0.17,
-      "m5": 15496.04,
-      "m10": 15473.67,
-      "m20": 15480.29,
-      "m60": 14619.04,
-      "e20": 15376.58,
-      "e60": 14859.64,
-      "bu": 15960.0,
-      "bl": 15000.58,
-      "dif": 194.203,
-      "dea": 227.7,
-      "hist": -66.994,
-      "rsi": 61.5,
-      "k": 64.1,
-      "dv": 50.3,
-      "j": 91.7,
-      "obv": -2827.9
+      "c": 15591.48,
+      "v": 111.4,
+      "p": -0.39,
+      "m5": 15489.02,
+      "m10": 15470.16,
+      "m20": 15478.53,
+      "m60": 14618.46,
+      "e20": 15373.24,
+      "e60": 14858.49,
+      "bu": 15956.34,
+      "bl": 15000.73,
+      "dif": 191.403,
+      "dea": 227.14,
+      "hist": -71.474,
+      "rsi": 60.3,
+      "k": 61.8,
+      "dv": 49.5,
+      "j": 86.2,
+      "obv": -2841.0
     }
   ],
   "weekly_kline": [
@@ -8306,7 +8306,7 @@
       "k": 42.3,
       "dv": 45.8,
       "j": 35.3,
-      "obv": 831.4
+      "obv": 831.5
     },
     {
       "d": "2024-12-27",
@@ -8531,7 +8531,7 @@
       "k": 25.8,
       "dv": 19.6,
       "j": 38.0,
-      "obv": -1610.7
+      "obv": -1610.6
     },
     {
       "d": "2025-02-28",
@@ -10913,25 +10913,25 @@
       "o": 15392.84,
       "h": 15711.55,
       "l": 15264.11,
-      "c": 15626.58,
-      "v": 816.36,
-      "p": 1.27,
-      "m5": 15461.49,
-      "m10": 15079.84,
-      "m20": 14423.93,
-      "m60": 15118.3,
-      "e20": 14758.44,
-      "e60": 15093.87,
-      "bu": 15910.43,
-      "bl": 12937.43,
-      "dif": 272.423,
-      "dea": 58.291,
-      "hist": 428.264,
-      "rsi": 62.5,
-      "k": 80.6,
-      "dv": 81.7,
-      "j": 78.4,
-      "obv": 8890.1
+      "c": 15591.48,
+      "v": 829.42,
+      "p": 1.04,
+      "m5": 15454.47,
+      "m10": 15076.33,
+      "m20": 14422.17,
+      "m60": 15117.71,
+      "e20": 14755.1,
+      "e60": 15092.71,
+      "bu": 15903.06,
+      "bl": 12941.29,
+      "dif": 269.623,
+      "dea": 57.731,
+      "hist": 423.784,
+      "rsi": 62.1,
+      "k": 79.9,
+      "dv": 81.4,
+      "j": 76.7,
+      "obv": 8903.1
     }
   ],
   "primary_etf_kline": [
@@ -14665,9 +14665,9 @@
       "o": 0.477,
       "h": 0.48,
       "l": 0.476,
-      "c": 0.478,
-      "v": 18456.0,
-      "p": -0.21,
+      "c": 0.477,
+      "v": 20767.0,
+      "p": -0.42,
       "m5": 0.473,
       "m10": 0.472,
       "m20": 0.473,
@@ -14676,14 +14676,14 @@
       "e60": 0.452,
       "bu": 0.486,
       "bl": 0.46,
-      "dif": 0.0069,
+      "dif": 0.0068,
       "dea": 0.0077,
-      "hist": -0.0017,
-      "rsi": 60.6,
-      "k": 64.7,
-      "dv": 50.1,
-      "j": 94.0,
-      "obv": -44322.7
+      "hist": -0.0018,
+      "rsi": 59.7,
+      "k": 63.0,
+      "dv": 49.5,
+      "j": 89.9,
+      "obv": -46633.7
     }
   ]
 }
