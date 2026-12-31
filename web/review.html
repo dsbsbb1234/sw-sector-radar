@@ -21,6 +21,7 @@
       <nav class="page-nav" aria-label="主导航">
         <a href="./index.html" class="page-nav-link"><span class="nav-dot-live"></span>盘中实时</a>
         <a href="./review.html" class="page-nav-link active">盘后复盘</a>
+        <a href="./capital.html" class="page-nav-link">资金风向</a>
         <a href="./fundamentals.html" class="page-nav-link">基本面排雷</a>
       </nav>
 
@@ -164,26 +165,6 @@
         </div>
       </section>
 
-      <!-- v4.1 国家队10大核心宽基ETF量能 + 两融活跃度温度面板 -->
-      <section class="panel" id="capital-flow-panel">
-        <div class="panel-head">
-          <div class="panel-title-group">
-            <span class="panel-title-bar"></span>
-            <h2>国家队宽基与两融</h2>
-          </div>
-          <div style="display:inline-flex;align-items:center;gap:6px">
-            <span class="tag-mini tag-neutral" id="cf-signal-badge">--</span>
-            <button type="button" class="btn btn-outline btn-xs" id="btn-toggle-cf-etfs">明细 ▾</button>
-          </div>
-        </div>
-        <div class="panel-body temp-compact" id="capital-flow-body">
-          <div class="cap-flow-tiers" id="cf-tiers-grid"></div>
-          <div class="cap-margin-bar" id="cf-margin-bar"></div>
-          <div class="muted-text" id="cf-signal-note" style="line-height:1.45;color:var(--text-sub)"></div>
-          <div class="cap-etf-list hidden" id="cf-etf-list"></div>
-        </div>
-      </section>
-
       <!-- 金十时间轴标红 30 秒盘后快讯简报 -->
       <section class="panel" id="daily-brief-section">
         <div class="panel-head">
@@ -234,6 +215,7 @@
   <nav class="mobile-tabbar" aria-label="移动端底部导航">
     <a href="./index.html" class="m-tab-item"><span class="m-tab-icon">⚡</span><span>实时</span></a>
     <a href="./review.html" class="m-tab-item active"><span class="m-tab-icon">🌙</span><span>复盘</span></a>
+    <a href="./capital.html" class="m-tab-item"><span class="m-tab-icon">🏛</span><span>资金</span></a>
     <a href="./fundamentals.html" class="m-tab-item"><span class="m-tab-icon">📅</span><span>排雷</span></a>
     <button type="button" class="m-tab-item" id="btn-mobile-settings"><span class="m-tab-icon">⚙</span><span>风控</span></button>
   </nav>

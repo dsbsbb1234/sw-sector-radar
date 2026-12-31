@@ -15,7 +15,7 @@ if SRC_DIR not in sys.path:
 from fetch_data import BASE_DIR, CONFIG_DIR, DATA_DIR, fetch_all_raw, load_json, save_json
 from indicators import compute_core_indicators, records_to_df, resample_weekly
 from backtest_stats import compute_backtest_for_sector, summarize_market_backtest
-from signal_engine import analyze_market_environment, analyze_sector, pack_index_detail
+from signal_engine import analyze_market_environment, analyze_sector, build_capital_flow_history, pack_index_detail
 
 WEB_DATA_DIR = os.path.join(BASE_DIR, "web", "data")
 SECTORS_DIR = os.path.join(WEB_DATA_DIR, "sectors")
@@ -230,6 +230,10 @@ def build_all(force_constituents=False):
     rps_map = compute_cross_sector_rps(sw_dfs)
     market_env = analyze_market_environment(raw, bench_dfs, sw_dfs, params)
 
+    # 为独立主页面「资金风向 (capital.html)」输出近120个交易日宽基三梯队+两融多周期历史数据包
+    cap_pkg = build_capital_flow_history(raw, bench_dfs, market_env.get("capital_flow", {}), max_days=120)
+    save_json(os.path.join(WEB_DATA_DIR, "capital_flow.json"), cap_pkg)
+
     # 打包 6 大宽基指数完整 K 线与 MA/EMA/MACD/KDJ/RSI/OBV 数据（供点击指数查看详情与分时）
     sym_by_code = {"000001": "sh000001", "399001": "sz399001", "399006": "sz399006", "000688": "sh000688", "000985": "sh000985", "000300": "sh000300"}
     for idx_state in market_env.get("indices", []):
@@ -343,7 +347,7 @@ def build_all(force_constituents=False):
     overview = {
         "meta": {
             "title": "A股申万一级行业技术分析与ETF择时看板",
-            "version": "4.1.0",
+            "version": "4.2.0",
             "trade_date": latest_trade_date,
             "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_sec": total_elapsed,

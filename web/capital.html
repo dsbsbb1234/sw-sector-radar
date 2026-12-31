@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>资金风向 · 申万行业投研终端</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./vendor/echarts.min.js"></script>
+</head>
+<body data-page="capital">
+  <!-- 极简金十风顶栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icon.png" class="brand-icon-img" alt="SW" />
+        <span class="brand-title">申万行业终端</span>
+        <span class="brand-sub">国家队宽基量能 · 两融多周期监控</span>
+      </a>
+
+      <nav class="page-nav" aria-label="主导航">
+        <a href="./index.html" class="page-nav-link"><span class="nav-dot-live"></span>盘中实时</a>
+        <a href="./review.html" class="page-nav-link">盘后复盘</a>
+        <a href="./capital.html" class="page-nav-link active">资金风向</a>
+        <a href="./fundamentals.html" class="page-nav-link">基本面排雷</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="status-chip" id="meta-trade-date-chip"><span id="meta-trade-date">--</span></span>
+        <span class="status-chip" id="meta-health" title="数据状态"><span class="dot"></span><span id="meta-health-text">120日序列正常</span></span>
+        <button class="btn-icon" id="btn-open-settings" title="账户资金与风控设置">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 金十经典 7:3 左主右辅双栏工作台 -->
+  <main class="workspace">
+    <!-- 左 70% 主区：宽基多周期图表 + 两融多周期图表 + 10只核心宽基ETF监控表 -->
+    <div class="main-col">
+      <!-- 图表 1：国家队 10 大宽基 ETF 多周期成交额与量比走势 -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar"></span>
+            <h2>国家队 10 大宽基 ETF 多周期量能走势</h2>
+          </div>
+          <div class="toolbar-right">
+            <div class="seg-group" id="cf-window-group">
+              <button class="seg-btn" data-win="20">近20日</button>
+              <button class="seg-btn active" data-win="60">近60日</button>
+              <button class="seg-btn" data-win="120">近120日</button>
+            </div>
+            <div class="seg-group" id="cf-broad-mode-group">
+              <button class="seg-btn active" data-bmode="share">场内份额真量</button>
+              <button class="seg-btn" data-bmode="amt">三梯队成交额</button>
+              <button class="seg-btn" data-bmode="vr">量比(VR)曲线</button>
+              <button class="seg-btn" data-bmode="spread">蓝筹-中小剪刀差</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="cf-broad-chart" class="capital-chart"></div>
+        </div>
+      </section>
+
+      <!-- 图表 2：两融余额与融资买入活跃度多周期走势 -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar red"></span>
+            <h2>两融余额与融资买入活跃度（T-1披露）</h2>
+          </div>
+          <div class="toolbar-right">
+            <div class="seg-group" id="cf-margin-mode-group">
+              <button class="seg-btn active" data-mmode="bal">余额+净买入</button>
+              <button class="seg-btn" data-mmode="vr">融资买入量比(1.4x/0.65x)</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="cf-margin-chart" class="capital-chart"></div>
+        </div>
+      </section>
+
+      <!-- 表 3：10 只国家队核心宽基 ETF 多周期监控表（点击直看分时/K线） -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar green"></span>
+            <h2>核心国家队宽基 ETF 真量与尾盘明细</h2>
+            <span class="panel-sub">点击任意行直接查看实时分时 / 五日 / 日K / 周K</span>
+          </div>
+          <div class="toolbar-right">
+            <select id="cf-tier-filter" class="select-ctrl">
+              <option value="all">全部宽基 (含A500对照)</option>
+              <option value="big">300/50 蓝筹权重 (5只)</option>
+              <option value="mid">500/1000 与 A500 (4只)</option>
+              <option value="gem">双创高弹性 (2只)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll desktop-table-wrap">
+          <table class="data-table" id="cf-etf-table">
+            <thead>
+              <tr>
+                <th>宽基 ETF</th>
+                <th>所属梯队</th>
+                <th>最新价</th>
+                <th>当日涨跌</th>
+                <th>5日 / 20日</th>
+                <th>场内份额(5日净增)</th>
+                <th>当日额 / 量比</th>
+                <th>尾盘15分占比</th>
+                <th>60日 Z值</th>
+              </tr>
+            </thead>
+            <tbody id="cf-etf-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="m-quote-list" id="cf-etf-mobile-list"></div>
+      </section>
+    </div>
+
+    <!-- 右 30% 常驻栏：今日主力资金定性 + 两融风控卡 + 近期异动时间轴 -->
+    <aside class="side-col">
+      <!-- 今日主力资金定性与仓位指导 -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar"></span>
+            <h2>今日主力资金定性</h2>
+          </div>
+          <span class="tag-mini tag-neutral" id="cf-signal-badge">--</span>
+        </div>
+        <div class="panel-body temp-compact">
+          <div class="cap-flow-tiers" id="cf-tiers-grid"></div>
+          <div class="kv-grid-2" id="cf-tot-kv"></div>
+          <div class="kv-grid-2" id="cf-build-kv"></div>
+          <p class="muted-text" id="cf-signal-note" style="margin:0;line-height:1.55;color:var(--text-sub)"></p>
+        </div>
+      </section>
+
+      <!-- 两融核心风控指标卡 -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar red"></span>
+            <h2>两融杠杆资金温度</h2>
+          </div>
+          <span class="tag-mini tag-neutral" id="cf-margin-badge">--</span>
+        </div>
+        <div class="panel-body temp-compact">
+          <div class="kv-grid-2" id="cf-margin-kpis"></div>
+          <div class="muted-text" id="cf-margin-rule-note" style="line-height:1.5;color:var(--text-sub)"></div>
+        </div>
+      </section>
+
+      <!-- 近 120 日主力资金与两融异动时间轴 -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <span class="panel-title-bar green"></span>
+            <h2>近期异动事件与5日验证</h2>
+          </div>
+          <span class="muted-text" id="cf-events-cnt">--</span>
+        </div>
+        <div class="radar-feed" style="max-height:460px" id="cf-events-feed"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-box">
+      <strong>资金风向说明：</strong>本页追踪 10 只国家队核心宽基 ETF 三梯队成交量能（量比 = 当日成交额 ÷ 严格前20日均额，Z值基于前60日滚动分布）与东方财富全市场两融余额/融资买入额（T-1披露），作为 31 个申万一级行业 Step 1 大盘仓位与风格开关参考。
+      <div class="footer-meta">
+        <span>数据源：腾讯财经（宽基ETF实时与历史日线）、东方财富（两融140日序列）</span>
+        <span id="footer-build-info">--</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 手机端底部固定原生 5 键 TabBar -->
+  <nav class="mobile-tabbar" aria-label="移动端底部导航">
+    <a href="./index.html" class="m-tab-item"><span class="m-tab-icon">⚡</span><span>实时</span></a>
+    <a href="./review.html" class="m-tab-item"><span class="m-tab-icon">🌙</span><span>复盘</span></a>
+    <a href="./capital.html" class="m-tab-item active"><span class="m-tab-icon">🏛</span><span>资金</span></a>
+    <a href="./fundamentals.html" class="m-tab-item"><span class="m-tab-icon">📅</span><span>排雷</span></a>
+    <button type="button" class="m-tab-item" id="btn-mobile-settings"><span class="m-tab-icon">⚙</span><span>风控</span></button>
+  </nav>
+
+  <!-- 共享组件：宽基 ETF / 指数分时与 K 线沉浸式详情页 -->
+  <div id="detail-overlay" class="modal-overlay hidden">
+    <div class="detail-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <button class="btn-back-mobile" id="btn-back-mobile">← 返回</button>
+          <button class="star-btn big hidden" id="d-star-btn">☆</button>
+          <h2 id="d-name">宽基 ETF</h2>
+          <span class="sector-code-badge" id="d-code">510300</span>
+          <span class="tag-mini tag-info" id="d-regime">--</span>
+        </div>
+        <div class="drawer-nav-actions" style="width:auto;flex:1;justify-content:space-between">
+          <span id="d-pct" class="pct-big">--</span>
+          <span style="display:inline-flex;gap:6px;align-items:center">
+            <button class="btn btn-outline btn-xs" id="btn-prev-sector">← 上个</button>
+            <button class="btn btn-outline btn-xs" id="btn-next-sector">下个 →</button>
+            <button class="btn-close" id="btn-close-detail" aria-label="关闭">✕</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="drawer-body">
+        <div id="d-advice-banner" class="advice-banner hidden"></div>
+        <div id="d-warnings-row" class="warnings-strip hidden"></div>
+        <div class="inner-card">
+          <div class="chart-toolbar">
+            <div class="seg-group" id="kline-period-group">
+              <button class="seg-btn active" data-period="min1" id="btn-period-min1">分时</button>
+              <button class="seg-btn" data-period="min5" id="btn-period-min5">五日</button>
+              <button class="seg-btn" data-period="daily">日K</button>
+              <button class="seg-btn" data-period="weekly">周K</button>
+              <button class="seg-btn hidden" data-period="etf" id="btn-period-etf">ETF日K</button>
+            </div>
+            <div class="overlay-toggles" id="kline-overlay-toggles">
+              <label class="chk-inline"><input type="checkbox" id="chk-ma" checked /> MA均线</label>
+              <label class="chk-inline"><input type="checkbox" id="chk-ema" /> EMA20/60</label>
+              <label class="chk-inline"><input type="checkbox" id="chk-boll" /> 布林</label>
+              <label class="chk-inline"><input type="checkbox" id="chk-levels" checked /> 支撑阻力</label>
+              <label class="chk-inline hidden"><input type="checkbox" id="chk-markers" /> 买点</label>
+            </div>
+            <div class="seg-group" id="subchart-group">
+              <button class="seg-btn active" data-sub="vol">成交量</button>
+              <button class="seg-btn" data-sub="macd">MACD</button>
+              <button class="seg-btn" data-sub="kdj">KDJ</button>
+              <button class="seg-btn" data-sub="rsi">RSI</button>
+              <button class="seg-btn" data-sub="obv">OBV</button>
+            </div>
+          </div>
+          <div id="chart-meta-bar" class="chart-meta-bar"></div>
+          <div id="detail-kline-chart" class="detail-kline-chart"></div>
+        </div>
+
+        <div id="index-metrics-panel" class="inner-card">
+          <div class="sub-head"><h3>核心均线与技术指标快照</h3><span class="muted-text" id="idx-trend-sub">--</span></div>
+          <div id="index-metrics-grid" class="index-metrics-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 共享组件：风控参数设置弹窗 -->
+  <div id="settings-overlay" class="modal-overlay hidden">
+    <div class="settings-modal">
+      <div class="drawer-header">
+        <div class="drawer-title-group"><h2>账户资金与风控参数</h2></div>
+        <button class="btn-close" id="btn-close-settings">✕</button>
+      </div>
+      <div class="settings-body">
+        <p class="muted-text">参数保存在本机浏览器中，跨全站页面实时同步生效。</p>
+        <div class="form-row"><label>总投资资金（元）</label><input type="number" id="set-capital" step="10000" min="10000" /></div>
+        <div class="form-row"><label>单笔最大允许亏损占比（%）</label><input type="number" id="set-risk-pct" step="0.1" min="0.2" max="5" /></div>
+        <div class="form-row"><label>单行业最大仓位上限（%）</label><input type="number" id="set-sector-cap" step="1" min="5" max="50" /></div>
+        <div class="cloud-token-section">
+          <div class="sub-head"><h3>在线实时数据刷新说明</h3><span class="tag-mini tag-pass">默认国内直连</span></div>
+          <p class="muted-text">盘中实时页已支持每 15 秒免手动自动刷新。下方仅用于盘后触发全量云端重算（可选）。</p>
+          <div class="form-row"><label>GitHub 令牌（可选）</label><input type="password" id="set-gh-token" placeholder="粘贴 ghp_...（可留空）" autocomplete="off" /></div>
+        </div>
+        <div class="settings-actions">
+          <button class="btn btn-outline" id="btn-clear-token">清除令牌</button>
+          <button class="btn btn-outline" id="btn-reset-settings">恢复默认</button>
+          <button class="btn btn-primary" id="btn-save-settings">保存配置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="cloud-guide-overlay" class="modal-overlay hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

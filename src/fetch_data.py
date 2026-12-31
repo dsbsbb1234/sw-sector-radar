@@ -37,9 +37,11 @@ BROAD_ETF_SPECS = [
     {"symbol": "sh510500", "code": "510500", "name": "中证500ETF南方", "tier": "mid", "tier_name": "500/1000中小"},
     {"symbol": "sh512100", "code": "512100", "name": "中证1000ETF南方", "tier": "mid", "tier_name": "500/1000中小"},
     {"symbol": "sz159845", "code": "159845", "name": "中证1000ETF华夏", "tier": "mid", "tier_name": "500/1000中小"},
+    {"symbol": "sh512050", "code": "512050", "name": "A500ETF基金", "tier": "mid", "tier_name": "A500对照", "exclude_tier_sum": True},
     {"symbol": "sz159915", "code": "159915", "name": "创业板ETF易方达", "tier": "gem", "tier_name": "双创弹性"},
     {"symbol": "sh588000", "code": "588000", "name": "科创50ETF华夏", "tier": "gem", "tier_name": "双创弹性"},
 ]
+SSE_SHARE_TARGET_CODES = ("510300", "510310", "510330", "510050", "510500", "512100", "512050", "588000")
 DEFAULT_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept-Language": "zh-CN,zh;q=0.9",
@@ -535,7 +537,7 @@ def fetch_em_macro_liquidity():
     try:
         r1 = http_get_json(
             "https://datacenter-web.eastmoney.com/api/data/v1/get"
-            "?reportName=RPTA_RZRQ_LSHJ&columns=DIM_DATE,RZYE,RQYE,RZRQYE,RZMRE,RZJME&pageSize=60&sortColumns=DIM_DATE&sortTypes=-1",
+            "?reportName=RPTA_RZRQ_LSHJ&columns=DIM_DATE,RZYE,RQYE,RZRQYE,RZMRE,RZJME&pageSize=140&sortColumns=DIM_DATE&sortTypes=-1",
             timeout=12,
         )
         rows = (r1.get("result") or {}).get("data") or []
@@ -577,6 +579,84 @@ def fetch_em_macro_liquidity():
         save_json(cache_path, out)
         return out
     return load_json(cache_path, out)
+
+
+def fetch_sse_etf_shares(trade_dates):
+    """
+    从上交所官方免费接口增量拉取核心宽基 ETF 每日真实场内份额（亿份，T-1 公布），
+    本地缓存 data/cache/sse_etf_shares.json 避免重复拉取历史。
+    """
+    cache_path = os.path.join(CACHE_DIR, "sse_etf_shares.json")
+    cached = load_json(cache_path, {})
+    if not isinstance(cached, dict):
+        cached = {}
+    recent_dates = list(trade_dates[-125:]) if trade_dates else []
+    missing = [d for d in recent_dates if d not in cached]
+    if recent_dates:
+        for d in recent_dates[-2:]:
+            if d not in missing:
+                missing.append(d)
+
+    if missing:
+        hdr_sse = {"Referer": "https://www.sse.com.cn/"}
+
+        def _one_day(dt_str):
+            u = f"https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE={dt_str}"
+            try:
+                j = http_get_json(u, headers=hdr_sse, timeout=10, retries=1)
+                out = {}
+                for x in (j.get("result") or []):
+                    sc = str(x.get("SEC_CODE", "")).strip()
+                    if sc in SSE_SHARE_TARGET_CODES:
+                        v = safe_float(x.get("TOT_VOL"))
+                        if v and v > 0:
+                            out[sc] = round(v / 1e4, 2)
+                return dt_str, out
+            except Exception:
+                return dt_str, {}
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            for dt_str, res in ex.map(_one_day, missing):
+                if res.get("510300"):
+                    cached[dt_str] = res
+
+        keep_keys = sorted(cached.keys())[-160:]
+        cached = {k: cached[k] for k in keep_keys}
+        save_json(cache_path, cached)
+    return cached
+
+
+def fetch_qq_tail15_ratios(symbols):
+    """拉取核心宽基 ETF 最新交易日分时，精确计算尾盘最后 15 分钟(14:45-15:00)成交量占全天比例"""
+    out = {}
+
+    def _one(sym):
+        try:
+            u = f"https://web.ifzq.gtimg.cn/appstock/app/minute/query?code={sym}"
+            j = http_get_json(u, timeout=8, retries=1)
+            pts = (((j.get("data") or {}).get(sym) or {}).get("data") or {}).get("data") or []
+            if len(pts) < 30:
+                return sym, None
+            last_parts = str(pts[-1]).split()
+            if len(last_parts) < 3 or last_parts[0] < "1450":
+                return sym, None
+            tot_vol = safe_float(last_parts[2], 0.0)
+            if tot_vol <= 0:
+                return sym, None
+            pre_tail_vol = 0.0
+            for line in pts:
+                p = str(line).split()
+                if len(p) >= 3 and p[0] <= "1445":
+                    pre_tail_vol = safe_float(p[2], pre_tail_vol)
+            return sym, round(max(0.0, (tot_vol - pre_tail_vol) / tot_vol * 100.0), 1)
+        except Exception:
+            return sym, None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        for sym, r in ex.map(_one, symbols):
+            if r is not None:
+                out[sym] = r
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -699,6 +779,11 @@ def fetch_all_raw(force_constituents=False):
     quotes = fetch_qq_batch_quotes(all_quote_syms)
     health["modules"]["qq_quotes"] = f"ok({len(quotes)}/{len(set(all_quote_syms))})"
 
+    hs_dates = [r["date"] for r in benchmarks.get("sh000300", []) if r.get("date")]
+    sse_shares = fetch_sse_etf_shares(hs_dates)
+    tail15_map = fetch_qq_tail15_ratios([b["symbol"] for b in BROAD_ETF_SPECS])
+    health["modules"]["sse_etf_shares"] = f"ok({len(sse_shares)}d)"
+
     elapsed = round(time.time() - t0, 2)
     health["elapsed_sec"] = elapsed
     health["finished_at"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -715,6 +800,8 @@ def fetch_all_raw(force_constituents=False):
         "benchmarks": benchmarks,
         "etf_klines": etf_klines,
         "broad_etf_specs": BROAD_ETF_SPECS,
+        "sse_shares": sse_shares,
+        "broad_tail15": tail15_map,
         "quotes": quotes,
         "forecast": forecast_pkg,
         "pledge": pledge_pkg,

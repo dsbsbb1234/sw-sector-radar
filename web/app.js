@@ -33,6 +33,13 @@
     autoTimerId: null,
     isRefreshing: false,
     cfExpanded: false,
+    capitalData: null,
+    cfWindow: 60, // 20 | 60 | 120
+    cfBroadMode: "share", // share | amt | vr | spread
+    cfMarginMode: "bal", // bal | vr
+    cfTierFilter: "all",
+    cfBroadChart: null,
+    cfMarginChart: null,
     viewMode: "decision", // decision | matrix
     styleFilter: "all",
     sortKey: PAGE === "live" ? "pct_chg" : PAGE === "fundamentals" ? "primary_val_pctile" : "total_score",
@@ -305,16 +312,16 @@
     if (state.page === "live") {
       renderTickerStrip();
       renderLiveSideSummary();
-      renderCapitalFlowPanel();
       renderLiveSideFeed();
       renderLiveTable();
     } else if (state.page === "review") {
       renderReviewMarketEnv();
-      renderCapitalFlowPanel();
       renderDailyBrief();
       renderRadarTabs();
       renderRRG();
       renderReviewTable();
+    } else if (state.page === "capital") {
+      loadAndRenderCapitalPage();
     } else if (state.page === "fundamentals") {
       renderFundKPIs();
       renderFundSideFeed();
@@ -362,73 +369,330 @@
         : `快照 ${(m.generated_at || "").slice(5, 16)} · 点更新0.4s直连`;
     }
     if ($("footer-build-info")) {
-      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.1.0`;
+      $("footer-build-info").textContent = `最新数据：${m.generated_at} · v4.2.0`;
     }
   }
 
-  // ---------------- v4.1 国家队10大宽基ETF + 两融温度面板 ----------------
-  function renderCapitalFlowPanel() {
-    const cf = state.overview?.market_env?.capital_flow;
-    const panel = $("capital-flow-panel");
-    if (!panel || !cf) return;
-    const badge = $("cf-signal-badge");
-    if (badge) {
-      badge.textContent = cf.signal_label || "常态";
-      const cls = cf.signal_tone === "pass" ? "tag-pass" : cf.signal_tone === "warn" ? "tag-warn" : cf.signal_tone === "fail" ? "tag-fail" : cf.signal_tone === "info" ? "tag-info" : "tag-neutral";
-      badge.className = `tag-mini ${cls}`;
+  // =========================================================================
+  // 页面 3：🏛 资金风向 (capital.html · 国家队宽基与两融多周期监控)
+  // =========================================================================
+  async function loadAndRenderCapitalPage() {
+    if (!state.capitalData) {
+      try {
+        let r = await fetch(`${state.activeDataBase}/capital_flow.json?t=${Date.now()}`);
+        if (!r.ok && state.activeDataBase !== "./data") r = await fetch(`./data/capital_flow.json?t=${Date.now()}`);
+        if (r.ok) state.capitalData = await r.json();
+      } catch (_) {}
     }
-    const grid = $("cf-tiers-grid");
-    if (grid && cf.tiers) {
-      const order = ["big", "mid", "gem"];
-      grid.innerHTML = order
+    if (!state.capitalData) {
+      state.capitalData = { summary: state.overview?.market_env?.capital_flow || {}, broad_history: [], margin_history: [], events: [] };
+    }
+    // 融合最新实时刷新的宽基成交额摘要
+    const liveCf = state.overview?.market_env?.capital_flow;
+    if (liveCf) state.capitalData.summary = liveCf;
+    renderCapitalSidePanels();
+    renderCapitalBroadChart();
+    renderCapitalMarginChart();
+    renderCapitalEtfTable();
+  }
+
+  function renderCapitalSidePanels() {
+    const cf = state.capitalData?.summary || state.overview?.market_env?.capital_flow;
+    if (!cf) return;
+    const toneMap = { pass: "tag-pass", warn: "tag-warn", fail: "tag-fail", info: "tag-info", neutral: "tag-neutral" };
+    if ($("cf-signal-badge")) {
+      $("cf-signal-badge").textContent = cf.signal_label || "常态";
+      $("cf-signal-badge").className = `tag-mini ${toneMap[cf.signal_tone] || "tag-neutral"}`;
+    }
+    if ($("cf-tiers-grid") && cf.tiers) {
+      $("cf-tiers-grid").innerHTML = ["big", "mid", "gem"]
         .map((k) => {
           const t = cf.tiers[k];
           if (!t) return "";
           const vr = Number(t.vr || 1);
           const cardCls = vr >= 1.6 ? "hot" : vr <= 0.7 ? "cold" : "";
           const vrCls = vr >= 1.6 ? "text-up" : vr <= 0.7 ? "text-down" : "";
-          return `
-            <div class="cap-tier-card ${cardCls}" title="${esc(t.name)}：当日 ${fmtNum(t.amount_yi, 1)}亿 / 前20日均 ${fmtNum(t.ma20_yi, 1)}亿 (Z=${fmtNum(t.zscore, 2)})">
-              <span class="cap-tier-name">${esc(t.name)}</span>
-              <span class="cap-tier-vr ${vrCls}">${fmtNum(vr, 2)}x</span>
-              <span class="cap-tier-amt">${fmtNum(t.amount_yi, 0)}亿</span>
-            </div>`;
+          return `<div class="cap-tier-card ${cardCls}" title="5日均 ${fmtNum(t.ma5_yi, 1)}亿 · 20日均 ${fmtNum(t.ma20_yi, 1)}亿 · Z=${fmtNum(t.zscore, 2)}">
+            <span class="cap-tier-name">${esc(t.name)}</span>
+            <span class="cap-tier-vr ${vrCls}">${fmtNum(vr, 2)}x</span>
+            <span class="cap-tier-amt">${fmtNum(t.amount_yi, 0)}亿 / 均${fmtNum(t.ma20_yi, 0)}</span>
+          </div>`;
         })
         .join("");
     }
-    const mbar = $("cf-margin-bar");
-    const mg = cf.margin || {};
-    if (mbar) {
-      const chgTxt = mg.chg_5d_yi != null ? `<strong class="${mg.chg_5d_yi >= 0 ? "text-up" : "text-down"}">${mg.chg_5d_yi >= 0 ? "+" : ""}${Math.round(mg.chg_5d_yi)}亿</strong>` : "--";
-      const buyTxt = mg.rz_buy_yi != null ? `<strong>${Math.round(mg.rz_buy_yi)}亿</strong>(${fmtNum(mg.rz_buy_vr20, 2)}x)` : "--";
-      const dtSub = mg.date ? mg.date.slice(5) : "T-1";
-      mbar.innerHTML = `
-        <span>两融 <strong>${mg.rzrq_yi != null ? Math.round(mg.rzrq_yi).toLocaleString() : "--"}亿</strong> (5日 ${chgTxt})</span>
-        <span>融资买 ${buyTxt} · <span class="muted-text">${dtSub}</span></span>`;
+    if ($("cf-tot-kv")) {
+      const spread = Number(((cf.tiers?.big?.vr || 1) - (cf.tiers?.mid?.vr || 1)).toFixed(2));
+      $("cf-tot-kv").innerHTML = `
+        <div class="kv-mini"><div class="k">10大宽基合计 / 20日均</div><div class="v">${fmtNum(cf.total_amount_yi, 0)}亿 <span class="muted-text">(${fmtNum(cf.total_vr, 2)}x)</span></div></div>
+        <div class="kv-mini"><div class="k">蓝筹-中小剪刀差 / Z值</div><div class="v ${spread > 0.45 ? "text-warn" : ""}">${spread >= 0 ? "+" : ""}${spread} <span class="muted-text">(Z ${fmtNum(cf.total_zscore, 2)})</span></div></div>`;
+    }
+    const res = cf.resonance || {};
+    const cen = cf.pulse_centroid || {};
+    const sh = cf.share_summary || {};
+    if ($("cf-build-kv")) {
+      const resCls = res.tone === "pass" ? "text-info" : res.tone === "warn" ? "text-warn" : "";
+      const cenCls = cen.tone === "pass" ? "text-up" : cen.tone === "warn" ? "text-warn" : "";
+      const sh60 = sh.chg_60d_pct != null ? `${sh.chg_60d_pct >= 0 ? "+" : ""}${sh.chg_60d_pct}%` : "--";
+      $("cf-build-kv").innerHTML = `
+        <div class="kv-mini" title="${esc((res.names || []).join('、') || '今日无显著放量宽基')}"><div class="k">7大宽基共振数</div><div class="v ${resCls}">${esc(res.label || "--")}</div></div>
+        <div class="kv-mini" title="${esc(cen.detail || '')}"><div class="k">300脉冲重心律</div><div class="v ${cenCls}">${esc(cen.label || "--")}</div></div>
+        <div class="kv-mini" title="上交所官方场内份额(${esc(sh.date || 'T-1')})：近20日 ${sh.chg_20d_yi != null ? (sh.chg_20d_yi>=0?'+':'')+sh.chg_20d_yi : '--'}亿份"><div class="k">510300 份额真量 (60日)</div><div class="v text-info">${fmtNum(sh.sh510300_yi, 1)}亿份 <span class="muted-text">(${sh60})</span></div></div>
+        <div class="kv-mini" title="${esc(sh.build_stage_note || '')}"><div class="k">客观建仓阶段 (回补${fmtNum(sh.recover_pct, 0)}%)</div><div class="v">${esc(sh.build_stage || "--")}</div></div>`;
     }
     if ($("cf-signal-note")) {
-      const modeTag = cf._is_intraday_est ? "【盘中折算量比】" : "";
-      $("cf-signal-note").textContent = `${modeTag}${cf.signal_note || ""}`;
+      const sNote = sh.build_stage_note ? `【真量阶段】${sh.build_stage_note}` : "";
+      $("cf-signal-note").textContent = [cf.signal_note, sNote].filter(Boolean).join(" ");
     }
-    const listEl = $("cf-etf-list");
-    if (listEl) {
-      listEl.classList.toggle("hidden", !state.cfExpanded);
-      if (state.cfExpanded) {
-        listEl.innerHTML = (cf.etfs || [])
-          .map((e) => {
-            const vrCls = e.vol_ratio >= 1.6 ? "text-up" : e.vol_ratio <= 0.7 ? "text-down" : "";
-            return `
-              <div class="cap-etf-row" data-broad-code="${e.code}" title="点击查看 ${esc(e.name)}(${e.code}) 实时分时与K线">
-                <span><strong>${esc(e.name)}</strong> <span class="muted-text">${e.code}</span></span>
-                <span class="${pctClass(e.pct_chg)}" style="font-weight:700">${fmtPct(e.pct_chg)}</span>
-                <span><strong>${fmtNum(e.amount_yi, 1)}亿</strong> · <strong class="${vrCls}">${fmtNum(e.vol_ratio, 2)}x</strong></span>
-              </div>`;
+
+    const mg = cf.margin || {};
+    if ($("cf-margin-badge")) {
+      $("cf-margin-badge").textContent = mg.state || "两融常态";
+      $("cf-margin-badge").className = `tag-mini ${toneMap[mg.tone] || "tag-neutral"}`;
+    }
+    if ($("cf-margin-kpis")) {
+      const c5 = mg.chg_5d_yi, c20 = mg.chg_20d_yi;
+      $("cf-margin-kpis").innerHTML = `
+        <div class="kv-mini"><div class="k">两融余额 (${mg.date ? mg.date.slice(5) : "T-1"})</div><div class="v">${mg.rzrq_yi != null ? Math.round(mg.rzrq_yi).toLocaleString() : "--"}亿</div></div>
+        <div class="kv-mini"><div class="k">5日 / 20日净变化</div><div class="v"><span class="${c5 >= 0 ? "text-up" : "text-down"}">${c5 != null ? (c5 >= 0 ? "+" : "") + Math.round(c5) : "--"}</span> / <span class="muted-text">${c20 != null ? (c20 >= 0 ? "+" : "") + Math.round(c20) : "--"}亿</span></div></div>
+        <div class="kv-mini"><div class="k">单日融资买入 / 20日量比</div><div class="v">${mg.rz_buy_yi != null ? Math.round(mg.rz_buy_yi) : "--"}亿 <span class="${(mg.rz_buy_vr20 || 1) >= 1.4 ? "text-up" : (mg.rz_buy_vr20 || 1) <= 0.65 ? "text-info" : "muted-text"}">(${fmtNum(mg.rz_buy_vr20, 2)}x)</span></div></div>
+        <div class="kv-mini"><div class="k">单日融资净买入</div><div class="v ${(mg.rz_net_yi || 0) >= 0 ? "text-up" : "text-down"}">${mg.rz_net_yi != null ? (mg.rz_net_yi >= 0 ? "+" : "") + fmtNum(mg.rz_net_yi, 1) : "--"}亿</div></div>`;
+    }
+    if ($("cf-margin-rule-note")) {
+      $("cf-margin-rule-note").textContent = mg.rz_freeze
+        ? "触发融资买入冰点(≤0.65x)：杠杆情绪出清，逆风仓位上限适度放宽至75%（回测20日胜率80%）。"
+        : mg.rz_outflow
+          ? "触发两融5日净流出≥300亿：非顺风期单行业仓位上限自动收紧至45%，防范杠杆去化踩踏。"
+          : mg.rz_surge
+            ? "触发融资买入激增(≥1.40x)：短线风险偏好激活（回测5日胜率72.7%），顺风主线可积极跟踪。"
+            : "当前两融指标处于常规区间，按大盘温度与行业五步体检常规执行仓位控制。";
+    }
+
+    const evs = state.capitalData?.events || [];
+    if ($("cf-events-cnt")) $("cf-events-cnt").textContent = `近120日 ${evs.length} 次`;
+    const feed = $("cf-events-feed");
+    if (feed) {
+      if (!evs.length) {
+        feed.innerHTML = `<div class="muted-text" style="padding:20px;text-align:center">近120个交易日暂无极端资金异动</div>`;
+      } else {
+        feed.innerHTML = evs
+          .map((ev) => {
+            const v5 = ev.after_5d_pct != null ? `<span class="${pctClass(ev.after_5d_pct)}" style="font-weight:700">后5日 ${fmtPct(ev.after_5d_pct, 2)}</span>` : `<span class="muted-text">待5日验证</span>`;
+            return `<div class="radar-feed-item" style="cursor:default">
+              <div class="rf-top">
+                <span class="rf-name"><span class="muted-text">${esc(ev.date.slice(5))}</span> <span class="tag-mini ${toneMap[ev.tone] || "tag-neutral"}">${esc(ev.label)}</span></span>
+                ${v5}
+              </div>
+              <div class="rf-cond">${esc(ev.detail)}</div>
+            </div>`;
           })
           .join("");
-        listEl.querySelectorAll(".cap-etf-row[data-broad-code]").forEach((row) => {
-          row.addEventListener("click", () => openIndexDetail(row.dataset.broadCode));
-        });
       }
+    }
+  }
+
+  function renderCapitalBroadChart() {
+    const dom = $("cf-broad-chart");
+    const raw = state.capitalData?.broad_history || [];
+    const shRaw = state.capitalData?.share_history || [];
+    if (!dom || (!raw.length && !shRaw.length)) return;
+    if (!state.cfBroadChart) {
+      state.cfBroadChart = echarts.init(dom);
+      window.addEventListener("resize", () => state.cfBroadChart && state.cfBroadChart.resize());
+    }
+    const mode = state.cfBroadMode;
+    if (mode === "share" && shRaw.length) {
+      const subS = shRaw.slice(-state.cfWindow);
+      const datesS = subS.map((x) => x.d.slice(5));
+      state.cfBroadChart.setOption({
+        animation: false,
+        tooltip: {
+          trigger: "axis", confine: true, extraCssText: "z-index: 20; pointer-events: none;",
+          formatter: (ps) => {
+            const row = subS[ps[0]?.dataIndex];
+            if (!row) return "";
+            return `<div style="font-weight:700;margin-bottom:4px">${row.d} (上交所官方T-1场内份额)</div>
+              <div>510300(沪深300)：<b>${fmtNum(row.s300, 1)}亿份</b> (当日 <b class="${row.d300 >= 0 ? "text-up" : "text-down"}">${row.d300 >= 0 ? "+" : ""}${fmtNum(row.d300, 1)}</b>)</div>
+              <div>510050(上证50)：<b>${fmtNum(row.s50, 1)}亿份</b> ｜ 512100(中证1000)：<b>${fmtNum(row.s1000, 1)}亿份</b></div>
+              <div>588000(科创50)：<b>${fmtNum(row.s588, 1)}亿份</b> ｜ 512050(A500对照)：<b>${fmtNum(row.sa500, 1)}亿份</b></div>
+              <div>5大主力合计：<b>${fmtNum(row.core5, 1)}亿份</b> ｜ 沪深300：<b>${fmtNum(row.hs300, 2)}</b></div>`;
+          },
+        },
+        legend: { top: 0, left: 0, data: ["510300份额(亿份)", "510300单日净申赎", "512100份额", "512050(A500对照)", "沪深300(右)"], textStyle: { fontSize: 11 } },
+        grid: { left: 52, right: 50, top: 56, bottom: 26 },
+        xAxis: { type: "category", data: datesS, axisLabel: { fontSize: 10.5, color: "#64748b" } },
+        yAxis: [
+          { type: "value", name: "场内份额(亿份)", nameGap: 10, nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -20] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
+          { type: "value", scale: true, splitLine: { show: false }, axisLabel: { fontSize: 10.5, color: "#475569" } },
+          { type: "value", show: false, scale: true },
+        ],
+        series: [
+          { name: "510300份额(亿份)", type: "line", data: subS.map((x) => x.s300), showSymbol: false, lineStyle: { width: 2.5, color: "#2962ff" }, areaStyle: { color: "rgba(41,98,255,0.09)" } },
+          { name: "510300单日净申赎", type: "bar", yAxisIndex: 2, data: subS.map((x) => ({ value: x.d300, itemStyle: { color: (x.d300 || 0) >= 0 ? "rgba(232,69,69,0.58)" : "rgba(22,163,74,0.58)" } })) },
+          { name: "512100份额", type: "line", data: subS.map((x) => x.s1000), showSymbol: false, lineStyle: { width: 1.6, color: "#f59e0b" } },
+          { name: "512050(A500对照)", type: "line", data: subS.map((x) => x.sa500), showSymbol: false, lineStyle: { width: 1.3, type: "dashed", color: "#94a3b8" } },
+          { name: "沪深300(右)", type: "line", yAxisIndex: 1, data: subS.map((x) => x.hs300), showSymbol: false, lineStyle: { width: 1.9, color: "#151922" } },
+        ],
+      }, true);
+      return;
+    }
+    const sub = raw.slice(-state.cfWindow);
+    const dates = sub.map((x) => x.d.slice(5));
+    let series = [], yLeftName = "成交额(亿元)", legendData = [];
+
+    if (mode === "amt") {
+      legendData = ["300/50蓝筹", "500/1000中小", "双创弹性", "沪深300(右)"];
+      series = [
+        { name: "300/50蓝筹", type: "bar", stack: "amt", data: sub.map((x) => x.big), itemStyle: { color: "#2962ff" } },
+        { name: "500/1000中小", type: "bar", stack: "amt", data: sub.map((x) => x.mid), itemStyle: { color: "#f59e0b" } },
+        { name: "双创弹性", type: "bar", stack: "amt", data: sub.map((x) => x.gem), itemStyle: { color: "#10b981" } },
+        { name: "沪深300(右)", type: "line", yAxisIndex: 1, data: sub.map((x) => x.hs300), showSymbol: false, lineStyle: { width: 2, color: "#151922" } },
+      ];
+    } else if (mode === "vr") {
+      yLeftName = "相对20日量比(x)";
+      legendData = ["300/50量比", "500/1000量比", "双创量比", "沪深300(右)"];
+      series = [
+        { name: "300/50量比", type: "line", data: sub.map((x) => x.big_vr), showSymbol: false, lineStyle: { width: 2, color: "#e84545" }, markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#94a3b8" }, data: [{ yAxis: 1.6, label: { formatter: "1.6x放量" } }, { yAxis: 0.7, label: { formatter: "0.7x缩量" } }] } },
+        { name: "500/1000量比", type: "line", data: sub.map((x) => x.mid_vr), showSymbol: false, lineStyle: { width: 1.7, color: "#2962ff" } },
+        { name: "双创量比", type: "line", data: sub.map((x) => x.gem_vr), showSymbol: false, lineStyle: { width: 1.5, color: "#10b981" } },
+        { name: "沪深300(右)", type: "line", yAxisIndex: 1, data: sub.map((x) => x.hs300), showSymbol: false, lineStyle: { width: 1.5, type: "dotted", color: "#475569" } },
+      ];
+    } else {
+      yLeftName = "蓝筹-中小量比差";
+      legendData = ["蓝筹-中小剪刀差", "沪深300(右)"];
+      series = [
+        { name: "蓝筹-中小剪刀差", type: "bar", data: sub.map((x) => ({ value: x.spread, itemStyle: { color: x.spread >= 0.45 ? "#e84545" : x.spread >= 0 ? "#93c5fd" : "#16a34a" } })), markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#d97706" }, data: [{ yAxis: 0.45, label: { formatter: "+0.45独护警戒" } }] } },
+        { name: "沪深300(右)", type: "line", yAxisIndex: 1, data: sub.map((x) => x.hs300), showSymbol: false, lineStyle: { width: 2, color: "#151922" } },
+      ];
+    }
+
+    state.cfBroadChart.setOption({
+      animation: false,
+      tooltip: {
+        trigger: "axis", confine: true, extraCssText: "z-index: 20; pointer-events: none;",
+        formatter: (ps) => {
+          const idx = ps[0]?.dataIndex;
+          const row = sub[idx];
+          if (!row) return "";
+          return `<div style="font-weight:700;margin-bottom:4px">${row.d}${row.tag ? ` · <span style="color:#e84545">${row.tag}</span>` : ""}</div>
+            <div>300/50蓝筹：<b>${row.big}亿</b> (${row.big_vr}x)</div>
+            <div>500/1000中小：<b>${row.mid}亿</b> (${row.mid_vr}x)</div>
+            <div>双创弹性：<b>${row.gem}亿</b> (${row.gem_vr}x)</div>
+            <div>10大合计：<b>${row.tot}亿</b> (${row.tot_vr}x · Z=${row.z}) ｜ 沪深300：<b>${row.hs300}</b></div>`;
+        },
+      },
+      legend: { top: 0, left: 0, data: legendData, textStyle: { fontSize: 11 } },
+      grid: { left: 52, right: 50, top: 56, bottom: 26 },
+      xAxis: { type: "category", data: dates, axisLabel: { fontSize: 10.5, color: "#64748b" } },
+      yAxis: [
+        { type: "value", name: yLeftName, nameGap: 10, nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -20] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
+        { type: "value", scale: true, splitLine: { show: false }, axisLabel: { fontSize: 10.5, color: "#475569" } },
+      ],
+      series,
+    }, true);
+  }
+
+  function renderCapitalMarginChart() {
+    const dom = $("cf-margin-chart");
+    const raw = state.capitalData?.margin_history || [];
+    if (!dom || !raw.length) return;
+    if (!state.cfMarginChart) {
+      state.cfMarginChart = echarts.init(dom);
+      window.addEventListener("resize", () => state.cfMarginChart && state.cfMarginChart.resize());
+    }
+    const sub = raw.slice(-state.cfWindow);
+    const dates = sub.map((x) => x.d.slice(5));
+    const mode = state.cfMarginMode;
+    let series = [], yLeftName = "两融余额(亿)", legendData = [];
+
+    if (mode === "bal") {
+      legendData = ["两融余额(左)", "单日净买入(亿)", "中证全指(右)"];
+      series = [
+        { name: "两融余额(左)", type: "line", data: sub.map((x) => x.rzrq), showSymbol: false, lineStyle: { width: 2.2, color: "#2962ff" }, areaStyle: { color: "rgba(41,98,255,0.08)" } },
+        { name: "单日净买入(亿)", type: "bar", yAxisIndex: 2, data: sub.map((x) => ({ value: x.net, itemStyle: { color: (x.net || 0) >= 0 ? "rgba(232,69,69,0.55)" : "rgba(22,163,74,0.55)" } })) },
+        { name: "中证全指(右)", type: "line", yAxisIndex: 1, data: sub.map((x) => x.zzqz), showSymbol: false, lineStyle: { width: 1.8, color: "#151922" } },
+      ];
+    } else {
+      yLeftName = "融资买入量比(x)";
+      legendData = ["融资买入相对20日量比", "中证全指(右)"];
+      series = [
+        { name: "融资买入相对20日量比", type: "line", data: sub.map((x) => x.buy_vr), showSymbol: false, lineStyle: { width: 2, color: "#e84545" }, markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: "#94a3b8" }, data: [{ yAxis: 1.4, label: { formatter: "1.4x激增" } }, { yAxis: 0.65, label: { formatter: "0.65x冰点" } }] } },
+        { name: "中证全指(右)", type: "line", yAxisIndex: 1, data: sub.map((x) => x.zzqz), showSymbol: false, lineStyle: { width: 1.6, type: "dotted", color: "#151922" } },
+      ];
+    }
+
+    state.cfMarginChart.setOption({
+      animation: false,
+      tooltip: {
+        trigger: "axis", confine: true, extraCssText: "z-index: 20; pointer-events: none;",
+        formatter: (ps) => {
+          const row = sub[ps[0]?.dataIndex];
+          if (!row) return "";
+          return `<div style="font-weight:700;margin-bottom:4px">${row.d} (T-1披露)</div>
+            <div>两融余额：<b>${Math.round(row.rzrq).toLocaleString()}亿</b> (5日 ${row.chg_5d >= 0 ? "+" : ""}${row.chg_5d}亿)</div>
+            <div>融资买入：<b>${row.buy}亿</b> (相对20日 <b>${row.buy_vr}x</b>)</div>
+            <div>单日净买：<b>${row.net >= 0 ? "+" : ""}${row.net}亿</b> ｜ 中证全指：<b>${row.zzqz}</b></div>`;
+        },
+      },
+      legend: { top: 0, left: 0, data: legendData, textStyle: { fontSize: 11 } },
+      grid: { left: 56, right: 50, top: 56, bottom: 26 },
+      xAxis: { type: "category", data: dates, axisLabel: { fontSize: 10.5, color: "#64748b" } },
+      yAxis: [
+        { type: "value", name: yLeftName, nameGap: 10, scale: mode === "bal", nameTextStyle: { fontSize: 10.5, align: "left", padding: [0, 0, 0, -22] }, splitLine: { lineStyle: { color: "#eef2f7" } }, axisLabel: { fontSize: 10.5 } },
+        { type: "value", scale: true, splitLine: { show: false }, axisLabel: { fontSize: 10.5, color: "#475569" } },
+        { type: "value", show: false, scale: true },
+      ],
+      series,
+    }, true);
+  }
+
+  function renderCapitalEtfTable() {
+    const etfs = (state.capitalData?.summary?.etfs || []).filter((e) => state.cfTierFilter === "all" || e.tier === state.cfTierFilter);
+    const tbody = $("cf-etf-tbody");
+    const mList = $("cf-etf-mobile-list");
+    if (tbody) {
+      tbody.innerHTML = etfs
+        .map((e) => {
+          const vrCls = e.vol_ratio >= 1.6 ? "text-up" : e.vol_ratio <= 0.7 ? "text-down" : "";
+          const shTxt = e.share_yi != null ? `<strong>${fmtNum(e.share_yi, 1)}亿份</strong> <span class="${(e.share_chg_5d || 0) >= 0 ? "text-up" : "text-down"}">${e.share_chg_5d != null ? (e.share_chg_5d >= 0 ? "+" : "") + fmtNum(e.share_chg_5d, 1) : ""}</span>` : `<span class="muted-text">深市暂缺</span>`;
+          const t15Cls = (e.tail15_pct || 0) >= 20 ? "text-up" : (e.tail15_pct || 0) >= 14 ? "text-warn" : "muted-text";
+          const t15Txt = e.tail15_pct != null ? `<strong class="${t15Cls}">${fmtNum(e.tail15_pct, 1)}%</strong>${e.tail15_pct >= 20 ? " 🔥" : ""}` : `<span class="muted-text">--</span>`;
+          return `<tr data-broad-code="${e.code}">
+            <td><div class="sec-name-col"><span class="sec-name">${esc(e.name)}</span><span class="sec-sub">${e.code}</span></div></td>
+            <td><span class="tag-mini tag-neutral">${esc(e.tier_name)}</span></td>
+            <td><strong>${fmtNum(e.price, 3)}</strong></td>
+            <td>${chgPillHtml(e.pct_chg)}</td>
+            <td><span class="${pctClass(e.pct_5d)}">${fmtPct(e.pct_5d, 1)}</span> / <span class="${pctClass(e.pct_20d)}">${fmtPct(e.pct_20d, 1)}</span></td>
+            <td>${shTxt}</td>
+            <td><strong>${fmtNum(e.amount_yi, 1)}亿</strong> · <strong class="${vrCls}">${fmtNum(e.vol_ratio, 2)}x</strong></td>
+            <td>${t15Txt}</td>
+            <td class="${(e.zscore_60d || 0) >= 1.5 ? "text-up" : "muted-text"}">${e.zscore_60d != null ? (e.zscore_60d >= 0 ? "+" : "") + fmtNum(e.zscore_60d, 2) : "--"}</td>
+          </tr>`;
+        })
+        .join("");
+      tbody.querySelectorAll("tr[data-broad-code]").forEach((tr) => tr.addEventListener("click", () => openIndexDetail(tr.dataset.broadCode)));
+    }
+    if (mList) {
+      mList.innerHTML = etfs
+        .map((e) => {
+          const vrCls = e.vol_ratio >= 1.6 ? "text-up" : e.vol_ratio <= 0.7 ? "text-down" : "";
+          const shSub = e.share_yi != null ? `份额 ${fmtNum(e.share_yi, 0)}亿(${e.share_chg_5d >= 0 ? "+" : ""}${fmtNum(e.share_chg_5d, 1)})` : `均 ${fmtNum(e.ma20_amount_yi, 0)}亿`;
+          const t15Sub = e.tail15_pct != null ? ` · 尾盘${fmtNum(e.tail15_pct, 0)}%` : "";
+          return `<div class="m-quote-row" data-broad-code="${e.code}">
+            <div class="m-row-left">
+              <div style="min-width:0">
+                <div class="m-row-title">${esc(e.name)} <span class="tag-mini tag-neutral">${esc(e.tier_name)}</span></div>
+                <div class="m-row-sub">${e.code} · ${shSub}${t15Sub}</div>
+              </div>
+            </div>
+            <div class="m-row-mid">
+              <div class="m-row-price">${fmtNum(e.price, 3)}</div>
+              <div class="m-row-extra">${fmtNum(e.amount_yi, 0)}亿 · <strong class="${vrCls}">${fmtNum(e.vol_ratio, 2)}x</strong></div>
+            </div>
+            <div class="m-row-right">${chgPillHtml(e.pct_chg)}</div>
+          </div>`;
+        })
+        .join("");
+      mList.querySelectorAll(".m-quote-row[data-broad-code]").forEach((row) => row.addEventListener("click", () => openIndexDetail(row.dataset.broadCode)));
     }
   }
 
@@ -1366,6 +1630,8 @@
     try { state.rrgChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
     try { state.fundScatterChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
     try { state.klineChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
+    try { state.cfBroadChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
+    try { state.cfMarginChart?.dispatchAction({ type: "hideTip" }); } catch (_) {}
   }
 
   function setDetailViewMode(mode) {
@@ -1510,8 +1776,10 @@
 
   function stepDetail(offset) {
     if (state.detailMode === "index") {
-      const inds = (state.overview?.market_env?.indices || []).map((x) => x.code);
       const cur = state.currentIndexDetail?.code;
+      const broadList = (state.overview?.market_env?.capital_flow?.etfs || []).map((x) => x.code);
+      const idxList = (state.overview?.market_env?.indices || []).map((x) => x.code);
+      const inds = broadList.includes(cur) ? broadList : idxList;
       const idx = inds.indexOf(cur);
       if (idx === -1 || !inds.length) return;
       openIndexDetail(inds[(idx + offset + inds.length) % inds.length]);
@@ -2439,11 +2707,35 @@
       restartAutoRefreshTimer();
       showToast(state.autoRefreshSec > 0 ? `已设为盘中每 ${state.autoRefreshSec} 秒自动静默刷新` : "已暂停自动刷新（仍可随时手动点更新）", 2600);
     });
-    on("btn-toggle-cf-etfs", "click", () => {
-      state.cfExpanded = !state.cfExpanded;
-      const btn = $("btn-toggle-cf-etfs");
-      if (btn) btn.textContent = state.cfExpanded ? "收起 ▴" : "明细 ▾";
-      renderCapitalFlowPanel();
+    // 资金风向页事件绑定
+    on("cf-window-group", "click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      $("cf-window-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.cfWindow = Number(btn.dataset.win) || 60;
+      renderCapitalBroadChart();
+      renderCapitalMarginChart();
+    });
+    on("cf-broad-mode-group", "click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      $("cf-broad-mode-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.cfBroadMode = btn.dataset.bmode;
+      renderCapitalBroadChart();
+    });
+    on("cf-margin-mode-group", "click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      $("cf-margin-mode-group").querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.cfMarginMode = btn.dataset.mmode;
+      renderCapitalMarginChart();
+    });
+    on("cf-tier-filter", "change", (e) => {
+      state.cfTierFilter = e.target.value;
+      renderCapitalEtfTable();
     });
 
     // 盘后复盘页
