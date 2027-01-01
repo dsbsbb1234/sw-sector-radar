@@ -1,5 +1,5 @@
 {
-  "started_at": "2027-01-02 00:52:14",
+  "started_at": "2027-01-02 02:26:47",
   "modules": {
     "sw_current": "ok(31)",
     "sw_constituents": "cached_fresh",
@@ -22,9 +22,9 @@
     "sse_etf_shares": "ok(450d)"
   },
   "degraded_items": [],
-  "elapsed_sec": 58.63,
-  "finished_at": "2027-01-02 00:53:13",
-  "total_elapsed_sec": 72.75,
+  "elapsed_sec": 46.17,
+  "finished_at": "2027-01-02 02:27:33",
+  "total_elapsed_sec": 54.63,
   "latest_trade_date": "2026-12-31",
   "sectors_built": 31
 }
