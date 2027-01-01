@@ -5,10 +5,10 @@
     "group": "科技成长",
     "val_anchor": "PE",
     "date": "2026-12-31",
-    "close": 5857.4,
-    "pct_chg": 1.9,
-    "pct_5d": -3.13,
-    "pct_20d": -14.52,
+    "close": 5856.46,
+    "pct_chg": 1.88,
+    "pct_5d": -3.14,
+    "pct_20d": -14.54,
     "regime": "弱势下跌",
     "action": {
       "code": "avoid_risk",
@@ -50,12 +50,12 @@
       }
     ],
     "checklist_pass": 2,
-    "rr_ratio": 16.46,
+    "rr_ratio": 16.56,
     "rr_grade": "优质(≥3:1)",
-    "stop_loss_pct": 3.52,
+    "stop_loss_pct": 3.5,
     "ref_stop": 5651.38,
     "resistance": 9251.65,
-    "upside_pct": 57.95,
+    "upside_pct": 57.97,
     "up_ratio_pct": 90.3,
     "big_up_count": 33,
     "limit_up_count": 3,
@@ -73,10 +73,10 @@
     "loss_ratio_pct": 27.4,
     "st_count": 10,
     "st_ratio_pct": 2.0,
-    "forecast_total": 49,
-    "forecast_pos": 45,
+    "forecast_total": 48,
+    "forecast_pos": 44,
     "forecast_neg": 4,
-    "forecast_neg_ratio_pct": 8.2,
+    "forecast_neg_ratio_pct": 8.3,
     "forecast_dominant_period": "2026-09-30",
     "high_pledge_count": 3,
     "high_pledge_ratio_pct": 0.6,
@@ -85,13 +85,13 @@
     "fund_flags": [
       {
         "type": "safe",
-        "text": "近期业绩预告偏暖(预喜 45/49家)"
+        "text": "近期业绩预告偏暖(预喜 44/48家)"
       }
     ],
     "fund_status": "pass",
     "fund_label": "安全垫较厚",
     "rrg": {
-      "rs_ratio": 99.34,
+      "rs_ratio": 99.33,
       "rs_momentum": 98.29,
       "quadrant": "滞后",
       "prev_quadrant": "领先",
@@ -224,7 +224,7 @@
         },
         {
           "date": "2026-12-31",
-          "rs_ratio": 99.34,
+          "rs_ratio": 99.33,
           "rs_momentum": 98.29
         }
       ],
@@ -526,7 +526,7 @@
         },
         {
           "date": "2026-12-31",
-          "rs_ratio": 99.34,
+          "rs_ratio": 99.33,
           "rs_momentum": 98.29
         }
       ]
@@ -1031,7 +1031,7 @@
         "tone": "neutral"
       },
       "atr_stop_pct": {
-        "val": 3.52,
+        "val": 3.5,
         "tone": "neutral"
       }
     }
@@ -1049,7 +1049,7 @@
       "name": "基本面与排雷",
       "status": "pass",
       "summary": "安全垫较厚 · 主锚PE分位 25.3%",
-      "detail": "近期业绩预告偏暖(预喜 45/49家)"
+      "detail": "近期业绩预告偏暖(预喜 44/48家)"
     },
     {
       "step": 3,
@@ -1062,7 +1062,7 @@
       "step": 4,
       "name": "量价·拥挤·盈亏比",
       "status": "warn",
-      "summary": "盈亏比 16.46:1（优质(≥3:1)） · 拥挤度 71.3%",
+      "summary": "盈亏比 16.56:1（优质(≥3:1)） · 拥挤度 71.3%",
       "detail": "量比 0.71，OBV低于20日均线，交易拥挤度属“常态”；上方空间 +58.0%（近60/120日阶段前高阻力）。"
     },
     {
@@ -1070,7 +1070,7 @@
       "name": "止损与仓位闭环",
       "status": "pass",
       "summary": "参考止损 5651.38（幅度 -3.5%）",
-      "detail": "结构支撑 5651.38 ｜ 1.5×ATR止损 5498.80；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.45)三者最小值。"
+      "detail": "结构支撑 5651.38 ｜ 1.5×ATR止损 5497.89；仓位计算器将自动取单笔亏损、单行业上限与大盘系数(0.45)三者最小值。"
     }
   ],
   "regime_explain": {
@@ -1092,17 +1092,17 @@
     ]
   },
   "risk_panel": {
-    "close": 5857.4,
-    "atr": 239.06,
+    "close": 5856.46,
+    "atr": 239.04,
     "atr_pct": 4.08,
-    "atr_stop": 5498.8,
+    "atr_stop": 5497.89,
     "struct_stop": 5651.38,
     "ref_stop": 5651.38,
-    "stop_loss_pct": 3.52,
+    "stop_loss_pct": 3.5,
     "resistance": 9251.65,
     "resistance_note": "近60/120日阶段前高阻力",
-    "upside_pct": 57.95,
-    "rr_ratio": 16.46,
+    "upside_pct": 57.97,
+    "rr_ratio": 16.56,
     "rr_grade": "优质(≥3:1)",
     "warnings": [
       {
@@ -1191,10 +1191,10 @@
     "loss_ratio_pct": 27.4,
     "st_count": 10,
     "st_ratio_pct": 2.0,
-    "forecast_total": 49,
-    "forecast_pos": 45,
+    "forecast_total": 48,
+    "forecast_pos": 44,
     "forecast_neg": 4,
-    "forecast_neg_ratio_pct": 8.2,
+    "forecast_neg_ratio_pct": 8.3,
     "forecast_dominant_period": "2026-09-30",
     "high_pledge_count": 3,
     "high_pledge_ratio_pct": 0.6,
@@ -1202,7 +1202,7 @@
     "flags": [
       {
         "type": "safe",
-        "text": "近期业绩预告偏暖(预喜 45/49家)"
+        "text": "近期业绩预告偏暖(预喜 44/48家)"
       }
     ]
   },
@@ -1220,7 +1220,7 @@
         "price": 0.735,
         "pct_chg": 1.38,
         "ret_20d": -12.81,
-        "tracking_diff_20d": 1.71,
+        "tracking_diff_20d": 1.73,
         "corr_60d": 0.96,
         "today_amount_wan": 73511.0,
         "ma20_amount_wan": 99909.2,
@@ -1241,7 +1241,7 @@
         "price": 0.912,
         "pct_chg": 2.59,
         "ret_20d": -13.64,
-        "tracking_diff_20d": 0.89,
+        "tracking_diff_20d": 0.9,
         "corr_60d": 0.97,
         "today_amount_wan": 13728.0,
         "ma20_amount_wan": 12912.7,
@@ -16936,26 +16936,26 @@
     {
       "d": "2026-12-31",
       "o": 5729.55,
-      "h": 5879.18,
-      "l": 5720.27,
-      "c": 5857.4,
+      "h": 5879.11,
+      "l": 5720.48,
+      "c": 5856.46,
       "v": 2324.47,
-      "p": 1.9,
-      "m5": 5796.05,
-      "m10": 6005.13,
-      "m20": 6254.46,
-      "m60": 6757.76,
-      "e20": 6133.78,
-      "e60": 6758.69,
-      "bu": 6893.86,
-      "bl": 5615.07,
-      "dif": -208.619,
-      "dea": -171.536,
-      "hist": -74.166,
+      "p": 1.88,
+      "m5": 5795.86,
+      "m10": 6005.03,
+      "m20": 6254.42,
+      "m60": 6757.75,
+      "e20": 6133.69,
+      "e60": 6758.66,
+      "bu": 6893.93,
+      "bl": 5614.9,
+      "dif": -208.694,
+      "dea": -171.551,
+      "hist": -74.286,
       "rsi": 39.6,
-      "k": 14.7,
+      "k": 14.6,
       "dv": 14.1,
-      "j": 15.8,
+      "j": 15.7,
       "obv": 112713.8
     }
   ],
@@ -20165,22 +20165,22 @@
       "o": 5766.11,
       "h": 5897.22,
       "l": 5651.38,
-      "c": 5857.4,
+      "c": 5856.46,
       "v": 9038.12,
-      "p": 0.79,
-      "m5": 6249.89,
-      "m10": 6237.99,
-      "m20": 7227.67,
-      "m60": 7658.57,
-      "e20": 7005.79,
-      "e60": 7243.96,
-      "bu": 9455.56,
-      "bl": 4999.77,
-      "dif": -644.98,
-      "dea": -510.711,
-      "hist": -268.538,
+      "p": 0.77,
+      "m5": 6249.7,
+      "m10": 6237.9,
+      "m20": 7227.62,
+      "m60": 7658.55,
+      "e20": 7005.71,
+      "e60": 7243.93,
+      "bu": 9455.63,
+      "bl": 4999.61,
+      "dif": -645.055,
+      "dea": -510.726,
+      "hist": -268.658,
       "rsi": 36.4,
-      "k": 25.7,
+      "k": 25.6,
       "dv": 26.9,
       "j": 23.1,
       "obv": 177857.4
